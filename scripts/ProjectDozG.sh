@@ -4038,7 +4038,7 @@ FETCH_A127F_VENDOR_ODM() {
             ;;
     esac
 
-    local BASE="https://github.com/Dai-doz/Suantum-Qex/releases/download/${KERNEL}-vendor"
+    local BASE="https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/${KERNEL}-vendor"
 
     echo "Adding SM-A127F $KERNEL vendor and odm."
     mkdir -p "$OUT"
