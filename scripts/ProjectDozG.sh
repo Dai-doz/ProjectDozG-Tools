@@ -2818,9 +2818,9 @@ FIX_BLUETOOTH() {
 
     if [ "$STOCK_DEVICE_CHIPSET" = "MediaTek" ] && [ "$BUILD_BRAND" != "MTK" ]; then
         echo "- Adding mediatek bluetooth apex."
-		if [ -d "${QT_DIR}/ProjectDozG/MTK_SPECIAL/${SDK}/BT_APEX/system/apex" ]; then
+		if [ -d "${QT_DIR}/ProjectDozG/mssi-blobs/${SDK}/BT_APEX/system/apex" ]; then
             rm -rf "${EXTRACTED_FIRM_DIR}"/system/system/apex/com.android.bt*.apex
-            cp -rfa "${QT_DIR}/ProjectDozG/MTK_SPECIAL/${SDK}/BT_APEX/system/." \
+            cp -rfa "${QT_DIR}/ProjectDozG/mssi-blobs/${SDK}/BT_APEX/system/." \
                 "${EXTRACTED_FIRM_DIR}/system/system"
 		fi
     fi
