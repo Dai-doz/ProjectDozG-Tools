@@ -17,15 +17,6 @@ on:
           - None
         default: "SM-A127F"
 
-      USE_UI_8_TETHERING_APEX:
-        description: "Set True if your kernel BPF version is 5.4 (lower than 5.10)."
-        required: true
-        type: choice
-        options:
-          - "True"
-          - "False"
-        default: "False"
-
       TARGET_DEVICE:
         description: "TARGET_DEVICE_MODEL."
         required: true
