@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="ProjectDozG/logo/ProjectDozG.jpg" alt="ProjectDozG Logo" width="240" />
+<img src="ProjectDozG/logo/ProjectDozG.jpg" alt="ProjectDozG Logo" width="600" />
 
 # ProjectDozG
 
@@ -22,7 +22,7 @@ Thanks to everyone who has used the project and contributed. 💙
 
 | Detail | Value |
 | :--- | :--- |
-| **Base** | One UI 7 Vanilla → One UI 8 / S23FE |
+| **Base** | Universal UI 6.1 - 9 / Base: Universal |
 | **First release** | April 14 |
 | **Focus** | Performance · Stability · Privacy · Clean UX |
 | **Status** | Active development |
