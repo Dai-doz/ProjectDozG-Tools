@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="ProjectDozG/logo/ProjectDozG.jpg" alt="ProjectDozG Logo" width="600" />
+<img src="ProjectDozG/logo/ProjectDozG.jpg" alt="ProjectDozG Logo" width="1000" />
 
 # ProjectDozG
 
