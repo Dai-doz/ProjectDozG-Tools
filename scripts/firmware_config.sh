@@ -252,7 +252,7 @@ FETCH_A127F_VENDOR_ODM() {
             ;;
     esac
 
-    local SOURCE_DIR="${QT_DIR}/prebuilts/kernels/${KERNEL}"
+    local SOURCE_DIR="${QT_DIR}/prebuilts/kernels/a12s/${KERNEL}"
 
     echo "Adding SM-A127F $KERNEL vendor and odm."
     mkdir -p "$OUT"
