@@ -1,6 +1,6 @@
 <div align="center">
 
-![PDozG Logo](ProjectDozG/logo/logo.jpg)
+![PDozG Logo](readme-res/logo/logo.jpg)
 
 # ProjectDozG
 

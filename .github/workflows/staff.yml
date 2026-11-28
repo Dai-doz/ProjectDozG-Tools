@@ -231,7 +231,7 @@ jobs:
           echo "OUT_DIR=$(pwd)/OUT" | tee -a "$GITHUB_ENV"
           echo "WORK_DIR=$(pwd)/WORK" | tee -a "$GITHUB_ENV"
           echo "DEVICES_DIR=$(pwd)/platform" | tee -a "$GITHUB_ENV"
-          echo "APKTOOL=$(pwd)/bin/java/apktool.jar" | tee -a "$GITHUB_ENV"
+          echo "APKTOOL=$(pwd)/external-bin/java/apktool.jar" | tee -a "$GITHUB_ENV"
 
           echo "DEBLOAT_ROM=${{ inputs.DEBLOAT_ROM }}" | tee -a "$GITHUB_ENV"
           echo "DEBLOAT_SAMSUNG_BIXBY=${{ inputs.DEBLOAT_SAMSUNG_BIXBY }}" | tee -a "$GITHUB_ENV"
@@ -401,12 +401,12 @@ jobs:
          source "$(pwd)/scripts/ProjectDozG.sh"
 
          if [ "$SETTINGS_MOD" = "True" ]; then
-           declare -F PATCH_SEC_SETTINGS >/dev/null || { echo "::error::PATCH_SEC_SETTINGS missing in scripts/ProjectDozG.sh"; exit 1; }
+           declare -F PATCH_SEC_SETTINGS >/dev/null || { echo "::error::PATCH_SEC_SETTINGS missing after sourcing scripts/ProjectDozG.sh"; exit 1; }
            PATCH_SEC_SETTINGS "$FIRM_DIR"
          fi
 
          if [ "$SETUPWIZARD_MOD" = "True" ]; then
-           declare -F PATCH_SEC_SETUPWIZARD >/dev/null || { echo "::error::PATCH_SEC_SETUPWIZARD missing in scripts/ProjectDozG.sh"; exit 1; }
+           declare -F PATCH_SEC_SETUPWIZARD >/dev/null || { echo "::error::PATCH_SEC_SETUPWIZARD missing after sourcing scripts/ProjectDozG.sh"; exit 1; }
            PATCH_SEC_SETUPWIZARD "$FIRM_DIR"
          fi
 
