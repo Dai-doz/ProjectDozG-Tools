@@ -13,6 +13,7 @@ PATCH_KNOX_GUARD() {
 
     local SERVICES_DIR="$1"
     local METHOD_NAME_1=".method public constructor <init>(Landroid/content/Context;)V"
+    local METHOD_NAME_2=".method public static isSupportKGOnSEC()Z"
 
     local REPLACE_BODY_SE='
     .registers 2
@@ -38,6 +39,14 @@ PATCH_KNOX_GUARD() {
     sput-object p1, Lcom/samsung/android/knoxguard30/service/KnoxGuard30Service;->mContext:Landroid/content/Context;
     '
 
+    local REPLACE_BODY_UTILS='
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return v0
+    '
+
     echo -e "Patching knox guard."
 
     if [ ! -d "$SERVICES_DIR" ]; then
@@ -59,6 +68,39 @@ PATCH_KNOX_GUARD() {
         REPLACE_SMALI_METHOD "$KG_30_FILE" "$METHOD_NAME_1" "$REPLACE_BODY_30"
     else
         echo "- Notice: KnoxGuard30Service.smali not found in $SERVICES_DIR"
+    fi
+
+    local SYSTEM_SERVER_FILE
+    SYSTEM_SERVER_FILE="$(find "$SERVICES_DIR" -type f -path '*/com/android/server/SystemServer.smali' | sed -n '1p')"
+    if [ -n "${SYSTEM_SERVER_FILE:-}" ] && [ -f "$SYSTEM_SERVER_FILE" ]; then
+        echo "- Skipping KnoxGuard startup in SystemServer"
+        awk '
+            !skip && $0 ~ /invoke-static \{\}, Landroid\/os\/FactoryTest;->isFactoryBinary\(\)Z/ {
+                match($0, /^[[:space:]]*/)
+                indent = substr($0, 1, RLENGTH)
+                print indent "goto :cond_3c"
+                skip = 1
+                count = 0
+                next
+            }
+            skip {
+                count++
+                if ($0 ~ /if-nez v[0-9]+, :cond_3c/ || count >= 6)
+                    skip = 0
+                next
+            }
+            { print }
+        ' "$SYSTEM_SERVER_FILE" > "$SYSTEM_SERVER_FILE.tmp" && mv "$SYSTEM_SERVER_FILE.tmp" "$SYSTEM_SERVER_FILE"
+    else
+        echo "- Notice: SystemServer.smali not found in $SERVICES_DIR"
+    fi
+
+    local KG_UTILS_FILE
+    KG_UTILS_FILE="$(find "$SERVICES_DIR" -type f -path '*knoxguard*' -name Utils.smali | sed -n '1p')"
+    if [ -n "${KG_UTILS_FILE:-}" ] && [ -f "$KG_UTILS_FILE" ]; then
+        REPLACE_SMALI_METHOD "$KG_UTILS_FILE" "$METHOD_NAME_2" "$REPLACE_BODY_UTILS"
+    else
+        echo "- Notice: KnoxGuard Utils.smali not found in $SERVICES_DIR"
     fi
 
     if [ -n "${FIRM_DIR:-}" ] && [ -n "${TARGET_DEVICE:-}" ] && [ -d "$FIRM_DIR/$TARGET_DEVICE/system/system/priv-app/KnoxGuard" ]; then
