@@ -369,20 +369,6 @@ jobs:
               APPLY_CUSTOM_FEATURES "$FIRM_DIR"
           fi
 
-      - name: Patch SecSettings and SecSetupWizard - ${{ inputs.SETTINGS_MOD }} / ${{ inputs.ADD_CUSTOM_FEATURES }}
-        run: |
-         source "$(pwd)/scripts/ProjectDozG.sh"
-
-         if [ "$SETTINGS_MOD" = "True" ]; then
-           declare -F PATCH_SEC_SETTINGS >/dev/null || { echo "::error::PATCH_SEC_SETTINGS missing in scripts/ProjectDozG.sh"; exit 1; }
-           PATCH_SEC_SETTINGS "$FIRM_DIR"
-         fi
-
-         if [ "$SETUPWIZARD_MOD" = "True" ]; then
-           declare -F PATCH_SEC_SETUPWIZARD >/dev/null || { echo "::error::PATCH_SEC_SETUPWIZARD missing in scripts/ProjectDozG.sh"; exit 1; }
-           PATCH_SEC_SETUPWIZARD "$FIRM_DIR"
-         fi
-
       - name: Patch flag secure and secure folder - ${{ inputs.PATCH_FLAG_SECURE }} - ${{ inputs.PATCH_SECURE_FOLDER }}
         run: |
           source "$(pwd)/scripts/ProjectDozG.sh"
@@ -408,10 +394,6 @@ jobs:
               PATCH_APK_SHARED_USER_ID_VERIFICATION "$FIRM_DIR" "$WORK_DIR/services"
           fi
 
-          if [ "$PATCH_SIDE_FINGERPRINT" = "True" ]; then
-              PATCH_SIDE_FINGERPRINT_SERVICES "$FIRM_DIR" "$WORK_DIR/services"
-          fi
-
           # Rebuild services.jar so every patch above lands in the ROM.
           if [ -d "$WORK_DIR/services" ]; then
               RECOMPILE "$APKTOOL" "$FIRM_DIR/system/system/framework" "$WORK_DIR/services" "$WORK_DIR"
@@ -419,15 +401,7 @@ jobs:
 
           if [ -f "$WORK_DIR/services.jar" ]; then
               mv -f "$WORK_DIR/services.jar" "$FIRM_DIR/system/system/framework/"
-              echo "✅ services.jar moved to rom."
-          fi
-
-      - name: Patch side fingerprint (framework / SystemUI / SecSettings) - ${{ inputs.PATCH_SIDE_FINGERPRINT }}
-        run: |
-          source "$(pwd)/scripts/ProjectDozG.sh"
-
-          if [ "$PATCH_SIDE_FINGERPRINT" = "True" ]; then
-              PATCH_SIDE_FINGERPRINT "$FIRM_DIR"
+              echo "All done, patch complete"
           fi
 
       - name: Patch bluetooth library- ${{ inputs.PATCH_BLUETOOTH_LIBRARY }}
