@@ -7,6 +7,7 @@ FIX_BLUETOOTH() {
         echo "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP Mods bluetooth_apex
 
     local EXTRACTED_FIRM_DIR="$1"
     local BUILD_BRAND=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "Build.BRAND")

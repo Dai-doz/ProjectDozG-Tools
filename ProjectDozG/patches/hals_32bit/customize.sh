@@ -12,6 +12,7 @@ PATCH_32BIT_HALS() {
         echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
         return 1
     fi
+    SHOW_MODULE_PROP patches hals_32bit
 
     local EXTRACTED_FIRM_DIR="$1"
     local SYS_PROP_FILE=""
