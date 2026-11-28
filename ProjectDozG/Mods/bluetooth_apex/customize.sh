@@ -17,12 +17,15 @@ FIX_BLUETOOTH() {
         local SDK="$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" ro.build.version.sdk)"
     fi
 
-    if [ "$STOCK_DEVICE_CHIPSET" = "MediaTek" ] && [ "$BUILD_BRAND" != "MTK" ]; then
+    local CHIPSET="${STOCK_DEVICE_CHIPSET,,}"
+    if { [ "$CHIPSET" = "mediatek" ] || [ "$CHIPSET" = "mssi" ]; } && [ "$BUILD_BRAND" != "MTK" ]; then
         echo "- Adding mediatek bluetooth apex."
 		if [ -d "${QT_DIR}/ProjectDozG/patches/bluetooth/mssi-blobs/${SDK}/BT_APEX/system/apex" ]; then
             rm -rf "${EXTRACTED_FIRM_DIR}"/system/system/apex/com.android.bt*.apex
             cp -rfa "${QT_DIR}/ProjectDozG/patches/bluetooth/mssi-blobs/${SDK}/BT_APEX/system/." \
                 "${EXTRACTED_FIRM_DIR}/system/system"
+		else
+			echo "- No MTK bluetooth apex for SDK '${SDK:-unset}', skipping."
 		fi
     fi
 }

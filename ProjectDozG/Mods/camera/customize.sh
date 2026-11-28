@@ -56,7 +56,7 @@ FIX_CAMERA() {
     local BUILD_BRAND=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "Build.BRAND")
     local ANDROID_VERSION=$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.system.build.version.release")
 
-    if [ "$STOCK_DEVICE_CHIPSET" = "MediaTek" ] && [ "$BUILD_BRAND" != "MTK" ]; then
+    if [ "$STOCK_DEVICE_CHIPSET" = "mssi" ] && [ "$BUILD_BRAND" != "MTK" ]; then
         echo "- Adding MediaTek camera related files."
 
         if [ ! -f "${QT_DIR}/ProjectDozG/Mods/Apps/MTK_Camera_Files_Android_${ANDROID_VERSION}.zip" ]; then
