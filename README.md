@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="ProjectDozG/logo/logo.jpg" alt="ProjectDozG Logo" width="1000" />
+![PDozG Logo](ProjectDozG/logo/logo.jpg)
 
 # ProjectDozG
 
