@@ -9,4 +9,4 @@ STOCK_DVFS_FILENAME=dvfs_policy_mt6769t_jdm_xx
 STOCK_SIOP_POLICY_FILENAME=siop_a05m_mt6769v
 STOCK_DEVICE_CPU_ABILIST=arm64-v8a,armeabi-v7a,armeabi
 
-SOURCE=A055FXXSHDZF1
+# @Dai-doz , do not touch in any condition

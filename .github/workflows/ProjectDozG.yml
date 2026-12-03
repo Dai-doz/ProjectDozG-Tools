@@ -14,6 +14,7 @@ on:
           - SM-A065F
           - SM-A225F
           - SM-A127F
+          - SM-A715F
           - None
         default: "SM-A127F"
 
