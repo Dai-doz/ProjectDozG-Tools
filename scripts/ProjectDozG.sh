@@ -31,6 +31,7 @@ source "${QT_DIR}/ProjectDozG/Mods/floating_features/customize.sh"
 source "${QT_DIR}/ProjectDozG/Mods/tethering_apex/customize.sh"
 
 # Core
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/unica_mods.sh"
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/download_firmware.sh"
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/extract_firmware.sh"
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/partitions.sh"

@@ -10,6 +10,7 @@ export STOCK_DEVICE="$1"
 export TARGET_DEVICE="$2"
 export USE_UI_8_TETHERING_APEX="$3"
 export OUTPUT_FILESYSTEM="$4"
+export UNICA_MODS="${UNICA_MODS:-none}"
 
 # Directories
 export FIRM_DIR="$(pwd)/FW/$TARGET_DEVICE"
@@ -61,5 +62,7 @@ B_ID="$(grep -m1 '^ro.system.build.id=' "$FIRM_DIR/system/system/build.prop" | c
 B_V="$(grep -m1 '^ro.system.build.version.incremental=' "$FIRM_DIR/system/system/build.prop" | cut -d= -f2 | tr -d '\r')"
 BUILD_PROP "$FIRM_DIR" "system" "ro.build.display.id" "ProjectDozG Tool+ Paradigm                                                  ${B_ID} ${B_V}"
 BUILD_PROP "$FIRM_DIR" "product" "ro.build.display.id" "ProjectDozG Tool+ Paradigm                                                  ${B_ID} ${B_V}"
+
+APPLY_UNICA_MODS "$FIRM_DIR" || exit 1
 
 BUILD_IMG "$FIRM_DIR" "all" "$OUTPUT_FILESYSTEM" "$OUT_DIR"

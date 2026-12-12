@@ -1,3 +1,11 @@
 prebuilts/pre-apex/vndks/**/*.apex filter=lfs diff=lfs merge=lfs -text
 prebuilts/kernels/**/*.img filter=lfs diff=lfs merge=lfs -text
 ProjectDozG/Mods/Apps/**/*.apk filter=lfs diff=lfs merge=lfs -text
+ProjectDozG/Mods/unica/**/*.apk filter=lfs diff=lfs merge=lfs -text
+ProjectDozG/Mods/unica/**/*.apk.0[0-9] filter=lfs diff=lfs merge=lfs -text
+ProjectDozG/Mods/unica/**/*.bin filter=lfs diff=lfs merge=lfs -text
+ProjectDozG/Mods/unica/**/*.qmg filter=lfs diff=lfs merge=lfs -text
+ProjectDozG/Mods/unica/**/*.so filter=lfs diff=lfs merge=lfs -text
+ProjectDozG/Mods/unica/**/*.ogg filter=lfs diff=lfs merge=lfs -text
+ProjectDozG/Mods/unica/**/res/raw/*_embedding.json filter=lfs diff=lfs merge=lfs -text
+ProjectDozG/Mods/unica/prophide/system/bin/rezetprop filter=lfs diff=lfs merge=lfs -text

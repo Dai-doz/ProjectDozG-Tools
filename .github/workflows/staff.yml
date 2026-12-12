@@ -87,6 +87,12 @@ on:
           - "False"
         default: "True"
 
+      UNICA_MODS:
+        description: "UN1CA mods: none, all, or comma-separated names"
+        required: false
+        type: string
+        default: "none"
+
       ADD_CHINA_SMART_MANAGER:
         description: "Add china smart manager (True/False)"
         required: true
@@ -223,6 +229,7 @@ jobs:
           echo "USE_UI_8_TETHERING_APEX=${{ inputs.USE_UI_8_TETHERING_APEX }}" | tee -a "$GITHUB_ENV"
           echo "SETTINGS_MOD=${{ inputs.SETTINGS_MOD }}" | tee -a "$GITHUB_ENV"
           echo "SETUPWIZARD_MOD=${{ inputs.SETUPWIZARD_MOD }}" | tee -a "$GITHUB_ENV"
+          echo "UNICA_MODS=${{ inputs.UNICA_MODS }}" | tee -a "$GITHUB_ENV"
           echo "ADD_CHINA_SMART_MANAGER=${{ inputs.ADD_CHINA_SMART_MANAGER }}" | tee -a "$GITHUB_ENV"
           echo "ADD_SAMSUNG_FLAGSHIP_APPS=${{ inputs.ADD_SAMSUNG_FLAGSHIP_APPS }}" | tee -a "$GITHUB_ENV"
           echo "ADD_CUSTOM_FEATURES=${{ inputs.ADD_CUSTOM_FEATURES }}" | tee -a "$GITHUB_ENV"
@@ -450,6 +457,11 @@ jobs:
           if [ "$PATCH_BLUETOOTH_LIBRARY" = "True" ]; then
               PATCH_BT_LIB "$FIRM_DIR" "$WORK_DIR"
           fi
+
+      - name: Apply UN1CA mods - ${{ inputs.UNICA_MODS }}
+        run: |
+          source "$(pwd)/scripts/ProjectDozG.sh"
+          APPLY_UNICA_MODS "$FIRM_DIR"
 
       - name: Apply others features and patch
         run: |

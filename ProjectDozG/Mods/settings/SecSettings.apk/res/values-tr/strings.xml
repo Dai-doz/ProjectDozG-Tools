@@ -49,14 +49,14 @@
     <string name="unica_pif_update_title">"Play Integrity Fix'i güncelle"</string>
     <string name="unica_rom_version_title">ROM sürümü</string>
     <string name="unica_secure_ss_title">Güvenli uygulamalarda ekran görüntülerine izin ver</string>
-    <string name="unica_settings_title">artisanrom Ayarları</string>
+    <string name="unica_settings_title">ProjectDozG Ayarları</string>
     <string name="unica_ss_detection_title">Ekran yakalama tespitini devre dışı bırak</string>
     <string name="unica_spoof_settings_title">Sistem aldatma ayarları</string>
     <string name="unica_ui_settings_title">Arayüz Ayarları</string>
-    <string name="unica_updates_title">artisanrom Güncellemeleri</string>
+    <string name="unica_updates_title">ProjectDozG Güncellemeleri</string>
     <string name="unica_vulkan_summary">Stabil değildir ve sorunlara sebep olabilir!</string>
     <string name="unica_vulkan_title">Vulkan işleyicisini etkinleştir</string>
-    <string name="artisanrom_version_title">artisanrom Sürümü</string>
+    <string name="artisanrom_version_title">ProjectDozG Sürümü</string>
     <string name="artisanrom_version_toast_counting">Hayır, dokunmaya devam et... (%d)</string>
     <string name="artisanrom_version_toast_final">Ne arıyorsun? Geliştirici ayarları burada değil!</string>
     <string name="artisanrom_version_toast_done">Hâlâ burada mısın? Sana söylemiştim, geliştirici ayarları burada değil!</string>

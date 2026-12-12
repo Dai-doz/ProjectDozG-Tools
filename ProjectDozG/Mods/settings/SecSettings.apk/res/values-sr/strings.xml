@@ -49,14 +49,14 @@
     <string name="unica_pif_update_title">Ажурирај Play Integrity Fix</string>
     <string name="unica_rom_version_title">ROM верзија</string>
     <string name="unica_secure_ss_title">Дозволи сигуран снимак екрана</string>
-    <string name="unica_settings_title">artisanrom подешавања</string>
+    <string name="unica_settings_title">ProjectDozG подешавања</string>
     <string name="unica_ss_detection_title">Онемогући откривање снимања екрана</string>
     <string name="unica_spoof_settings_title">Корисна подешавања</string>
     <string name="unica_ui_settings_title">UI подешавања</string>
-    <string name="unica_updates_title">artisanrom ажурирања</string>
+    <string name="unica_updates_title">ProjectDozG ажурирања</string>
     <string name="unica_vulkan_summary">Ово је нестабилно и може да изазове проблеме!</string>
     <string name="unica_vulkan_title">Укључи Vulkan рендерер</string>
-    <string name="artisanrom_version_title">artisanrom верзија</string>
+    <string name="artisanrom_version_title">ProjectDozG верзија</string>
     <string name="artisanrom_version_toast_counting">Не, настави да тапкаш... (%d)</string>
     <string name="artisanrom_version_toast_final">Шта тражиш? Подешавања за програмере нису овде!</string>
     <string name="artisanrom_version_toast_done">Још увек си овде? Рекао сам ти, подешавања за програмере нису овде!</string>
