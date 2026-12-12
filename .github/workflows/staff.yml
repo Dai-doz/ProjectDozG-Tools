@@ -76,7 +76,7 @@ on:
         options:
           - "True"
           - "False"
-        default: "False"
+        default: "True"
 
       SETTINGS_MOD:
         description: "Patch SecSettings to have exclusive features [Allow settings mod features Sixteen QRP2 only]"
@@ -85,7 +85,7 @@ on:
         options:
           - "True"
           - "False"
-        default: "False"
+        default: "True"
 
       ADD_CHINA_SMART_MANAGER:
         description: "Add china smart manager (True/False)"
@@ -355,7 +355,7 @@ jobs:
           if [ "$STOCK_DEVICE" != "None" ]; then
               APPLY_STOCK_CONFIG "$STOCK_DEVICE" "$FIRM_DIR"
               DECOMPILE "$APKTOOL" "$FIRM_DIR/system/system/framework" "$FIRM_DIR/system/system/framework/ssrm.jar" "$WORK_DIR"
-              PATCH_SSRM "$WORK_DIR/ssrm"
+              PATCH_SSRM "$WORK_DIR/ssrm" "$FIRM_DIR"
               RECOMPILE "$APKTOOL" "$FIRM_DIR/system/system/framework" "$WORK_DIR/ssrm" "$WORK_DIR"
               mv -f "$WORK_DIR/ssrm.jar" "$FIRM_DIR/system/system/framework/"
           fi
@@ -418,7 +418,7 @@ jobs:
           PATCH_KNOX_GUARD "$WORK_DIR/services"
 
           if [ "$ADD_CHINA_SMART_MANAGER" = "True" ] || [ "$ADD_SAMSUNG_FLAGSHIP_APPS" = "True" ]; then
-              PATCH_APK_SHARED_USER_ID_VERIFICATION "$FIRM_DIR" "$WORK_DIR/services"
+              DISABLE_SIGNATURE_VERIFICATION "$FIRM_DIR" "$WORK_DIR/services"
           fi
 
           if [ "$PATCH_SIDE_FINGERPRINT" = "True" ]; then

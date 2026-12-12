@@ -69,6 +69,24 @@ on:
           - "False"
         default: "True"
 
+      SETUPWIZARD_MOD:
+        description: "Patch Welcome at Setupwizard"
+        required: true
+        type: choice
+        options:
+          - "True"
+          - "False"
+        default: "True"
+
+      SETTINGS_MOD:
+        description: "Patch SecSettings to have exclusive features [Allow settings mod features Sixteen QRP2 only]"
+        required: true
+        type: choice
+        options:
+          - "True"
+          - "False"
+        default: "True"
+
       ADD_CHINA_SMART_MANAGER:
         description: "Add china smart manager (True/False)"
         required: true
@@ -338,7 +356,7 @@ jobs:
           if [ "$STOCK_DEVICE" != "None" ]; then
               APPLY_STOCK_CONFIG "$STOCK_DEVICE" "$FIRM_DIR"
               DECOMPILE "$APKTOOL" "$FIRM_DIR/system/system/framework" "$FIRM_DIR/system/system/framework/ssrm.jar" "$WORK_DIR"
-              PATCH_SSRM "$WORK_DIR/ssrm"
+              PATCH_SSRM "$WORK_DIR/ssrm" "$FIRM_DIR"
               RECOMPILE "$APKTOOL" "$FIRM_DIR/system/system/framework" "$WORK_DIR/ssrm" "$WORK_DIR"
               mv -f "$WORK_DIR/ssrm.jar" "$FIRM_DIR/system/system/framework/"
           fi
@@ -369,6 +387,20 @@ jobs:
               APPLY_CUSTOM_FEATURES "$FIRM_DIR"
           fi
 
+      - name: Patch SecSettings and SecSetupWizard - ${{ inputs.SETTINGS_MOD }} / ${{ inputs.SETUPWIZARD_MOD }}
+        run: |
+          source "$(pwd)/scripts/ProjectDozG.sh"
+
+          if [ "$SETTINGS_MOD" = "True" ]; then
+              declare -F PATCH_SEC_SETTINGS >/dev/null || { echo "::error::PATCH_SEC_SETTINGS missing after sourcing scripts/ProjectDozG.sh"; exit 1; }
+              PATCH_SEC_SETTINGS "$FIRM_DIR"
+          fi
+
+          if [ "$SETUPWIZARD_MOD" = "True" ]; then
+              declare -F PATCH_SEC_SETUPWIZARD >/dev/null || { echo "::error::PATCH_SEC_SETUPWIZARD missing after sourcing scripts/ProjectDozG.sh"; exit 1; }
+              PATCH_SEC_SETUPWIZARD "$FIRM_DIR"
+          fi
+
       - name: Patch flag secure, secure folder and private share - ${{ inputs.PATCH_FLAG_SECURE }} - ${{ inputs.PATCH_SECURE_FOLDER }} - ${{ inputs.PATCH_PRIVATE_SHARE }}
         run: |
           source "$(pwd)/scripts/ProjectDozG.sh"
@@ -391,7 +423,7 @@ jobs:
           PATCH_KNOX_GUARD "$WORK_DIR/services"
 
           if [ "$ADD_CHINA_SMART_MANAGER" = "True" ] || [ "$ADD_SAMSUNG_FLAGSHIP_APPS" = "True" ]; then
-              PATCH_APK_SHARED_USER_ID_VERIFICATION "$FIRM_DIR" "$WORK_DIR/services"
+              DISABLE_SIGNATURE_VERIFICATION "$FIRM_DIR" "$WORK_DIR/services"
           fi
 
           # Rebuild services.jar so every patch above lands in the ROM.

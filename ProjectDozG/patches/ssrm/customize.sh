@@ -2,16 +2,101 @@
 
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/scripts/lib/common.sh"
 
+_PATCH_SSRM_WARNING() {
+    local EXTRACTED_FIRM_DIR="$1"
+
+    if [ -z "$EXTRACTED_FIRM_DIR" ]; then
+        echo "- Firmware directory not set, skipping SSRM warning patch."
+        return 0
+    fi
+
+    local SDHMS_APK="${EXTRACTED_FIRM_DIR}/system/system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk"
+    if [ ! -f "$SDHMS_APK" ]; then
+        SDHMS_APK="$(find "${EXTRACTED_FIRM_DIR}/system" -type f -name 'SamsungDeviceHealthManagerService.apk' 2>/dev/null | sed -n '1p')"
+    fi
+
+    if [ -z "${SDHMS_APK:-}" ] || [ ! -f "$SDHMS_APK" ]; then
+        echo "- SamsungDeviceHealthManagerService.apk not found, skipping SSRM warning patch."
+        return 0
+    fi
+
+    local FW_DIR="${QT_DIR}/external-bin/java/apktool/framework"
+    local TAG="ONEUI"
+    local BASE_WORK="${WORK_DIR:-${QT_DIR}/work}"
+    local WORK_TMP="${BASE_WORK}/ssrm_sdhms"
+    local OUT_APK="${WORK_TMP}/SamsungDeviceHealthManagerService.apk"
+    local FRAMEWORK_RES="${EXTRACTED_FIRM_DIR}/system/system/framework/framework-res.apk"
+
+    rm -rf "$WORK_TMP"
+    mkdir -p "$WORK_TMP" "$FW_DIR"
+
+    echo "- Patching SSRM warning in: $SDHMS_APK"
+
+    if [ -f "$FRAMEWORK_RES" ]; then
+        _RUN_APKTOOL_QT if -p "$FW_DIR" -t "$TAG" "$FRAMEWORK_RES" >/dev/null 2>&1 || true
+    fi
+
+    if ! _RUN_APKTOOL_QT d -f -p "$FW_DIR" -t "$TAG" -o "$WORK_TMP/d" "$SDHMS_APK"; then
+        echo "- Failed to decode SamsungDeviceHealthManagerService.apk, skipping."
+        rm -rf "$WORK_TMP"
+        return 0
+    fi
+
+    local MATCHES COUNT MATCH METHOD
+    MATCHES="$(grep -RFl --include='*.smali' '"SSRM Warning"' "$WORK_TMP/d" 2>/dev/null || true)"
+    COUNT="$(printf '%s\n' "$MATCHES" | sed '/^$/d' | wc -l)"
+
+    if [ "$COUNT" -ne 1 ]; then
+        echo "- SSRM warning method not found (matches: $COUNT), skipping."
+        rm -rf "$WORK_TMP"
+        return 0
+    fi
+
+    MATCH="$MATCHES"
+    METHOD="$(awk '/^\.method/ { method = $NF } /"SSRM Warning"/ { print method; exit }' "$MATCH")"
+
+    if [ -z "$METHOD" ]; then
+        echo "- Failed to resolve the SSRM warning method, skipping."
+        rm -rf "$WORK_TMP"
+        return 0
+    fi
+
+    local NULL_BODY='
+    .locals 0
+
+    return-void
+    '
+
+    REPLACE_SMALI_METHOD "$MATCH" "$METHOD" "$NULL_BODY"
+
+    if ! _RUN_APKTOOL_QT b -p "$FW_DIR" -o "$OUT_APK" "$WORK_TMP/d"; then
+        echo "- Failed to rebuild SamsungDeviceHealthManagerService.apk, keeping original."
+        rm -rf "$WORK_TMP"
+        return 0
+    fi
+
+    if ! _SIGN_APK_QT "$OUT_APK"; then
+        echo "- Failed to sign SamsungDeviceHealthManagerService.apk, keeping original."
+        rm -rf "$WORK_TMP"
+        return 0
+    fi
+
+    cp -f "$OUT_APK" "$SDHMS_APK"
+    rm -rf "$WORK_TMP"
+    echo "- SSRM warning method disabled."
+}
+
 PATCH_SSRM() {
     echo " "
 
-    if [ "$#" -ne 1 ]; then
-        echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_SSRM_DIRECTORY>"
+    if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
+        echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_SSRM_DIRECTORY> [EXTRACTED_FIRM_DIRECTORY]"
         return 1
     fi
     SHOW_MODULE_PROP patches ssrm
 
     local SSRM_DIR="$1"
+    local EXTRACTED_FIRM_DIR="${2:-${FIRM_DIR:-}}"
     local FILE="$SSRM_DIR/smali/com/android/server/ssrm/Feature.smali"
     local FOUND
 
@@ -81,6 +166,8 @@ PATCH_SSRM() {
     else
         echo "- Stock SIOP policy file name not found."
     fi
+
+    _PATCH_SSRM_WARNING "$EXTRACTED_FIRM_DIR"
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
