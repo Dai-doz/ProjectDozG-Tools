@@ -1,3 +1,5 @@
+DECODE_APK "system" "system/framework/framework.jar"
+
 # One UI 8.5 ships framework classes3.dex at the 65,535 method-reference
 # limit. Keybox/PIF add cross-dex hook references to classes in this dex, so
 # leave some headroom by relocating an unrelated framework class to classes6.
@@ -8,3 +10,6 @@ if [ "$SOURCE_PLATFORM_SDK_VERSION" -ge 36 ] && \
     EVAL "mkdir -p \"$APKTOOL_DIR/system/framework/framework.jar/smali_classes6/android/os\""
     EVAL "mv \"$APKTOOL_DIR/system/framework/framework.jar/smali_classes3/android/os/BaseBundle.smali\" \"$APKTOOL_DIR/system/framework/framework.jar/smali_classes6/android/os/BaseBundle.smali\""
 fi
+
+LOG "- Introducing KeyboxImitationHooks in /system/system/framework/framework.jar"
+RUN_UNICA_PYTHON "system" "system/framework/framework.jar" "$MODPATH/patch_framework.py"

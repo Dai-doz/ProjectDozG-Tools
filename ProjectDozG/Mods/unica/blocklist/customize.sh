@@ -1,4 +1,4 @@
 DELETE_FROM_WORK_DIR "system" "system/etc/ldu_blocklist.xml"
 
-APPLY_PATCH "system" "system/framework/services.jar" \
-    "$MODPATH/services.jar/0001-Allow-custom-PackageBlockListPolicy.patch"
+LOG "- Applying custom PackageBlockListPolicy to /system/system/framework/services.jar"
+RUN_UNICA_PYTHON "system" "system/framework/services.jar" "$MODPATH/patch_services.py"

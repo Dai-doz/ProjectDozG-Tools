@@ -79,7 +79,16 @@ fi
 unset MIRACLE_SOUNDALIVE
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_PERSONALIZED_DATA_CORE" "TRUE"
 SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_MSCH_SUPPORT_NLSEARCH" "TRUE"
-DECODE_APK "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk"
+
+LOG "- Resolving EnvironmentAdaptiveDisplay framework resources by name"
+RUN_UNICA_PYTHON "system" "system/priv-app/EnvironmentAdaptiveDisplay/EnvironmentAdaptiveDisplay.apk" \
+    "$SRC_DIR/ProjectDozG/Mods/unica_mods/patch_ead_resources.py"
+LOG "- Patching SamsungSmartSuggestions for S26 AI features"
+RUN_UNICA_PYTHON "system" "system/priv-app/SamsungSmartSuggestions/SamsungSmartSuggestions.apk" \
+    "$MODPATH/patch_smartsuggestions.py"
+LOG "- Enabling Galaxy AI notification highlights in SecSettings"
+RUN_UNICA_PYTHON "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "$MODPATH/patch_secsettings.py"
 
 # Keep the Game Booster app paired with the donor's framework.
 ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" \

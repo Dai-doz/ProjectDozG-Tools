@@ -52,6 +52,7 @@ SET_PROP "vendor" "ro.config.media_sound" "Media_preview_Over_the_horizon.ogg"
 SET_PROP "vendor" "ro.config.ringtone_2" "${SOUND_PREFIX}Atomic_Bell.ogg"
 SET_PROP "vendor" "ro.config.notification_sound_2" "${SOUND_PREFIX}Three_Star.ogg"
 unset SOUND_FILE SOUND_NAME SOUND_OUTPUT SOUND_HAPTIC SOUND_CHANNELS SOUND_AUDIO_CHANNELS SOUND_FILTER SOUND_PREFIX
-APPLY_PATCH "system" "system/priv-app/SecSoundPicker/SecSoundPicker.apk" \
-    "$MODPATH/brandsound/SecSoundPicker.apk/0001-Enable-SUPPORT_SAMSUNG_BRAND_SOUND_ONEUI_7.patch"
+LOG "- Enabling SUPPORT_SAMSUNG_BRAND_SOUND_ONEUI_7 in SecSoundPicker.apk"
+RUN_UNICA_PYTHON "system" "system/priv-app/SecSoundPicker/SecSoundPicker.apk" \
+    "$SRC_DIR/ProjectDozG/Mods/unica_mods/patch_secsoundpicker.py"
 LOG_STEP_OUT

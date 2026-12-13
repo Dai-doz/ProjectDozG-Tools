@@ -2,6 +2,35 @@
 
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/scripts/lib/common.sh"
 
+MERGE_XML_SNIPPET() {
+    local TARGET="$1" SNIPPET="$2"
+    local INSTRUCTION CONTENT PATTERN
+    INSTRUCTION="$(head -n 1 "$SNIPPET")"
+    CONTENT="$(tail -n +2 "$SNIPPET")"
+    case "$INSTRUCTION" in
+        */a) PATTERN="${INSTRUCTION%/a}" ;;
+        */i) PATTERN="${INSTRUCTION%/i}" ;;
+        *)
+            echo -e "! Unsupported XML snippet instruction: $INSTRUCTION"
+            return 1
+            ;;
+    esac
+    PATTERN="${PATTERN#/}"
+    python3 - "$TARGET" "$PATTERN" "$CONTENT" "${INSTRUCTION: -1}" <<'PY'
+import sys
+
+target, pattern, content, mode = sys.argv[1:5]
+with open(target) as f:
+    lines = f.readlines()
+matches = [i for i, line in enumerate(lines) if pattern in line]
+if len(matches) != 1:
+    raise SystemExit(f"{target}: expected 1 line matching {pattern!r}, found {len(matches)}")
+lines.insert(matches[0] + (1 if mode == "a" else 0), content + "\n")
+with open(target, "w") as f:
+    f.writelines(lines)
+PY
+}
+
 PATCH_SEC_SETTINGS() {
     echo " "
     echo -e "Patch SecSettings"
@@ -14,17 +43,21 @@ PATCH_SEC_SETTINGS() {
     SHOW_MODULE_PROP Mods settings
 
     local EXTRACTED_FIRM_DIR="$1"
-    local SDK_FULL
+    local SDK_FULL OVERLAY_DIR
     SDK_FULL="$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.version.sdk_full")"
 
-    if [ "$SDK_FULL" != "36.1" ]; then
-        echo -e "- SecSettings patch only targets ro.build.version.sdk_full=36.1 (found: '${SDK_FULL:-unset}'). Skipping."
-        return 0
-    fi
+    case "$SDK_FULL" in
+        36.1) OVERLAY_DIR="SecSettings.apk" ;;
+        37|37.*) OVERLAY_DIR="SecSettings-37.apk" ;;
+        *)
+            echo -e "- SecSettings patch only targets ro.build.version.sdk_full=36.1 or 37.x (found: '${SDK_FULL:-unset}'). Skipping."
+            return 0
+            ;;
+    esac
 
     local TARGET_DIR="${EXTRACTED_FIRM_DIR}/system/system/priv-app/SecSettings"
     local INPUT_APK="${TARGET_DIR}/SecSettings.apk"
-    local MOD_DIR="${QT_DIR}/ProjectDozG/Mods/settings/SecSettings.apk"
+    local MOD_DIR="${QT_DIR}/ProjectDozG/Mods/settings/${OVERLAY_DIR}"
     local APKTOOL_JAR="${QT_DIR}/external-bin/java/apktool.jar"
     local FW_DIR="${QT_DIR}/external-bin/java/apktool/framework"
     local SIGNAPK_JAR="${QT_DIR}/external-bin/signapk/signapk.jar"
@@ -84,20 +117,8 @@ PATCH_SEC_SETTINGS() {
     fi
 
     if [ -f "$MOD_DIR/res/xml/sec_top_level_settings.xml" ] && [ -f "$WORK_TMP/d/res/xml/sec_top_level_settings.xml" ]; then
-        sed -i '/TopLevelAdvancedFeatures/{
-            r '"$MOD_DIR/res/xml/sec_top_level_settings.xml"'
-        }' "$WORK_TMP/d/res/xml/sec_top_level_settings.xml"
-    fi
-
-    if [ -f "$MOD_DIR/res/xml/sec_software_info_settings.xml" ]; then
-        for target in sec_software_info.xml sec_about_device_software_info.xml software_info.xml; do
-            if [ -f "$WORK_TMP/d/res/xml/$target" ]; then
-                sed -i '/one_ui_version/{
-                    r '"$MOD_DIR/res/xml/sec_software_info_settings.xml"'
-                }' "$WORK_TMP/d/res/xml/$target"
-                break
-            fi
-        done
+        MERGE_XML_SNIPPET "$WORK_TMP/d/res/xml/sec_top_level_settings.xml" \
+            "$MOD_DIR/res/xml/sec_top_level_settings.xml" || return 1
     fi
 
     for f in "$MOD_DIR"/res/values/*.xml; do
@@ -128,9 +149,13 @@ PATCH_SEC_SETTINGS() {
         }' "$WORK_TMP/d/res/$loc/strings.xml"
     done
 
-    [ -d "$MOD_DIR/smali" ] && { mkdir -p "$WORK_TMP/d/smali"; cp -a "$MOD_DIR/smali/." "$WORK_TMP/d/smali/"; }
-    [ -d "$MOD_DIR/smali_classes2" ] && { mkdir -p "$WORK_TMP/d/smali_classes2"; cp -a "$MOD_DIR/smali_classes2/." "$WORK_TMP/d/smali_classes2/"; }
-    [ -d "$MOD_DIR/smali_classes5" ] && { mkdir -p "$WORK_TMP/d/smali_classes5"; cp -a "$MOD_DIR/smali_classes5/." "$WORK_TMP/d/smali_classes5/"; }
+    for smali_dir in "$MOD_DIR"/smali "$MOD_DIR"/smali_classes*; do
+        [ -d "$smali_dir" ] || continue
+        smali_name="$(basename "$smali_dir")"
+        mkdir -p "$WORK_TMP/d/$smali_name"
+        cp -a "$smali_dir/." "$WORK_TMP/d/$smali_name/"
+    done
+    unset smali_dir smali_name
 
     echo "[-] [SecSettings] Applying SecOutDoorModePreferenceController dynamic patch..."
     OUTDOOR_CTRL="$(find "$WORK_TMP/d" -type f -name 'SecOutDoorModePreferenceController.smali' | sed -n '1p')"

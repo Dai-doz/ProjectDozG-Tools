@@ -6,8 +6,8 @@ DELETE_FROM_WORK_DIR "system" "system/lib64/libhal.wsm.samsung.so"
 DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.security.wsm.service-V1-ndk.so"
 
 # Add KnoxPatchHooks
-APPLY_PATCH "system" "system/framework/framework.jar" \
-    "$MODPATH/framework.jar/0001-Introduce-KnoxPatchHooks.patch"
+LOG "- Introducing KnoxPatchHooks in /system/system/framework/framework.jar"
+RUN_UNICA_PYTHON "system" "system/framework/framework.jar" "$MODPATH/patch_framework.py"
 SMALI_PATCH "system" "system/framework/framework.jar" \
     "smali/android/app/Instrumentation.smali" "replace" \
     'newApplication(Ljava/lang/Class;Landroid/content/Context;)Landroid/app/Application;' \
@@ -20,17 +20,18 @@ SMALI_PATCH "system" "system/framework/framework.jar" \
     'return-object p0' \
     '    invoke-static {p3}, Lio/mesalabs/unica/KnoxPatchHooks;->init(Landroid/content/Context;)V\n\n    return-object p0' \
     > /dev/null
-APPLY_PATCH "system" "system/framework/knoxsdk.jar" \
-    "$MODPATH/knoxsdk.jar/0001-Introduce-KnoxPatchHooks.patch"
+LOG "- Introducing KnoxPatchHooks in /system/system/framework/knoxsdk.jar"
+RUN_UNICA_PYTHON "system" "system/framework/knoxsdk.jar" "$MODPATH/patch_knoxsdk.py"
 
 # Bypass ICD verification
 SMALI_PATCH "system" "system/framework/samsungkeystoreutils.jar" \
     "smali/com/samsung/android/security/keystore/AttestParameterSpec.smali" "return" \
     'isVerifiableIntegrity()Z' 'true'
-APPLY_PATCH "system" "system/framework/services.jar" \
-    "$MODPATH/services.jar/0001-Bypass-ICD-verification.patch"
-APPLY_PATCH "system" "system/framework/services.jar" \
-    "$MODPATH/services.jar/0002-Test-bypass-Knox-key-installability.patch"
+LOG "- Bypassing ICD verification in /system/system/framework/services.jar"
+RUN_UNICA_PYTHON "system" "system/framework/services.jar" "$MODPATH/patch_services.py"
+SMALI_PATCH "system" "system/framework/services.jar" \
+    "smali/com/android/server/knox/dar/DarManagerService.smali" "return" \
+    'isKnoxKeyInstallable()Z' 'true'
 
 # Disable SAK in DarManagerService
 SMALI_PATCH "system" "system/framework/services.jar" \

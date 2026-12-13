@@ -6,12 +6,12 @@ atualizações da própria ROM, com a interface normal de "Atualização de
 software".
 
 Este arquivo não entra na ROM: `scripts/internal/apply_modules.sh` só copia
-as pastas de partição (`system/`, `vendor/`...), roda o `customize.sh` e
-aplica `smali/`.
+as pastas de partição (`system/`, `vendor/`...), roda o `customize.sh`, que
+aplica as edições de `patch_fotaagent.py`.
 
 ## Fluxo
 
-1. **Verificação.** `io.unica.fota.UpdateChecker` (patch 0018) lê o manifesto
+1. **Verificação.** `io.unica.fota.UpdateChecker` lê o manifesto
    JSON da URL em `ro.unica.ota.manifest` e compara com `ro.unica.timestamp`.
    A verificação roda em dois casos:
    - **sozinha**, pelo alarme de polling do próprio app: 5 a 10 minutos depois
@@ -33,46 +33,44 @@ aplica `smali/`.
    chaves da Samsung pelo certificado que assina os zips da ROM
    (`aosp_testkey`, ou `unica_ota` quando `ROM_IS_OFFICIAL=true`).
 4. **Instalação.** O app grava `/cache/recovery/openrecoveryscript`
-   (`install <pacote>` e `reboot`, patch 0014) e reinicia para o TWRP. O TWRP
+   (`install <pacote>` e `reboot`) e reinicia para o TWRP. O TWRP
    não lê o `--update_package` do RecoverySystem, porque lê os comandos antes
    de montar o /cache.
 5. **Resultado.** Antes de reiniciar, o app grava `FOTA` em
    `/cache/fota/fota.status`. O updater-script troca esse valor por `FAIL` logo
    no começo e por `DONE` no fim (`PRINT_FOTA_STATUS` em
    `scripts/utils/build_utils.sh`). No boot, o app lê o resultado, mostra
-   sucesso ou falha, apaga o pacote e fecha o job (patches 0015 a 0017).
+   sucesso ou falha, apaga o pacote e fecha o job.
 
 Os zips incrementais sempre levam o `fota.status`. O zip completo e o
 flashable só levam com `make_rom.sh -u` (`FOTA_STATUS_IN_FULL_ZIP`). Fora de
 uma instalação feita pelo app, o arquivo não existe e a linha não faz nada.
 
-## Patches
+## Edições
 
-| Patch | O que faz |
-|---|---|
-| 0001 | Bloqueia a API REST de FOTA da Samsung (registro, push, `version.xml`, heartbeat, campanhas) |
-| 0002 | Bloqueia as sessões OMA-DM com o servidor da Samsung |
-| 0003 | Bloqueia os relatórios de resultado (UpdateReporter) |
-| 0004 | Bloqueia o Samsung Analytics (envio, termos, política) |
-| 0005 | Desliga o DiagMon |
-| 0006 | Nunca registra push (FCM ou Samsung SPP) |
-| 0007 | Mantém a URL do DD nos jobs criados pela ROM |
-| 0008 | `io.unica.fota.UpdateReceiver`: inicia um job a partir de uma URL de DD (protegido por `DUMP`, só shell/sistema; usado para depuração) |
-| 0009 | Mantém o auto-init do FCM desligado |
-| 0010 | Job sem comando DM Exec é `DownloadAndUpdate` |
-| 0011 | DD sem `installNotifyURI`: não envia relatório de download |
-| 0012 | Informa o aparelho como registrado no agendador, senão ele reseta o app e perde o download |
-| 0013 | Não recusa instalar por o binário não ser "oficial" |
-| 0014 | Grava o `openrecoveryscript` para o TWRP |
-| 0015 | `isRegistered()` verdadeiro, para o boot retomar o job e ler o resultado |
-| 0016 | A retomada no boot mantém jobs sem DM Exec |
-| 0017 | Fecha o job sem esperar a sessão DM de relatório que o 0002 bloqueia: apaga o pacote e roda o `IDMFumoTaskDmFinish`, o mesmo encerramento de quando o servidor responde `FINISH`. Ele tira a notificação "Conectando ao servidor" e manda `SCHEDULE_FINISH`. O `FINISH_AND_EXECUTE` (0x3f5), usado antes, esperava um próximo pacote e deixava o job aberto |
-| 0018 | `io.unica.fota.UpdateChecker`: manifesto da ROM no lugar da Samsung, no polling e no botão. `io.unica.fota.PartProxy`: pacotes em partes servidos como um arquivo em 127.0.0.1 |
-| 0019 | Falha de download fecha o job como no 0017, em vez da sessão DM que reporta a falha. O 0002 bloqueia essa sessão, que repetia para sempre com "Conectando ao servidor" na tela, e o job pendente fazia o UpdateChecker ignorar novas buscas |
-| 0020 | O `HttpURLConnection` define o `Host`. O DlAgent fixava o `Host` da primeira URL também depois do redirecionamento, e o CDN dos arquivos de release do GitHub responde 500 a `Host: github.com` |
+- Bloqueia a API REST de FOTA da Samsung (registro, push, `version.xml`, heartbeat, campanhas).
+- Bloqueia as sessões OMA-DM com o servidor da Samsung.
+- Bloqueia os relatórios de resultado (UpdateReporter).
+- Bloqueia o Samsung Analytics (envio, termos, política).
+- Desliga o DiagMon.
+- Nunca registra push (FCM ou Samsung SPP).
+- Mantém a URL do DD nos jobs criados pela ROM.
+- `io.unica.fota.UpdateReceiver`: inicia um job a partir de uma URL de DD (protegido por `DUMP`, só shell/sistema; usado para depuração).
+- Mantém o auto-init do FCM desligado.
+- Job sem comando DM Exec é `DownloadAndUpdate`.
+- DD sem `installNotifyURI`: não envia relatório de download.
+- Informa o aparelho como registrado no agendador, senão ele reseta o app e perde o download.
+- Não recusa instalar por o binário não ser "oficial".
+- Grava o `openrecoveryscript` para o TWRP.
+- `isRegistered()` verdadeiro, para o boot retomar o job e ler o resultado.
+- A retomada no boot mantém jobs sem DM Exec.
+- Fecha o job sem esperar a sessão DM de relatório bloqueada acima: apaga o pacote e roda o `IDMFumoTaskDmFinish`, o mesmo encerramento de quando o servidor responde `FINISH`. Ele tira a notificação "Conectando ao servidor" e manda `SCHEDULE_FINISH`. O `FINISH_AND_EXECUTE` (0x3f5), usado antes, esperava um próximo pacote e deixava o job aberto.
+- `io.unica.fota.UpdateChecker`: manifesto da ROM no lugar da Samsung, no polling e no botão. `io.unica.fota.PartProxy`: pacotes em partes servidos como um arquivo em 127.0.0.1.
+- Falha de download fecha o job do mesmo jeito, em vez da sessão DM que reporta a falha. Essa sessão repetia para sempre com "Conectando ao servidor" na tela, e o job pendente fazia o UpdateChecker ignorar novas buscas.
+- O `HttpURLConnection` define o `Host`. O DlAgent fixava o `Host` da primeira URL também depois do redirecionamento, e o CDN dos arquivos de release do GitHub responde 500 a `Host: github.com`.
 
 Nunca desative este módulo enquanto o FotaAgent estiver na ROM: o app sem
-patch registra o aparelho na Samsung no primeiro boot.
+as edições registra o aparelho na Samsung no primeiro boot.
 
 ## Manifesto
 
@@ -320,15 +318,16 @@ unica/mods/fotaagent/src/build.sh \
     /caminho/de/saida
 ```
 
-Copie `io/unica/fota/*.smali` da saída para `smali_classes2/io/unica/fota/`
-do app decompilado com os patches 0001 a 0017, refaça as edições do 0018
-(`DmSessionStarter`, `PollingStartState`, `PollingTimer`, `PollingInfo` e
-`IDMApplication`) e gere o patch de novo com `git format-patch --zero-commit`.
+Copie `io/unica/fota/*.smali` da saída para
+`files/FotaAgent.apk/smali_classes2/io/unica/fota/`; o `customize.sh` copia
+essa árvore sobre o app decodificado. Depois ajuste as edições de
+`patch_fotaagent.py` (`DmSessionStarter`, `PollingStartState`, `PollingTimer`,
+`PollingInfo` e `IDMApplication`).
 
 ## Testes no aparelho
 
 ```bash
-# Inicia um job direto por uma URL de DD (patch 0008; o shell do ADB já tem DUMP)
+# Inicia um job direto por uma URL de DD (o shell do ADB já tem DUMP)
 adb shell am broadcast --include-stopped-packages -a io.unica.fota.START_UPDATE \
     -n com.wssyncmldm/io.unica.fota.UpdateReceiver --es dd_url <url-do-dd>
 
@@ -359,11 +358,12 @@ em 4 partes, baixada, verificada e instalada pelo app. Depois da instalação,
 o job agora fecha (pacote apagado, `SCHEDULE_FINISH`, sem a notificação
 "Conectando ao servidor" presa).
 
-Em 2026-11-09, incremental de 163 MB pela release do GitHub. O DlAgent sem o
-0020 recebia 500 no 302 do link da release (o `Host: github.com:443` ia junto
-para o CDN) e a falha travava em "Conectando ao servidor" (corrigido pelo
-0019). O `fota_release.py` agora lista o zip sem divisão como uma parte, então
-o pacote passa pelo PartProxy, que segue o redirecionamento sozinho, também
-nas builds sem o 0020. Baixado pelo app com o manifesto corrigido.
+Em 2026-11-09, incremental de 163 MB pela release do GitHub. O DlAgent sem a
+correção do `Host` recebia 500 no 302 do link da release (o `Host:
+github.com:443` ia junto para o CDN) e a falha travava em "Conectando ao
+servidor" (corrigido pelo fechamento do job na falha de download). O
+`fota_release.py` agora lista o zip sem divisão como uma parte, então o pacote
+passa pelo PartProxy, que segue o redirecionamento sozinho, também nas builds
+sem a correção do `Host`. Baixado pelo app com o manifesto corrigido.
 
 Falta validar: a hospedagem no Google Drive.

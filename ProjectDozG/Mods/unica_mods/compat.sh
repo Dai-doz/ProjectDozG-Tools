@@ -353,6 +353,22 @@ APPLY_PATCH() {
     patch -p1 -d "$TARGET" --forward --no-backup-if-mismatch -s < "$PATCH" > /dev/null || return 1
 }
 
+RUN_UNICA_PYTHON() {
+    CHECK_NON_EMPTY_PARAM "PARTITION" "$1" || return 1
+    CHECK_NON_EMPTY_PARAM "FILE" "$2" || return 1
+    CHECK_NON_EMPTY_PARAM "SCRIPT" "$3" || return 1
+
+    local PARTITION="$1" FILE="${2#/}" SCRIPT="$3" TARGET
+    shift 3
+    [ -f "$SCRIPT" ] || { LOGE "File not found: $SCRIPT"; return 1; }
+
+    DECODE_APK "$PARTITION" "$FILE" || return 1
+    TARGET="$APKTOOL_DIR/$PARTITION/${FILE//system\//}"
+
+    PYTHONPATH="$SRC_DIR/ProjectDozG/Mods/unica_mods${PYTHONPATH:+:$PYTHONPATH}" \
+        python3 "$SCRIPT" "$TARGET" "$@" || return 1
+}
+
 SMALI_PATCH() {
     CHECK_NON_EMPTY_PARAM "PARTITION" "$1" || return 1
     CHECK_NON_EMPTY_PARAM "FILE" "$2" || return 1
@@ -390,6 +406,22 @@ SMALI_PATCH() {
     fi
 
     local FILE_PATH="$APKTOOL_DIR/$PARTITION/${FILE//system\//}"
+    if [ ! -f "$FILE_PATH/$SMALI" ]; then
+        local SMALI_REL="$SMALI" RESOLVED=""
+        if [[ "$SMALI_REL" == smali/* || "$SMALI_REL" == smali_classes*/* ]]; then
+            SMALI_REL="${SMALI_REL#*/}"
+        fi
+        RESOLVED="$(find "$FILE_PATH" -maxdepth 1 -type d -name 'smali*' | LC_ALL=C sort |
+            while IFS= read -r d; do
+                if [ -f "$d/$SMALI_REL" ]; then
+                    printf '%s\n' "${d#"$FILE_PATH/"}/$SMALI_REL"
+                    break
+                fi
+            done)"
+        if [ -n "$RESOLVED" ]; then
+            SMALI="$RESOLVED"
+        fi
+    fi
     if [ ! -f "$FILE_PATH/$SMALI" ]; then
         LOGE "Smali not found: /$PARTITION/$FILE/$SMALI"
         return 1
@@ -607,10 +639,10 @@ _unica_meta_entry() {
     if [ "$IS_TOP" = "true" ] && [ -n "$LABEL" ]; then
         FC_LINE="$ESC_ENTRY $LABEL"
     elif [ -f "$SRC_FC" ]; then
-        LINE="$(awk -v k="$ESC_ENTRY" '$1 == k { print; exit }' "$SRC_FC")"
+        LINE="$(K="$ESC_ENTRY" awk '$1 == ENVIRON["K"] { print; exit }' "$SRC_FC")"
         if [ -z "$LINE" ]; then
-            LINE="$(awk -v k="/$SKEY" '
-                { p = $1; gsub(/\\\\/, "", p); if (p == k) { print; exit } }
+            LINE="$(K="/$SKEY" awk '
+                { p = $1; gsub(/\\/, "", p); if (p == ENVIRON["K"]) { print; exit } }
             ' "$SRC_FC")"
         fi
         [ -n "$LINE" ] && FC_LINE="$ESC_ENTRY ${LINE#* }"
@@ -748,7 +780,7 @@ DELETE_FROM_WORK_DIR() {
         awk -v p="$ENTRY" '$1 != p && index($1, p "/") != 1' \
             "$WORK_DIR/config/${CONFIG_PART}_fs_config" > "$WORK_DIR/config/${CONFIG_PART}_fs_config.tmp" &&
             mv -f "$WORK_DIR/config/${CONFIG_PART}_fs_config.tmp" "$WORK_DIR/config/${CONFIG_PART}_fs_config"
-        awk -v p="$ESC" '$1 != p && index($1, p "/") != 1' \
+        P="$ESC" awk '$1 != ENVIRON["P"] && index($1, ENVIRON["P"] "/") != 1' \
             "$WORK_DIR/config/${CONFIG_PART}_file_contexts" > "$WORK_DIR/config/${CONFIG_PART}_file_contexts.tmp" &&
             mv -f "$WORK_DIR/config/${CONFIG_PART}_file_contexts.tmp" "$WORK_DIR/config/${CONFIG_PART}_file_contexts"
     fi

@@ -14,8 +14,10 @@ EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zi
 
 DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
 
-APPLY_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
-    "$MODPATH/suggestions/SecSettings.apk/0001-Launch-UN1CA-Updates-from-suggestions.patch"
+LOG "- Launching UN1CA Updates from SecSettings suggestions"
+RUN_UNICA_PYTHON "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "$SRC_DIR/ProjectDozG/Mods/unica_mods/patch_fota_suggestion.py" \
+    "io.mesalabs.choidujour" "io.mesalabs.choidujour.activity.HomeActivity"
 
 # Disable stock OTA references
 SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \

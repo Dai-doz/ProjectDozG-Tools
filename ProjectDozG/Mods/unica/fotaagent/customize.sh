@@ -96,6 +96,10 @@ unset OTA_CERT OTACERTS_TMP
 
 LOG_STEP_OUT
 
+LOG_STEP_IN "- Applying the ROM updater to FotaAgent"
+RUN_UNICA_PYTHON "system" "system/priv-app/FotaAgent/FotaAgent.apk" "$MODPATH/patch_fotaagent.py"
+LOG_STEP_OUT
+
 # Where UpdateChecker looks for ROM updates. Override with
 # ROM_OTA_MANIFEST_URL; an empty value disables update checks.
 ROM_OTA_MANIFEST_URL="${ROM_OTA_MANIFEST_URL-https://github.com/At30c/ShitStockModOrSomething/releases/latest/download/ota-$TARGET_CODENAME.json}"

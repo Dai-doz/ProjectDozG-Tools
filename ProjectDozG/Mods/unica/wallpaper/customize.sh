@@ -106,10 +106,11 @@ for f in "$APKTOOL_DIR/system/priv-app/wallpaper-res/wallpaper-res.apk/res/raw/v
 done
 ADD_TO_WORK_DIR "$SOURCE_FIRMWARE" "system" \
     "system/priv-app/SpriteWallpaper/SpriteWallpaper.apk" 0 0 644 "u:object_r:system_file:s0"
-APPLY_PATCH "system" "system/priv-app/SpriteWallpaper/SpriteWallpaper.apk" \
-    "$SRC_DIR/ProjectDozG/Mods/unica/miracle/wallpaper/SpriteWallpaper-S26.apk/0001-Use-S26-motion-fallback-at-60fps.patch"
-APPLY_PATCH "system" "system/priv-app/wallpaper-res/wallpaper-res.apk" \
-    "$SRC_DIR/ProjectDozG/Mods/unica/miracle/wallpaper/wallpaper-res-S26.apk/0001-Adjust-S26-metadata-for-60fps.patch"
+LOG "- Adjusting SpriteWallpaper and wallpaper-res metadata for 60fps"
+RUN_UNICA_PYTHON "system" "system/priv-app/SpriteWallpaper/SpriteWallpaper.apk" \
+    "$MODPATH/patch_wallpaper.py" "sprite"
+RUN_UNICA_PYTHON "system" "system/priv-app/wallpaper-res/wallpaper-res.apk" \
+    "$MODPATH/patch_wallpaper.py" "res"
 
 unset WALLPAPER_RES_DIR
 unset -f ENCODE_MP4 COMPRESS_WEBP CACHE_WALLPAPER

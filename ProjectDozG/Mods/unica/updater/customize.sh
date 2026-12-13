@@ -13,6 +13,11 @@ ADD_TO_WORK_DIR "$MODPATH" "system" "."
 
 DECODE_APK "system" "system/priv-app/SecSettings/SecSettings.apk"
 
+LOG "- Launching ArtisanROM Updates from SecSettings suggestions"
+RUN_UNICA_PYTHON "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "$SRC_DIR/ProjectDozG/Mods/unica_mods/patch_fota_suggestion.py" \
+    "com.artisan.updater" "com.artisan.updater.SecSettingsActivity"
+
 LOG "- Patching /system/system/etc/security/otacerts.zip"
 EVAL "rm \"$WORK_DIR/system/system/etc/security/otacerts.zip\""
 EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zip\" \"./security/artisanrom_ota.x509.pem\""

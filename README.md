@@ -149,5 +149,6 @@ This project is licensed under the **GNU GPL v3** — see the [LICENSE](LICENSE)
 <div align="center">
 
 Made with 💙 by the ProjectDozG team.
+We're always open source 
 
 </div>

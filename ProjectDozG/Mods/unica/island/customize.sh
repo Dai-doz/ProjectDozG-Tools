@@ -9,10 +9,7 @@ if [[ "$TARGET_CODENAME" =~ ^(dm1q|dm2q|dm3q|b5q|q5q|x1q|x1s|y2q|y2s|z3q|z3s|c1q
         ABORT "The old APK-based island is already in the decoded target. Rebuild from a clean target for the source port."
         return 1
     fi
-    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-        "$MODPATH/patches/0001-Add-native-Dynamic-Island-renderer.patch" || return 1
-    APPLY_PATCH "system_ext" "priv-app/SystemUI/SystemUI.apk" \
-        "$MODPATH/patches/0002-Connect-native-Dynamic-Island-to-SystemUI.patch" || return 1
+    RUN_UNICA_PYTHON "system_ext" "priv-app/SystemUI/SystemUI.apk" "$MODPATH/patch_systemui.py" || return 1
 
     # Prevent classes3.dex 65536 reference overflow on S26+ SystemUI after injecting Dynamic Island
     SYSTEMUI_APK_DIR="$APKTOOL_DIR/system_ext/priv-app/SystemUI/SystemUI.apk"
