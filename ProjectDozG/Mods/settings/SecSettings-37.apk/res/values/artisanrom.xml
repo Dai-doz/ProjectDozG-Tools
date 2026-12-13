@@ -13,12 +13,12 @@ Thanks for used our ROM, any suggestions, update for ProjectDozG will be welcome
 &#160;</string>
 
     <string name="maintainer_1_name">Dai-doz</string>
-    <string name="maintainer_1_role">Lead Developer / Exynos850 Maintainer</string>
+    <string name="maintainer_1_role">Owner - Exynos850 Maintainer</string>
     <string name="maintainer_1_github">Dai-doz</string>
     <string name="maintainer_1_avatar">Dai-doz</string>
     
     <string name="maintainer_2_name">LucasTheLarper</string>
-    <string name="maintainer_2_role">G80 Maintainer / Developer / Lead Admin</string>
+    <string name="maintainer_2_role">G80 Maintainer - Developer - Co Owner</string>
     <string name="maintainer_2_github">foxkhang26200</string>
     <string name="maintainer_2_avatar">LucasTheLarper</string>
     
@@ -31,4 +31,14 @@ Thanks for used our ROM, any suggestions, update for ProjectDozG will be welcome
     <string name="maintainer_4_role">Tester</string>
     <string name="maintainer_4_github"></string>
     <string name="maintainer_4_avatar">Hannah</string>
+
+    <string name="maintainer_5_name">Trxx</string>
+    <string name="maintainer_5_role">Administrator</string>
+    <string name="maintainer_5_github">solucannogur-cpu</string>
+    <string name="maintainer_5_avatar">Trxx</string>
+
+    <string name="maintainer_6_name">Tran Phuong</string>
+    <string name="maintainer_6_role">Banner - Co Dev</string>
+    <string name="maintainer_6_github">lyghtlychee</string>
+    <string name="maintainer_6_avatar">TranPhuong</string>
 </resources>

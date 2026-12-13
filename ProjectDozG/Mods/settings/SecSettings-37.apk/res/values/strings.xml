@@ -75,9 +75,9 @@
     <string name="artisanrom_no_browser">No web browser available</string>
     <string name="artisanrom_no_github">developer does not have a GitHub account</string>
     <string name="rom_date">Signed ID</string>
-    <string name="rom_date_details">191126</string>
+    <string name="rom_date_details">Unavailable</string>
     <string name="rom_developer">Developer</string>
     <string name="rom_developer_name">Dai-doz</string>
     <string name="rom_name">ProjectDozG version</string>
-    <string name="rom_name_details">3.5.3</string>
+    <string name="rom_name_details">Action-tools</string>
 </resources>
