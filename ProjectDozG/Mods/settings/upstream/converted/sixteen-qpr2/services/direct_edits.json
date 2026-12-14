@@ -1,7 +1,8 @@
 {
-  "format": 1,
+  "format": 2,
   "branch": "sixteen-qpr2",
   "artifact": "services",
+  "special_edits": [],
   "edits": [
     {
       "path": "smali_classes2/com/android/server/wm/WindowManagerService$SettingsObserver.smali",

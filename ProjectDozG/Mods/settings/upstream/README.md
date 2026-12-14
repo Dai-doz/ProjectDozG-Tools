@@ -8,13 +8,12 @@ manifests and Smali overlays under `converted/`. `customize.sh` selects the
 matching branch from `ro.build.version.sdk_full`, decompiles both jars, and
 applies those converted edits before rebuilding them. The later services
 workflow can then apply its other service edits to the already updated jar.
+The Google Photos feature hook is inserted by class and method structure
+because Samsung builds move the relevant static initializer code.
 
-To regenerate the checked-in converted data after changing the archived
-sources, run:
-
-```sh
-python3 ProjectDozG/Mods/settings/convert_framework_services.py
-```
+The framework/services path in `customize.sh` applies the checked-in manifests
+and overlays with shell tools; it does not invoke a Python or Perl patcher or
+execute the archived diffs.
 
 The Settings APK's existing UN1CA hook edits remain in
 `../patch_upstream_settings.py` and are applied during `PATCH_SEC_SETTINGS`.
