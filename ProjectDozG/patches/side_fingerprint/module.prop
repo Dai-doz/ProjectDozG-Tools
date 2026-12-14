@@ -1,4 +1,4 @@
 id=side_fingerprint
-name=Side fingerprint patch
+name=Side fingerprint mapping
 author=Dai-doz
-description=Patches framework, SystemUI and SecSettings for side fingerprint.
+description=Maps side-mounted fingerprint sensors and disables display FOD on SDK 37.0.

@@ -139,13 +139,13 @@ on:
         default: "True"
 
       PATCH_SIDE_FINGERPRINT:
-        description: "Add side fingerprint sensor support (only runs on SDK 37.0 firmware, skipped otherwise)"
+        description: "Map a side-mounted fingerprint sensor and disable display FOD (SDK 37.0 only)"
         required: true
         type: choice
         options:
           - "True"
           - "False"
-        default: "False"
+        default: "True"
 
       PATCH_BLUETOOTH_LIBRARY:
         description: "Patch bluetooth library (True/False)"
@@ -428,10 +428,6 @@ jobs:
               DISABLE_SIGNATURE_VERIFICATION "$FIRM_DIR" "$WORK_DIR/services"
           fi
 
-          if [ "$PATCH_SIDE_FINGERPRINT" = "True" ]; then
-              PATCH_SIDE_FINGERPRINT_SERVICES "$FIRM_DIR" "$WORK_DIR/services"
-          fi
-
           # Rebuild services.jar so every patch above lands in the ROM.
           if [ -d "$WORK_DIR/services" ]; then
               RECOMPILE "$APKTOOL" "$FIRM_DIR/system/system/framework" "$WORK_DIR/services" "$WORK_DIR"
@@ -442,7 +438,7 @@ jobs:
               echo "✅ services.jar moved to rom."
           fi
 
-      - name: Patch side fingerprint (framework / SystemUI / SecSettings) - ${{ inputs.PATCH_SIDE_FINGERPRINT }}
+      - name: Side fingerprint sensor mapping (no display FOD) - ${{ inputs.PATCH_SIDE_FINGERPRINT }}
         run: |
           source "$(pwd)/scripts/ProjectDozG.sh"
 

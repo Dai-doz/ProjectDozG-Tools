@@ -1,24 +1,25 @@
 VBIMG="$FW_DIR/$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")/avb/vbmeta.img"
 if [ ! -f "$VBIMG" ]; then
-    ABORT "File not found: ${VBIMG//$SRC_DIR\//}"
-    return 1
-fi
+    echo "- vbmeta.img not found: ${VBIMG//$SRC_DIR\//}; skipping AVB property spoofing."
+    sed -i '/^rezetprop -n ro\.boot\.vbmeta\./d' \
+        "$WORK_DIR/system/system/bin/prophide.sh"
+else
+    if ! VBMETA_INFO="$(python3 "$MODPATH/read_vbmeta_info.py" "$VBIMG")"; then
+        ABORT "Unable to parse vbmeta image: ${VBIMG//$SRC_DIR\//}"
+        return 1
+    fi
+    read -r AVBSIZE PK_OFFSET PK_SIZE <<< "$VBMETA_INFO"
+    if ! [[ "$AVBSIZE" =~ ^[0-9]+$ && "$PK_OFFSET" =~ ^[0-9]+$ && "$PK_SIZE" =~ ^[0-9]+$ ]]; then
+        ABORT "Invalid vbmeta header values: $VBMETA_INFO"
+        return 1
+    fi
 
-if ! VBMETA_INFO="$(python3 "$MODPATH/read_vbmeta_info.py" "$VBIMG")"; then
-    ABORT "Unable to parse vbmeta image: ${VBIMG//$SRC_DIR\//}"
-    return 1
+    sed -i \
+        -e "s|VB_SIZE|$AVBSIZE|g" \
+        -e "s|PK_OFFSET|$PK_OFFSET|g" \
+        -e "s|PK_SIZE|$PK_SIZE|g" \
+        "$WORK_DIR/system/system/bin/prophide.sh"
 fi
-read -r AVBSIZE PK_OFFSET PK_SIZE <<< "$VBMETA_INFO"
-if ! [[ "$AVBSIZE" =~ ^[0-9]+$ && "$PK_OFFSET" =~ ^[0-9]+$ && "$PK_SIZE" =~ ^[0-9]+$ ]]; then
-    ABORT "Invalid vbmeta header values: $VBMETA_INFO"
-    return 1
-fi
-
-sed -i \
-    -e "s|VB_SIZE|$AVBSIZE|g" \
-    -e "s|PK_OFFSET|$PK_OFFSET|g" \
-    -e "s|PK_SIZE|$PK_SIZE|g" \
-    "$WORK_DIR/system/system/bin/prophide.sh"
 
 SEPOLICY="$WORK_DIR/system/system/etc/selinux/plat_sepolicy.cil"
 

@@ -138,6 +138,15 @@ on:
           - "False"
         default: "True"
 
+      PATCH_SIDE_FINGERPRINT:
+        description: "Map a side-mounted fingerprint sensor and disable display FOD (SDK 37.0 only)"
+        required: true
+        type: choice
+        options:
+          - "True"
+          - "False"
+        default: "True"
+
       PATCH_PRIVATE_SHARE:
         description: "Patch Samsung Private Share integrity check (True/False)"
         required: true
@@ -441,6 +450,14 @@ jobs:
           if [ -f "$WORK_DIR/services.jar" ]; then
               mv -f "$WORK_DIR/services.jar" "$FIRM_DIR/system/system/framework/"
               echo "All done, patch complete"
+          fi
+
+      - name: Side fingerprint sensor mapping (no display FOD) - ${{ inputs.PATCH_SIDE_FINGERPRINT }}
+        run: |
+          source "$(pwd)/scripts/ProjectDozG.sh"
+
+          if [ "$PATCH_SIDE_FINGERPRINT" = "True" ]; then
+              PATCH_SIDE_FINGERPRINT "$FIRM_DIR"
           fi
 
       - name: Patch bluetooth library- ${{ inputs.PATCH_BLUETOOTH_LIBRARY }}

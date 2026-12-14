@@ -43,6 +43,7 @@ ADD_CHINA_SMART_MANAGER "$FIRM_DIR"
 ADD_SAMSUNG_FLAGSHIP_APPS "$FIRM_DIR"
 APPLY_CUSTOM_FEATURES "$FIRM_DIR"
 INSTALL_FRAMEWORK "$APKTOOL" "$FIRM_DIR/system/system/framework/framework-res.apk"
+PATCH_SIDE_FINGERPRINT "$FIRM_DIR"
 
 DECOMPILE "$APKTOOL" "$FIRM_DIR/system/system/framework" "$FIRM_DIR/system/system/framework/ssrm.jar" "$WORK_DIR"
 DECOMPILE "$APKTOOL" "$FIRM_DIR/system/system/framework" "$FIRM_DIR/system/system/framework/services.jar" "$WORK_DIR"
