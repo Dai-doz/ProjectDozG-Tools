@@ -37,34 +37,77 @@ PATCH_SIDE_FINGERPRINT() {
 
     local FRAMEWORK_DIR="$EXTRACTED_FIRM_DIR/system/system/framework"
     local FRAMEWORK_JAR="$FRAMEWORK_DIR/framework.jar"
+    local SERVICES_JAR="$FRAMEWORK_DIR/services.jar"
+    local SETTINGS_APK="$EXTRACTED_FIRM_DIR/system/system/priv-app/SecSettings/SecSettings.apk"
+    local SYSTEMUI_APK="$EXTRACTED_FIRM_DIR/system_ext/priv-app/SystemUI/SystemUI.apk"
     local PATCH_DIR="${QT_DIR}/ProjectDozG/patches/side_fingerprint"
     local WORK_TMP="${WORK_DIR:-${QT_DIR}/WORK}/side_fingerprint"
+    local DECODE_DIR="$WORK_TMP/decoded"
+    local REBUILD_DIR="$WORK_TMP/rebuilt"
 
-    if [ ! -f "$FRAMEWORK_JAR" ]; then
-        echo "! framework.jar not found at $FRAMEWORK_JAR"
-        return 1
+    if [ ! -f "$SETTINGS_APK" ]; then
+        for SETTINGS_APK in \
+            "$EXTRACTED_FIRM_DIR/system/priv-app/SecSettings/SecSettings.apk" \
+            "$EXTRACTED_FIRM_DIR/system/system_ext/priv-app/SecSettings/SecSettings.apk"; do
+            [ -f "$SETTINGS_APK" ] && break
+        done
     fi
+    if [ ! -f "$SYSTEMUI_APK" ]; then
+        for SYSTEMUI_APK in \
+            "$EXTRACTED_FIRM_DIR/system/system_ext/priv-app/SystemUI/SystemUI.apk" \
+            "$EXTRACTED_FIRM_DIR/system/priv-app/SystemUI/SystemUI.apk" \
+            "$EXTRACTED_FIRM_DIR/system/system/priv-app/SystemUI/SystemUI.apk"; do
+            [ -f "$SYSTEMUI_APK" ] && break
+        done
+    fi
+
+    local ARTIFACT
+    for ARTIFACT in "$FRAMEWORK_JAR" "$SERVICES_JAR" "$SETTINGS_APK" "$SYSTEMUI_APK"; do
+        if [ ! -f "$ARTIFACT" ]; then
+            echo "! Side fingerprint artifact not found: $ARTIFACT"
+            return 1
+        fi
+    done
 
     rm -rf "$WORK_TMP"
-    mkdir -p "$WORK_TMP"
-    DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$FRAMEWORK_JAR" "$WORK_TMP" || return 1
+    mkdir -p "$DECODE_DIR" "$REBUILD_DIR"
+    DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$FRAMEWORK_JAR" "$DECODE_DIR" || return 1
+    DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$SERVICES_JAR" "$DECODE_DIR" || return 1
+    DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$SETTINGS_APK" "$DECODE_DIR" || return 1
+    DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$SYSTEMUI_APK" "$DECODE_DIR" || return 1
 
     PYTHONPATH="${QT_DIR}/ProjectDozG/Mods/unica_mods${PYTHONPATH:+:$PYTHONPATH}" \
-        python3 "$PATCH_DIR/patch_framework.py" "$WORK_TMP/framework" || return 1
+        python3 "$PATCH_DIR/patch_framework.py" "$DECODE_DIR/framework" || return 1
+    PYTHONPATH="${QT_DIR}/ProjectDozG/Mods/unica_mods${PYTHONPATH:+:$PYTHONPATH}" \
+        python3 "$PATCH_DIR/apply_direct_edits.py" \
+            "$DECODE_DIR/services" "$DECODE_DIR/SecSettings" "$DECODE_DIR/SystemUI" || return 1
 
-    if ! RECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$WORK_TMP/framework" "$WORK_TMP"; then
-        echo "! Failed to rebuild framework.jar with side fingerprint mapping."
-        return 1
+    local DECODED
+    for DECODED in framework services SecSettings SystemUI; do
+        if ! RECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$DECODE_DIR/$DECODED" "$REBUILD_DIR"; then
+            echo "! Failed to rebuild $DECODED with side fingerprint mapping."
+            return 1
+        fi
+    done
+
+    local OUTPUT
+    for OUTPUT in \
+        "$REBUILD_DIR/framework.jar" \
+        "$REBUILD_DIR/services.jar" \
+        "$REBUILD_DIR/SecSettings.apk" \
+        "$REBUILD_DIR/SystemUI.apk"; do
+        if [ ! -f "$OUTPUT" ]; then
+            echo "! Rebuilt side fingerprint artifact was not produced: $OUTPUT"
+            return 1
+        fi
     fi
 
-    if [ ! -f "$WORK_TMP/framework.jar" ]; then
-        echo "! Rebuilt framework.jar was not produced."
-        return 1
-    fi
-
-    mv -f "$WORK_TMP/framework.jar" "$FRAMEWORK_JAR" || return 1
-    rm -rf "$WORK_TMP/framework"
-    echo "- Side fingerprint sensor mapping applied; display FOD is disabled."
+    mv -f "$REBUILD_DIR/framework.jar" "$FRAMEWORK_JAR" || return 1
+    mv -f "$REBUILD_DIR/services.jar" "$SERVICES_JAR" || return 1
+    mv -f "$REBUILD_DIR/SecSettings.apk" "$SETTINGS_APK" || return 1
+    mv -f "$REBUILD_DIR/SystemUI.apk" "$SYSTEMUI_APK" || return 1
+    rm -rf "$WORK_TMP"
+    echo "- Side fingerprint support applied to framework, services, Settings, and SystemUI; display FOD is disabled."
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then

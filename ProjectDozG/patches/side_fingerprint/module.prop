@@ -1,4 +1,4 @@
 id=side_fingerprint
 name=Side fingerprint mapping
 author=Dai-doz
-description=Maps side-mounted fingerprint sensors and disables display FOD on SDK 37.0.
+description=Enables side fingerprint support in framework, services, Settings, and SystemUI on SDK 37.0.
