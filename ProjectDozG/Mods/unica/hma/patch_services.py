@@ -377,6 +377,64 @@ COMPUTER_ENGINE_METHODS = """.method public static isBootCompleted()Z
     :goto_0
     return v1
 .end method
+
+.method public final shouldHideApplicationInfoInternal(IIJLjava/lang/Object;)Z
+    .locals 2
+
+    check-cast p5, Ljava/lang/String;
+
+    invoke-static {}, Landroid/os/Binder;->getCallingUid()I
+
+    move-result v0
+
+    invoke-virtual {p0, v0, p5}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
+
+    invoke-static {v0, p5}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
+
+    move-result v0
+
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public final shouldHideApplicationInfoInternal(Ljava/lang/String;JILjava/lang/Object;)Z
+    .locals 2
+
+    check-cast p5, Ljava/lang/String;
+
+    invoke-static {}, Landroid/os/Binder;->getCallingUid()I
+
+    move-result v0
+
+    invoke-virtual {p0, v0, p5}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
+
+    invoke-static {v0, p5}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
+
+    move-result v0
+
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return v0
+.end method
 """
 
 ACTIVITY_STARTER_CAN_HIDE = """.method public final canHideApp(ILandroid/content/pm/ActivityInfo;)Z
@@ -651,28 +709,22 @@ def main() -> int:
     )
 
     # 2) getApplicationInfoInternal
+    app_info_sig = _pick_method(
+        ce,
+        "getApplicationInfoInternal(Ljava/lang/String;JII)Landroid/content/pm/ApplicationInfo;",
+        "getApplicationInfoInternal(IIJLjava/lang/String;)Landroid/content/pm/ApplicationInfo;",
+    )
+    app_info_helper_sig = (
+        "(Ljava/lang/String;JILjava/lang/Object;)Z"
+        if "getApplicationInfoInternal(Ljava/lang/String;JII)" in app_info_sig
+        else "(IIJLjava/lang/Object;)Z"
+    )
     ce.regex_in_method(
-        _pick_method(
-            ce,
-            "getApplicationInfoInternal(Ljava/lang/String;JII)Landroid/content/pm/ApplicationInfo;",
-            "getApplicationInfoInternal(IIJLjava/lang/String;)Landroid/content/pm/ApplicationInfo;",
-        ),
+        app_info_sig,
         r"(invoke-virtual \{p0, v\d+, v\d+, p5\}, Lcom/android/server/pm/ComputerEngine;->resolveInternalPackageName\(JLjava/lang/String;\)Ljava/lang/String;\s+move-result-object p5)",
-        r"""\1
+        rf"""\1
 
-    invoke-static {}, Landroid/os/Binder;->getCallingUid()I
-
-    move-result v0
-
-    invoke-virtual {p0, v0, p5}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :unica_hma_get_app_info_continue
-
-    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
-
-    invoke-static {v0, p5}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
+    invoke-virtual/range {{p0 .. p5}}, Lcom/android/server/pm/ComputerEngine;->shouldHideApplicationInfoInternal{app_info_helper_sig}
 
     move-result v0
 
