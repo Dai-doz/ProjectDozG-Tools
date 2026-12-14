@@ -65,4 +65,12 @@ BUILD_PROP "$FIRM_DIR" "product" "ro.build.display.id" "ProjectDozG Tool+ Paradi
 
 APPLY_UNICA_MODS "$FIRM_DIR" || exit 1
 
+BUILD_PROP "$FIRM_DIR" "system" "ro.unica.version" "Action-tools"
+BUILD_PROP "$FIRM_DIR" "system" "ro.unica.codename" "Paradigm"
+BUILD_PROP "$FIRM_DIR" "system" "ro.unica.device" ""
+BUILD_PROP "$FIRM_DIR" "system" "ro.product.device" "m3q"
+BUILD_PROP "$FIRM_DIR" "system" "persist.bluetooth.a2dp_offload.disabled" "true"
+BUILD_PROP "$FIRM_DIR" "system" "persist.sys.unica.vulkan" "false"
+BUILD_PROP "$FIRM_DIR" "system" "persist.sys.unica.bootsound" "true"
+
 BUILD_IMG "$FIRM_DIR" "all" "$OUTPUT_FILESYSTEM" "$OUT_DIR"

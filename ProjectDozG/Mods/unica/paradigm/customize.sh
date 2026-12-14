@@ -50,6 +50,9 @@ ADD_TO_WORK_DIR "pa2qxxx" "system" \
     "system/etc/permissions/privapp-permissions-com.samsung.android.sead.xml" 0 0 644 "u:object_r:system_file:s0"
 ADD_TO_WORK_DIR "pa2qxxx" "system" \
     "system/priv-app/EnvironmentAdaptiveDisplay/EnvironmentAdaptiveDisplay.apk" 0 0 644 "u:object_r:system_file:s0"
+LOG "- Resolving EnvironmentAdaptiveDisplay framework resources by name"
+RUN_UNICA_PYTHON "system" "system/priv-app/EnvironmentAdaptiveDisplay/EnvironmentAdaptiveDisplay.apk" \
+    "$SRC_DIR/ProjectDozG/Mods/unica_mods/patch_ead_resources.py"
 if $TARGET_LCD_SUPPORT_MDNIE_HW; then
     EAD_SERVICES_MODE="default"
 else

@@ -469,6 +469,13 @@ jobs:
           B_V="$(grep -m1 '^ro.system.build.version.incremental=' "$FIRM_DIR/system/system/build.prop" | cut -d= -f2 | tr -d '\r')"
           BUILD_PROP "$FIRM_DIR" "system" "ro.build.display.id" "ProjectDozG Tool+ Paradigm                                                  ${B_ID} ${B_V}"
           BUILD_PROP "$FIRM_DIR" "product" "ro.build.display.id" "ProjectDozG Tool+ Paradigm                                                  ${B_ID} ${B_V}"
+          BUILD_PROP "$FIRM_DIR" "system" "ro.unica.version" "Action-tools"
+          BUILD_PROP "$FIRM_DIR" "system" "ro.unica.codename" "Paradigm"
+          BUILD_PROP "$FIRM_DIR" "system" "ro.unica.device" ""
+          BUILD_PROP "$FIRM_DIR" "system" "ro.product.device" "m3q"
+          BUILD_PROP "$FIRM_DIR" "system" "persist.bluetooth.a2dp_offload.disabled" "true"
+          BUILD_PROP "$FIRM_DIR" "system" "persist.sys.unica.vulkan" "false"
+          BUILD_PROP "$FIRM_DIR" "system" "persist.sys.unica.bootsound" "true"
           BUILD_IMG "$FIRM_DIR" "all" "$OUTPUT_FILESYSTEM" "$OUT_DIR"
 
       - name: Add SM-A127F kernel vendor/odm - ${{ inputs.A127F_KERNEL }}

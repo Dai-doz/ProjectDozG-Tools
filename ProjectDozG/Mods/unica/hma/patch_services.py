@@ -602,6 +602,13 @@ def _extract_methods(block: str) -> list[tuple[str, str]]:
     return res
 
 
+def _pick_method(ce: SmaliFile, *sigs: str) -> str:
+    for sig in sigs:
+        if ce.has_method(sig):
+            return sig
+    raise RuntimeError(f"{ce.path.name}: none of the expected methods found: {', '.join(sigs)}")
+
+
 def main() -> int:
     services_dir = sys.argv[1]
     mod_dir = pathlib.Path(__file__).resolve().parent
@@ -645,8 +652,12 @@ def main() -> int:
 
     # 2) getApplicationInfoInternal
     ce.regex_in_method(
-        "getApplicationInfoInternal(Ljava/lang/String;JII)Landroid/content/pm/ApplicationInfo;",
-        r"(invoke-virtual \{p0, v1, v2, p5\}, Lcom/android/server/pm/ComputerEngine;->resolveInternalPackageName\(JLjava/lang/String;\)Ljava/lang/String;\s+move-result-object p5)",
+        _pick_method(
+            ce,
+            "getApplicationInfoInternal(Ljava/lang/String;JII)Landroid/content/pm/ApplicationInfo;",
+            "getApplicationInfoInternal(IIJLjava/lang/String;)Landroid/content/pm/ApplicationInfo;",
+        ),
+        r"(invoke-virtual \{p0, v\d+, v\d+, p5\}, Lcom/android/server/pm/ComputerEngine;->resolveInternalPackageName\(JLjava/lang/String;\)Ljava/lang/String;\s+move-result-object p5)",
         r"""\1
 
     invoke-static {}, Landroid/os/Binder;->getCallingUid()I
@@ -677,7 +688,11 @@ def main() -> int:
 
     # 3) getInstalledApplications
     ce.regex_in_method(
-        "getInstalledApplications(JII)Ljava/util/List;",
+        _pick_method(
+            ce,
+            "getInstalledApplications(JII)Ljava/util/List;",
+            "getInstalledApplications(IIJZ)Ljava/util/List;",
+        ),
         r"(invoke-virtual \{v0, v1, v8, v9, v4\}, Lcom/android/server/pm/ComputerEngine;->getPackageInfo\(Ljava/lang/String;JI\)Landroid/content/pm/PackageInfo;\s+)"
         r"move-result-object v0\s+"
         r"iget-object v0, v0, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;\s+"
@@ -698,17 +713,21 @@ def main() -> int:
 
     # 4) getInstalledPackages
     ce.regex_in_method(
-        "getInstalledPackages(JI)Landroid/content/pm/ParceledListSlice;",
-        r"([ \t]*)(new-instance v0, Landroid/content/pm/PackageInfoList;\s+invoke-direct \{v0, v6\}, Landroid/content/pm/PackageInfoList;-><init>\(Ljava/util/List;\)V)",
+        _pick_method(
+            ce,
+            "getInstalledPackages(JI)Landroid/content/pm/ParceledListSlice;",
+            "getInstalledPackages(JI)Landroid/content/pm/PackageInfoList;",
+        ),
+        r"([ \t]*)(new-instance v0, Landroid/content/pm/(?:PackageInfoList|ParceledListSlice);\s+invoke-direct \{v0, v6\}, Landroid/content/pm/(?:PackageInfoList|ParceledListSlice);-><init>\(Ljava/util/List;\)V)",
         r"""\1invoke-static {}, Landroid/os/Binder;->getCallingUid()I
 
     move-result v1
 
-    iget-object v2, v0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
+    iget-object v2, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 
     move/from16 v3, p3
 
-    invoke-virtual {v0, v1, v2, v3, v6}, Lcom/android/server/pm/ComputerEngine;->recreatePackageList(ILandroid/content/Context;ILjava/util/List;)Ljava/util/List;
+    invoke-virtual {p0, v1, v2, v3, v6}, Lcom/android/server/pm/ComputerEngine;->recreatePackageList(ILandroid/content/Context;ILjava/util/List;)Ljava/util/List;
 
     move-result-object v6
 
@@ -750,6 +769,8 @@ def main() -> int:
     # 6) shouldFilterApplication
     for m in re.finditer(r"^[ \t]*\.method\b[^\n]*[ \t](shouldFilterApplication\([^\s]+)[ \t]*$", ce.text, re.MULTILINE):
         sig = m.group(1)
+        if not re.search(r":goto_1\s+if-eqz p1, :cond_\w+", ce.get_method(sig)):
+            continue
         ce.regex_in_method(
             sig,
             r"(:goto_1\s+)(if-eqz p1, :cond_\w+)",
@@ -780,39 +801,48 @@ def main() -> int:
             continue
 
         def patch_starter(body: str) -> str:
+            uid_matches = list(
+                re.finditer(
+                    r"invoke-static \{(v\d+)\}, Landroid/os/UserHandle;->getUserId\(I\)I",
+                    body,
+                )
+            )
+            if not uid_matches:
+                raise RuntimeError("ActivityStarter: calling uid register not found")
+            uid_reg = uid_matches[-1].group(1)
+
+            def insert(m: re.Match[str]) -> str:
+                act_reg = m.group(3)
+                if int(act_reg[1:]) <= 15:
+                    move = ""
+                    use = act_reg
+                else:
+                    move = f"    move-object/from16 v7, {act_reg}\n\n"
+                    use = "v7"
+                return (
+                    f"{m.group(1)}if-eqz {act_reg}, :unica_hma_activity_archiver\n\n"
+                    f"{move}"
+                    f"    invoke-virtual {{v3, {uid_reg}, {use}}}, Lcom/android/server/wm/ActivityStarter;->canHideApp(ILandroid/content/pm/ActivityInfo;)Z\n\n"
+                    "    move-result v6\n\n"
+                    "    if-eqz v6, :cond_unica_hma_as_skip\n\n"
+                    "    iget-object v6, v3, Lcom/android/server/wm/ActivityStarter;->mService:Lcom/android/server/wm/ActivityTaskManagerService;\n\n"
+                    "    iget-object v6, v6, Lcom/android/server/wm/ActivityTaskManagerService;->mContext:Landroid/content/Context;\n\n"
+                    f"    iget-object v7, {use}, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;\n\n"
+                    "    invoke-static {v6, v7}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z\n\n"
+                    "    move-result v6\n\n"
+                    "    if-eqz v6, :cond_unica_hma_as_skip\n\n"
+                    "    goto :unica_hma_activity_archiver\n\n"
+                    "    :cond_unica_hma_as_skip\n"
+                    f"    goto {m.group(2)}\n\n"
+                    "    :unica_hma_activity_archiver\n"
+                    f"    {m.group(4)}"
+                )
+
             updated, n = re.subn(
                 r"(if-nez v0, (:cond_\w+)\s+)"
                 r"if-nez (v\d+), \2\s+"
                 r"(sget-object v0, Lcom/android/server/pm/PackageArchiver;->OPACITY_LAYER_FILTER)",
-                r"""\1if-eqz \3, :unica_hma_activity_archiver
-
-    move-object/from16 v7, \3
-
-    invoke-virtual {v3, v13, v7}, Lcom/android/server/wm/ActivityStarter;->canHideApp(ILandroid/content/pm/ActivityInfo;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_unica_hma_as_skip
-
-    iget-object v0, v3, Lcom/android/server/wm/ActivityStarter;->mService:Lcom/android/server/wm/ActivityTaskManagerService;
-
-    iget-object v0, v0, Lcom/android/server/wm/ActivityTaskManagerService;->mContext:Landroid/content/Context;
-
-    iget-object v7, v7, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
-
-    invoke-static {v0, v7}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_unica_hma_as_skip
-
-    goto :unica_hma_activity_archiver
-
-    :cond_unica_hma_as_skip
-    goto \2
-
-    :unica_hma_activity_archiver
-    \4""",
+                insert,
                 body,
                 count=1,
             )
