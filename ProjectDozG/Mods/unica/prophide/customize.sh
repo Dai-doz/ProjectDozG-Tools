@@ -1,33 +1,18 @@
-# [
-PUB_KEY_ADDR_EXTRACT() {
-    local FILE="$1"
-
-    local HEADER="256" AUTH_SZ="12" PK_OFF="64" PK_SIZE="72"
-
-    # read 8-byte big-endian integer at offset
-    READ_BE64() {
-        local OFF="$1"
-        local HEX
-        HEX="$(dd if="$FILE" bs=1 skip="$OFF" count=8 2> /dev/null | xxd -p -c 8)"
-        printf "%d" "0x$HEX"
-    }
-
-    local SKP CNT
-    SKP="$((HEADER + $(READ_BE64 $AUTH_SZ) + $(READ_BE64 $PK_OFF)))"
-    CNT="$(READ_BE64 $PK_SIZE)"
-
-    echo "$SKP $CNT"
-}
-# ]
-
 VBIMG="$FW_DIR/$(cut -d "/" -f 1 -s <<< "$TARGET_FIRMWARE")_$(cut -d "/" -f 2 -s <<< "$TARGET_FIRMWARE")/avb/vbmeta.img"
 if [ ! -f "$VBIMG" ]; then
     ABORT "File not found: ${VBIMG//$SRC_DIR\//}"
+    return 1
 fi
 
-AVBINFO="$(avbtool info_image --image "$VBIMG")"
-AVBSIZE="$(awk '/Block:/ {sum+=$3} END {print sum}' <<< "$AVBINFO")"
-read -r PK_OFFSET PK_SIZE < <(PUB_KEY_ADDR_EXTRACT "$VBIMG")
+if ! VBMETA_INFO="$(python3 "$MODPATH/read_vbmeta_info.py" "$VBIMG")"; then
+    ABORT "Unable to parse vbmeta image: ${VBIMG//$SRC_DIR\//}"
+    return 1
+fi
+read -r AVBSIZE PK_OFFSET PK_SIZE <<< "$VBMETA_INFO"
+if ! [[ "$AVBSIZE" =~ ^[0-9]+$ && "$PK_OFFSET" =~ ^[0-9]+$ && "$PK_SIZE" =~ ^[0-9]+$ ]]; then
+    ABORT "Invalid vbmeta header values: $VBMETA_INFO"
+    return 1
+fi
 
 sed -i \
     -e "s|VB_SIZE|$AVBSIZE|g" \
@@ -77,5 +62,4 @@ cat <<'EOF' >> "$SEPOLICY"
 (allow prophide prophide_exec (file (entrypoint read open execute getattr map)))
 EOF
 
-unset VBIMG AVBINFO AVBSIZE PK_OFFSET PK_SIZE SEPOLICY
-unset -f PUB_KEY_ADDR_EXTRACT
+unset VBIMG VBMETA_INFO AVBSIZE PK_OFFSET PK_SIZE SEPOLICY

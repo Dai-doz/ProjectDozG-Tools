@@ -7,7 +7,7 @@ DELETE_FROM_WORK_DIR "system" "system/lib64/vendor.samsung.hardware.security.wsm
 
 # Add KnoxPatchHooks
 LOG "- Introducing KnoxPatchHooks in /system/system/framework/framework.jar"
-RUN_UNICA_PYTHON "system" "system/framework/framework.jar" "$MODPATH/patch_framework.py"
+RUN_UNICA_PYTHON "system" "system/framework/framework.jar" "$MODPATH/patch_framework.py" || return 1
 SMALI_PATCH "system" "system/framework/framework.jar" \
     "smali/android/app/Instrumentation.smali" "replace" \
     'newApplication(Ljava/lang/Class;Landroid/content/Context;)Landroid/app/Application;' \
@@ -21,14 +21,14 @@ SMALI_PATCH "system" "system/framework/framework.jar" \
     '    invoke-static {p3}, Lio/mesalabs/unica/KnoxPatchHooks;->init(Landroid/content/Context;)V\n\n    return-object p0' \
     > /dev/null
 LOG "- Introducing KnoxPatchHooks in /system/system/framework/knoxsdk.jar"
-RUN_UNICA_PYTHON "system" "system/framework/knoxsdk.jar" "$MODPATH/patch_knoxsdk.py"
+RUN_UNICA_PYTHON "system" "system/framework/knoxsdk.jar" "$MODPATH/patch_knoxsdk.py" || return 1
 
 # Bypass ICD verification
 SMALI_PATCH "system" "system/framework/samsungkeystoreutils.jar" \
     "smali/com/samsung/android/security/keystore/AttestParameterSpec.smali" "return" \
     'isVerifiableIntegrity()Z' 'true'
 LOG "- Bypassing ICD verification in /system/system/framework/services.jar"
-RUN_UNICA_PYTHON "system" "system/framework/services.jar" "$MODPATH/patch_services.py"
+RUN_UNICA_PYTHON "system" "system/framework/services.jar" "$MODPATH/patch_services.py" || return 1
 SMALI_PATCH "system" "system/framework/services.jar" \
     "smali/com/android/server/knox/dar/DarManagerService.smali" "return" \
     'isKnoxKeyInstallable()Z' 'true'
