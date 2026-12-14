@@ -19,18 +19,23 @@ BUILD_IMG() {
 
     build_img() {
         local PARTITION="$1"
-
-        mkdir -p "${EXTRACTED_FIRM_DIR}/${PARTITION}/lost+found"
-
-        GEN_FS_CONFIG "$EXTRACTED_FIRM_DIR" "$PARTITION"
-        GEN_FILE_CONTEXTS "$EXTRACTED_FIRM_DIR" "$PARTITION"
-
         local SOURCE_DIR="${EXTRACTED_FIRM_DIR}/$PARTITION"
         local OUT_IMG="$OUT_DIR/${PARTITION}.img"
         local FS_CONFIG="${EXTRACTED_FIRM_DIR}/config/${PARTITION}_fs_config"
         local FILE_CONTEXTS="${EXTRACTED_FIRM_DIR}/config/${PARTITION}_file_contexts"
 
-        [[ -d "$SOURCE_DIR" ]] || return
+        # Check before creating lost+found or metadata; otherwise a missing
+        # partition becomes a fake, empty directory and mkfs is asked to build it.
+        if [[ ! -d "$SOURCE_DIR" ]]; then
+            rm -f "$OUT_IMG"
+            echo "- Partition directory not found; skipping image: $PARTITION"
+            return 0
+        fi
+
+        mkdir -p "$SOURCE_DIR/lost+found"
+
+        GEN_FS_CONFIG "$EXTRACTED_FIRM_DIR" "$PARTITION"
+        GEN_FILE_CONTEXTS "$EXTRACTED_FIRM_DIR" "$PARTITION"
 
         local EXTRACTED_SIZE=$(du -sb --apparent-size "$SOURCE_DIR" | cut -f1)
         local MOUNT_POINT="/$PARTITION"
