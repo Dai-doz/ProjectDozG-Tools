@@ -100,7 +100,7 @@ PATCH_SIDE_FINGERPRINT() {
             echo "! Rebuilt side fingerprint artifact was not produced: $OUTPUT"
             return 1
         fi
-    fi
+    done
 
     mv -f "$REBUILD_DIR/framework.jar" "$FRAMEWORK_JAR" || return 1
     mv -f "$REBUILD_DIR/services.jar" "$SERVICES_JAR" || return 1
