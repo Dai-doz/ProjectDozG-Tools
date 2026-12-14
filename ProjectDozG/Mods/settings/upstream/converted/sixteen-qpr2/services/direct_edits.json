@@ -1,0 +1,100 @@
+{
+  "format": 1,
+  "branch": "sixteen-qpr2",
+  "artifact": "services",
+  "edits": [
+    {
+      "path": "smali_classes2/com/android/server/wm/WindowManagerService$SettingsObserver.smali",
+      "source": "0001-Allow-disabling-secure-windows.patch",
+      "hunks": [
+        {
+          "old": "\n    move-result-object v7\n\n    const-string/jumbo v8, \"disable_secure_windows\"\n\n    invoke-static {v8}, Landroid/provider/Settings$Secure;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;\n\n    move-result-object v8\n\n",
+          "new": "\n    move-result-object v7\n\n    const-string/jumbo v8, \"unica_secure_ss\"\n\n    invoke-static {v8}, Landroid/provider/Settings$System;->getUriFor(Ljava/lang/String;)Landroid/net/Uri;\n\n    move-result-object v8\n\n"
+        },
+        {
+          "old": ".method public final updateDisableSecureWindows()V\n    .locals 3\n\n    const-string/jumbo v0, \"ro.debuggable\"\n\n    const/4 v1, 0x0\n\n    invoke-static {v0, v1}, Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z\n\n    move-result v0\n\n    if-nez v0, :cond_0\n\n    goto :goto_0\n\n    :cond_0\n    :try_start_0\n    iget-object v0, p0, Lcom/android/server/wm/WindowManagerService$SettingsObserver;->this$0:Lcom/android/server/wm/WindowManagerService;\n\n    iget-object v0, v0, Lcom/android/server/wm/WindowManagerService;->mContext:Landroid/content/Context;\n",
+          "new": ".method public final updateDisableSecureWindows()V\n    .locals 3\n\n    iget-object v0, p0, Lcom/android/server/wm/WindowManagerService$SettingsObserver;->this$0:Lcom/android/server/wm/WindowManagerService;\n\n    iget-object v0, v0, Lcom/android/server/wm/WindowManagerService;->mContext:Landroid/content/Context;\n"
+        },
+        {
+          "old": "\n    move-result-object v0\n\n    const-string/jumbo v2, \"disable_secure_windows\"\n\n    invoke-static {v0, v2, v1}, Landroid/provider/Settings$Secure;->getIntForUser(Landroid/content/ContentResolver;Ljava/lang/String;I)I\n\n    move-result v0\n    :try_end_0\n    .catch Landroid/provider/Settings$SettingNotFoundException; {:try_start_0 .. :try_end_0} :catch_0\n\n    if-eqz v0, :cond_1\n\n    const/4 v1, 0x1\n\n    :catch_0\n    :cond_1\n    iget-object v0, p0, Lcom/android/server/wm/WindowManagerService$SettingsObserver;->this$0:Lcom/android/server/wm/WindowManagerService;\n\n    iget-boolean v0, v0, Lcom/android/server/wm/WindowManagerService;->mDisableSecureWindows:Z\n\n    if-ne v0, v1, :cond_2\n\n    :goto_0\n    return-void\n\n    :cond_2\n    iget-object v0, p0, Lcom/android/server/wm/WindowManagerService$SettingsObserver;->this$0:Lcom/android/server/wm/WindowManagerService;\n\n    iget-object v0, v0, Lcom/android/server/wm/WindowManagerService;->mGlobalLock:Lcom/android/server/wm/WindowManagerGlobalLock;\n",
+          "new": "\n    move-result-object v0\n\n    const/4 v1, 0x0\n\n    const-string/jumbo v2, \"unica_secure_ss\"\n\n    invoke-static {v0, v2, v1}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I\n\n    move-result v0\n\n    if-eqz v0, :cond_0\n\n    const/4 v1, 0x1\n\n    :cond_0\n    iget-object v0, p0, Lcom/android/server/wm/WindowManagerService$SettingsObserver;->this$0:Lcom/android/server/wm/WindowManagerService;\n\n    iget-boolean v0, v0, Lcom/android/server/wm/WindowManagerService;->mDisableSecureWindows:Z\n\n    if-ne v0, v1, :cond_1\n\n    :goto_0\n    return-void\n\n    :cond_1\n    iget-object v0, p0, Lcom/android/server/wm/WindowManagerService$SettingsObserver;->this$0:Lcom/android/server/wm/WindowManagerService;\n\n    iget-object v0, v0, Lcom/android/server/wm/WindowManagerService;->mGlobalLock:Lcom/android/server/wm/WindowManagerGlobalLock;\n"
+        },
+        {
+          "old": "\n    monitor-enter v0\n\n    :try_start_1\n    iget-object v2, p0, Lcom/android/server/wm/WindowManagerService$SettingsObserver;->this$0:Lcom/android/server/wm/WindowManagerService;\n\n    iput-boolean v1, v2, Lcom/android/server/wm/WindowManagerService;->mDisableSecureWindows:Z\n",
+          "new": "\n    monitor-enter v0\n\n    :try_start_0\n    iget-object v2, p0, Lcom/android/server/wm/WindowManagerService$SettingsObserver;->this$0:Lcom/android/server/wm/WindowManagerService;\n\n    iput-boolean v1, v2, Lcom/android/server/wm/WindowManagerService;->mDisableSecureWindows:Z\n"
+        },
+        {
+          "old": "    invoke-virtual {p0}, Lcom/android/server/wm/RootWindowContainer;->refreshSecureSurfaceState()V\n\n    monitor-exit v0\n    :try_end_1\n    .catchall {:try_start_1 .. :try_end_1} :catchall_0\n\n    invoke-static {}, Lcom/android/server/wm/WindowManagerService;->resetPriorityAfterLockedSection()V\n\n",
+          "new": "    invoke-virtual {p0}, Lcom/android/server/wm/RootWindowContainer;->refreshSecureSurfaceState()V\n\n    monitor-exit v0\n    :try_end_0\n    .catchall {:try_start_0 .. :try_end_0} :catchall_0\n\n    invoke-static {}, Lcom/android/server/wm/WindowManagerService;->resetPriorityAfterLockedSection()V\n\n"
+        },
+        {
+          "old": "    :catchall_0\n    move-exception p0\n\n    :try_start_2\n    monitor-exit v0\n    :try_end_2\n    .catchall {:try_start_2 .. :try_end_2} :catchall_0\n\n    invoke-static {}, Lcom/android/server/wm/WindowManagerService;->resetPriorityAfterLockedSection()V\n\n",
+          "new": "    :catchall_0\n    move-exception p0\n\n    :try_start_1\n    monitor-exit v0\n    :try_end_1\n    .catchall {:try_start_1 .. :try_end_1} :catchall_0\n\n    invoke-static {}, Lcom/android/server/wm/WindowManagerService;->resetPriorityAfterLockedSection()V\n\n"
+        }
+      ]
+    },
+    {
+      "path": "smali_classes2/com/android/server/pm/PackageManagerService.smali",
+      "source": "0002-Allow-app-downgrade.patch",
+      "hunks": [
+        {
+          "old": "\n    if-nez v0, :cond_b\n\n    :try_start_3\n    invoke-interface {v14}, Lcom/android/server/pm/pkg/AndroidPackage;->getLongVersionCode()J\n",
+          "new": "\n    if-nez v0, :cond_b\n\n    iget-object v0, v2, Lcom/android/server/pm/InstallPackageHelper;->mContext:Landroid/content/Context;\n\n    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;\n\n    move-result-object v0\n\n    const-string v3, \"unica_allow_downgrade\"\n\n    const/4 v4, 0x0\n\n    invoke-static {v0, v3, v4}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I\n\n    move-result v0\n\n    if-nez v0, :cond_b\n\n    :try_start_3\n    invoke-interface {v14}, Lcom/android/server/pm/pkg/AndroidPackage;->getLongVersionCode()J\n"
+        }
+      ]
+    },
+    {
+      "path": "smali_classes2/com/android/server/pm/InstallPackageHelper.smali",
+      "source": "0003-Allow-app-target-SDK-bypass.patch",
+      "hunks": [
+        {
+          "old": "    :cond_16\n    move v0, v8\n\n    :goto_11\n    if-nez v0, :cond_17\n",
+          "new": "    :cond_16\n    move v0, v8\n\n    iget-object v0, v1, Lcom/android/server/pm/InstallPackageHelper;->mContext:Landroid/content/Context;\n\n    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;\n\n    move-result-object v0\n\n    const-string v4, \"unica_allow_sdkbypass\"\n\n    invoke-static {v0, v4, v8}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I\n\n    move-result v0\n\n    :goto_11\n    if-nez v0, :cond_17\n"
+        }
+      ]
+    },
+    {
+      "path": "smali_classes2/com/android/server/wm/ScreenRecordingCallbackController.smali",
+      "source": "0004-Allow-disable-screen-capture-detection.patch",
+      "hunks": [
+        {
+          "old": ".method public final dispatchCallbacks(Landroid/util/ArraySet;Z)V\n    .locals 5\n\n    invoke-virtual {p1}, Landroid/util/ArraySet;->isEmpty()Z\n\n    move-result v0\n",
+          "new": ".method public final dispatchCallbacks(Landroid/util/ArraySet;Z)V\n    .locals 5\n\n    iget-object v0, p0, Lcom/android/server/wm/ScreenRecordingCallbackController;->mWms:Lcom/android/server/wm/WindowManagerService;\n\n    iget-object v0, v0, Lcom/android/server/wm/WindowManagerService;->mContext:Landroid/content/Context;\n\n    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;\n\n    move-result-object v0\n\n    const-string v1, \"unica_ss_detection\"\n\n    const/4 v2, 0x0\n\n    invoke-static {v0, v1, v2}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I\n\n    move-result v0\n\n    if-eqz v0, :unica_ss_dispatch\n\n    const/4 p2, 0x0\n\n    :unica_ss_dispatch\n    invoke-virtual {p1}, Landroid/util/ArraySet;->isEmpty()Z\n\n    move-result v0\n"
+        }
+      ]
+    },
+    {
+      "path": "smali_classes2/com/android/server/wm/WindowManagerService.smali",
+      "source": "0004-Allow-disable-screen-capture-detection.patch",
+      "hunks": [
+        {
+          "old": "\n    if-eqz v0, :cond_1\n\n    iget-object v0, p0, Lcom/android/server/wm/WindowManagerService;->mGlobalLock:Lcom/android/server/wm/WindowManagerGlobalLock;\n\n    invoke-static {}, Lcom/android/server/wm/WindowManagerService;->boostPriorityForLockedSection()V\n",
+          "new": "\n    if-eqz v0, :cond_1\n\n    iget-object v0, p0, Lcom/android/server/wm/WindowManagerService;->mContext:Landroid/content/Context;\n\n    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;\n\n    move-result-object v0\n\n    const-string v1, \"unica_ss_detection\"\n\n    const/4 v3, 0x0\n\n    invoke-static {v0, v1, v3}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I\n\n    move-result v0\n\n    if-eqz v0, :unica_ss_notify\n\n    invoke-static {}, Ljava/util/Collections;->emptyList()Ljava/util/List;\n\n    move-result-object p0\n\n    return-object p0\n\n    :unica_ss_notify\n    iget-object v0, p0, Lcom/android/server/wm/WindowManagerService;->mGlobalLock:Lcom/android/server/wm/WindowManagerGlobalLock;\n\n    invoke-static {}, Lcom/android/server/wm/WindowManagerService;->boostPriorityForLockedSection()V\n"
+        },
+        {
+          "old": "\n    invoke-virtual {p0}, Landroid/view/IWindowManager$Stub;->registerScreenRecordingCallback_enforcePermission()V\n\n    iget-object p0, p0, Lcom/android/server/wm/WindowManagerService;->mScreenRecordingCallbackController:Lcom/android/server/wm/ScreenRecordingCallbackController;\n\n    iget-object v0, p0, Lcom/android/server/wm/ScreenRecordingCallbackController;->mWms:Lcom/android/server/wm/WindowManagerService;\n",
+          "new": "\n    invoke-virtual {p0}, Landroid/view/IWindowManager$Stub;->registerScreenRecordingCallback_enforcePermission()V\n\n    iget-object v0, p0, Lcom/android/server/wm/WindowManagerService;->mContext:Landroid/content/Context;\n\n    invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;\n\n    move-result-object v0\n\n    const-string v2, \"unica_ss_detection\"\n\n    const/4 v1, 0x0\n\n    invoke-static {v0, v2, v1}, Landroid/provider/Settings$System;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I\n\n    move-result v0\n\n    if-eqz v0, :unica_ss_register\n\n    return v1\n\n    :unica_ss_register\n    iget-object p0, p0, Lcom/android/server/wm/WindowManagerService;->mScreenRecordingCallbackController:Lcom/android/server/wm/ScreenRecordingCallbackController;\n\n    iget-object v0, p0, Lcom/android/server/wm/ScreenRecordingCallbackController;->mWms:Lcom/android/server/wm/WindowManagerService;\n"
+        }
+      ]
+    },
+    {
+      "path": "smali/com/android/server/asks/ASKSManagerService.smali",
+      "source": "0005-Allow-disable-ASKS.patch",
+      "hunks": [
+        {
+          "old": "    move-object v6, v5\n\n    :goto_0\n    const-string/jumbo v7, \"ro.build.official.release\"\n\n    const-string/jumbo v8, \"false\"\n\n    invoke-static {v7, v8}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v7\n\n    const-string/jumbo v8, \"true\"\n\n    invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v7\n",
+          "new": "    move-object v6, v5\n\n    :goto_0\n    const-string/jumbo v7, \"persist.sys.unica.asks\"\n\n    const-string/jumbo v8, \"true\"\n\n    invoke-static {v7, v8}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v7\n\n    invoke-virtual {v8, v7}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v7\n"
+        },
+        {
+          "old": "    invoke-static {v3, v0}, Landroid/util/Slog;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    :cond_6\n    const-string/jumbo v0, \"ro.build.official.release\"\n\n    const-string/jumbo v2, \"false\"\n\n    invoke-static {v0, v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    const-string/jumbo v2, \"true\"\n\n    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n",
+          "new": "    invoke-static {v3, v0}, Landroid/util/Slog;->d(Ljava/lang/String;Ljava/lang/String;)I\n\n    :cond_6\n    const-string/jumbo v0, \"persist.sys.unica.asks\"\n\n    const-string/jumbo v2, \"true\"\n\n    invoke-static {v0, v2}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n"
+        },
+        {
+          "old": "\n    invoke-virtual {v1, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    const-string/jumbo v1, \"ro.build.official.release\"\n\n    invoke-static {v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v1\n\n    const-string/jumbo v14, \"true\"\n\n    invoke-virtual {v14, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n",
+          "new": "\n    invoke-virtual {v1, v14}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    const-string/jumbo v1, \"persist.sys.unica.asks\"\n\n    const-string/jumbo v14, \"true\"\n\n    invoke-static {v1, v14}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v1\n\n    invoke-virtual {v14, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n"
+        }
+      ]
+    }
+  ],
+  "new_classes": []
+}

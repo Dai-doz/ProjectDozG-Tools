@@ -1,0 +1,161 @@
+{
+  "format": 1,
+  "branch": "seventeen",
+  "artifact": "framework",
+  "edits": [
+    {
+      "path": "smali/android/app/ApplicationPackageManager.smali",
+      "source": "0001-Allow-unlimited-storage-for-Google-Photos.patch",
+      "hunks": [
+        {
+          "old": "\n.field private static final greylist-max-o DEFAULT_EPHEMERAL_COOKIE_MAX_SIZE_BYTES:I = 0x4000\n\n.field private static final blacklist HAS_SYSTEM_FEATURE_API:Ljava/lang/String; = \"has_system_feature\"\n\n.field public static final blacklist PERMISSION_CONTROLLER_RESOURCE_PACKAGE:Ljava/lang/String; = \"com.android.permissioncontroller\"\n",
+          "new": "\n.field private static final greylist-max-o DEFAULT_EPHEMERAL_COOKIE_MAX_SIZE_BYTES:I = 0x4000\n\n.field private static final blacklist FEATURES_NEXUS:[Ljava/lang/String;\n\n.field private static final blacklist HAS_SYSTEM_FEATURE_API:Ljava/lang/String; = \"has_system_feature\"\n\n.field public static final blacklist PERMISSION_CONTROLLER_RESOURCE_PACKAGE:Ljava/lang/String; = \"com.android.permissioncontroller\"\n"
+        },
+        {
+          "old": "\n    sput-object v0, Landroid/app/ApplicationPackageManager;->mHasSystemFeatureCache:Landroid/app/PropertyInvalidatedCache;\n\n    new-instance v0, Landroid/app/ApplicationPackageManager$3;\n\n    new-instance v1, Landroid/app/PropertyInvalidatedCache$Args;\n",
+          "new": "\n    sput-object v0, Landroid/app/ApplicationPackageManager;->mHasSystemFeatureCache:Landroid/app/PropertyInvalidatedCache;\n\n    const-string v0, \"com.google.android.feature.GOOGLE_BUILD\"\n\n    const-string v1, \"com.google.android.feature.GOOGLE_EXPERIENCE\"\n\n    const-string v3, \"com.google.android.apps.photos.NEXUS_PRELOAD\"\n\n    const-string v5, \"com.google.android.apps.photos.nexus_preload\"\n\n    const-string v6, \"com.google.android.feature.PIXEL_EXPERIENCE\"\n\n    filled-new-array {v3, v5, v6, v0, v1}, [Ljava/lang/String;\n\n    move-result-object v0\n\n    sput-object v0, Landroid/app/ApplicationPackageManager;->FEATURES_NEXUS:[Ljava/lang/String;\n\n    new-instance v0, Landroid/app/ApplicationPackageManager$3;\n\n    new-instance v1, Landroid/app/PropertyInvalidatedCache$Args;\n"
+        },
+        {
+          "old": ".end method\n\n.method public whitelist hasSystemFeature(Ljava/lang/String;I)Z\n    .locals 2\n\n    invoke-static {p1}, Lcom/samsung/android/core/pm/mm/MaintenanceModeUtils;->isMaintenanceModeFeature(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_0\n\n    invoke-static {}, Lcom/samsung/android/core/pm/mm/MaintenanceModeUtils;->hasSystemFeature()Z\n\n    move-result p0\n\n    return p0\n\n    :cond_0\n    invoke-static {p1, p2}, Lcom/android/internal/pm/RoSystemFeatures;->maybeHasFeature(Ljava/lang/String;I)Ljava/lang/Boolean;\n\n    move-result-object v0\n\n    if-eqz v0, :cond_1\n\n    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z\n\n",
+          "new": ".end method\n\n.method public whitelist hasSystemFeature(Ljava/lang/String;I)Z\n    .locals 3\n\n    invoke-static {}, Landroid/app/ActivityThread;->currentPackageName()Ljava/lang/String;\n\n    move-result-object v0\n\n    if-eqz v0, :cond_0\n\n    const-string/jumbo v1, \"persist.sys.unica.gphotos\"\n\n    const/4 v2, 0x1\n\n    invoke-static {v1, v2}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z\n\n    move-result v1\n\n    if-eqz v1, :cond_0\n\n    const-string v1, \"com.google.android.apps.photos\"\n\n    invoke-virtual {v0, v1}, Ljava/lang/Object;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_0\n\n    sget-object v0, Landroid/app/ApplicationPackageManager;->FEATURES_NEXUS:[Ljava/lang/String;\n\n    invoke-static {v0}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;\n\n    move-result-object v0\n\n    invoke-interface {v0, p1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_0\n\n    return v2\n\n    :cond_0\n    invoke-static {p1}, Lcom/samsung/android/core/pm/mm/MaintenanceModeUtils;->isMaintenanceModeFeature(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_1\n\n    invoke-static {}, Lcom/samsung/android/core/pm/mm/MaintenanceModeUtils;->hasSystemFeature()Z\n\n    move-result p0\n\n    return p0\n\n    :cond_1\n    invoke-static {p1, p2}, Lcom/android/internal/pm/RoSystemFeatures;->maybeHasFeature(Ljava/lang/String;I)Ljava/lang/Boolean;\n\n    move-result-object v0\n\n    if-eqz v0, :cond_2\n\n    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z\n\n"
+        },
+        {
+          "old": "\n    return p0\n\n    :cond_1\n    iget-boolean p0, p0, Landroid/app/ApplicationPackageManager;->mUseSystemFeaturesCache:Z\n\n    if-eqz p0, :cond_2\n\n    invoke-static {}, Landroid/content/pm/SystemFeaturesCache;->getInstance()Landroid/content/pm/SystemFeaturesCache;\n\n",
+          "new": "\n    return p0\n\n    :cond_2\n    iget-boolean p0, p0, Landroid/app/ApplicationPackageManager;->mUseSystemFeaturesCache:Z\n\n    if-eqz p0, :cond_3\n\n    invoke-static {}, Landroid/content/pm/SystemFeaturesCache;->getInstance()Landroid/content/pm/SystemFeaturesCache;\n\n"
+        },
+        {
+          "old": "\n    move-result-object p0\n\n    if-eqz p0, :cond_2\n\n    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z\n\n",
+          "new": "\n    move-result-object p0\n\n    if-eqz p0, :cond_3\n\n    invoke-virtual {p0}, Ljava/lang/Boolean;->booleanValue()Z\n\n"
+        },
+        {
+          "old": "\n    return p0\n\n    :cond_2\n    sget-object p0, Landroid/app/ApplicationPackageManager;->mHasSystemFeatureCache:Landroid/app/PropertyInvalidatedCache;\n\n    new-instance v0, Landroid/app/ApplicationPackageManager$HasSystemFeatureQuery;\n",
+          "new": "\n    return p0\n\n    :cond_3\n    sget-object p0, Landroid/app/ApplicationPackageManager;->mHasSystemFeatureCache:Landroid/app/PropertyInvalidatedCache;\n\n    new-instance v0, Landroid/app/ApplicationPackageManager$HasSystemFeatureQuery;\n"
+        }
+      ]
+    },
+    {
+      "path": "smali_classes3/android/os/SemSystemProperties.smali",
+      "source": "0002-Introduce-SamsungPropsHooks.patch",
+      "hunks": [
+        {
+          "old": ".end method\n\n.method public static whitelist get(Ljava/lang/String;)Ljava/lang/String;\n    .locals 0\n\n    invoke-static {p0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p0\n",
+          "new": ".end method\n\n.method public static whitelist get(Ljava/lang/String;)Ljava/lang/String;\n    .locals 1\n\n    invoke-static {p0}, Lio/mesalabs/unica/SamsungPropsHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    if-eqz v0, :cond_0\n\n    return-object v0\n\n    :cond_0\n    invoke-static {p0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p0\n"
+        }
+      ]
+    },
+    {
+      "path": "smali_classes6/com/samsung/android/feature/SemFloatingFeature.smali",
+      "source": "0003-Introduce-FloatingFeatureHooks.patch",
+      "hunks": [
+        {
+          "old": "\n# virtual methods\n.method public whitelist getBoolean(Ljava/lang/String;)Z\n    .locals 1\n\n    const/4 v0, 0x0\n\n",
+          "new": "\n# virtual methods\n.method public whitelist getBoolean(Ljava/lang/String;)Z\n    .locals 2\n\n    const/4 v0, 0x0\n\n"
+        },
+        {
+          "old": "    return v0\n\n    :cond_0\n    iget-object p0, p0, Lcom/samsung/android/feature/SemFloatingFeature;->mFeatureList:Ljava/util/Hashtable;\n\n    invoke-virtual {p0, p1}, Ljava/util/Hashtable;->get(Ljava/lang/Object;)Ljava/lang/Object;\n",
+          "new": "    return v0\n\n    :cond_0\n    invoke-static {p1}, Lio/mesalabs/unica/FloatingFeatureHooks;->onGetBoolean(Ljava/lang/String;)Ljava/lang/Boolean;\n\n    move-result-object v1\n\n    if-eqz v1, :cond_1\n\n    invoke-virtual {v1}, Ljava/lang/Boolean;->booleanValue()Z\n\n    move-result p0\n\n    return p0\n\n    :cond_1\n    iget-object p0, p0, Lcom/samsung/android/feature/SemFloatingFeature;->mFeatureList:Ljava/util/Hashtable;\n\n    invoke-virtual {p0, p1}, Ljava/util/Hashtable;->get(Ljava/lang/Object;)Ljava/lang/Object;\n"
+        },
+        {
+          "old": "\n    check-cast p0, Ljava/lang/String;\n\n    if-nez p0, :cond_1\n\n    return v0\n\n    :cond_1\n    invoke-static {p0}, Ljava/lang/Boolean;->parseBoolean(Ljava/lang/String;)Z\n\n    move-result p0\n",
+          "new": "\n    check-cast p0, Ljava/lang/String;\n\n    if-nez p0, :cond_2\n\n    return v0\n\n    :cond_2\n    invoke-static {p0}, Ljava/lang/Boolean;->parseBoolean(Ljava/lang/String;)Z\n\n    move-result p0\n"
+        },
+        {
+          "old": ".end method\n\n.method public whitelist getInt(Ljava/lang/String;)I\n    .locals 1\n\n    const/4 v0, -0x1\n\n",
+          "new": ".end method\n\n.method public whitelist getInt(Ljava/lang/String;)I\n    .locals 2\n\n    const/4 v0, -0x1\n\n"
+        },
+        {
+          "old": "    return v0\n\n    :cond_0\n    iget-object p0, p0, Lcom/samsung/android/feature/SemFloatingFeature;->mFeatureList:Ljava/util/Hashtable;\n\n    invoke-virtual {p0, p1}, Ljava/util/Hashtable;->get(Ljava/lang/Object;)Ljava/lang/Object;\n",
+          "new": "    return v0\n\n    :cond_0\n    invoke-static {p1}, Lio/mesalabs/unica/FloatingFeatureHooks;->onGetInt(Ljava/lang/String;)Ljava/lang/Integer;\n\n    move-result-object v1\n\n    if-eqz v1, :cond_1\n\n    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I\n\n    move-result p0\n\n    return p0\n\n    :cond_1\n    iget-object p0, p0, Lcom/samsung/android/feature/SemFloatingFeature;->mFeatureList:Ljava/util/Hashtable;\n\n    invoke-virtual {p0, p1}, Ljava/util/Hashtable;->get(Ljava/lang/Object;)Ljava/lang/Object;\n"
+        },
+        {
+          "old": "\n    check-cast p0, Ljava/lang/String;\n\n    if-nez p0, :cond_1\n\n    return v0\n\n    :cond_1\n    :try_start_0\n    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I\n\n",
+          "new": "\n    check-cast p0, Ljava/lang/String;\n\n    if-nez p0, :cond_2\n\n    return v0\n\n    :cond_2\n    :try_start_0\n    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I\n\n"
+        },
+        {
+          "old": ".end method\n\n.method public whitelist getString(Ljava/lang/String;)Ljava/lang/String;\n    .locals 1\n\n    const-string v0, \"\"\n\n",
+          "new": ".end method\n\n.method public whitelist getString(Ljava/lang/String;)Ljava/lang/String;\n    .locals 2\n\n    const-string v0, \"\"\n\n"
+        },
+        {
+          "old": "    return-object v0\n\n    :cond_0\n    iget-object p0, p0, Lcom/samsung/android/feature/SemFloatingFeature;->mFeatureList:Ljava/util/Hashtable;\n\n    invoke-virtual {p0, p1}, Ljava/util/Hashtable;->get(Ljava/lang/Object;)Ljava/lang/Object;\n",
+          "new": "    return-object v0\n\n    :cond_0\n    invoke-static {p1}, Lio/mesalabs/unica/FloatingFeatureHooks;->onGetString(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v1\n\n    if-eqz v1, :cond_1\n\n    move-object p0, v1\n\n    goto :goto_0\n\n    :cond_1\n    iget-object p0, p0, Lcom/samsung/android/feature/SemFloatingFeature;->mFeatureList:Ljava/util/Hashtable;\n\n    invoke-virtual {p0, p1}, Ljava/util/Hashtable;->get(Ljava/lang/Object;)Ljava/lang/Object;\n"
+        },
+        {
+          "old": "\n    check-cast p0, Ljava/lang/String;\n\n    if-nez p0, :cond_1\n\n    return-object v0\n\n    :cond_1\n    return-object p0\n.end method\n\n",
+          "new": "\n    check-cast p0, Ljava/lang/String;\n\n    if-nez p0, :cond_2\n\n    return-object v0\n\n    :cond_2\n    :goto_0\n    return-object p0\n.end method\n\n"
+        }
+      ]
+    },
+    {
+      "path": "smali_classes3/android/provider/Settings$Global.smali",
+      "source": "0004-Introduce-HideDeveloperStatusUtils.patch",
+      "hunks": [
+        {
+          "old": "    return-object p0\n\n    :cond_1\n    sget-object v0, Landroid/provider/Settings$Global;->sNameValueCache:Landroid/provider/Settings$NameValueCache;\n\n    invoke-virtual {v0, p0, p1, p2}, Landroid/provider/Settings$NameValueCache;->getStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;\n",
+          "new": "    return-object p0\n\n    :cond_1\n    invoke-virtual {p0}, Landroid/content/ContentResolver;->getPackageName()Ljava/lang/String;\n\n    move-result-object v0\n\n    invoke-static {p0, v0, p1}, Lio/mesalabs/unica/HideDeveloperStatusUtils;->shouldHideDevStatus(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_2\n\n    const-string p0, \"0\"\n\n    return-object p0\n\n    :cond_2\n    sget-object v0, Landroid/provider/Settings$Global;->sNameValueCache:Landroid/provider/Settings$NameValueCache;\n\n    invoke-virtual {v0, p0, p1, p2}, Landroid/provider/Settings$NameValueCache;->getStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;\n"
+        }
+      ]
+    },
+    {
+      "path": "smali_classes3/android/os/SystemProperties.smali",
+      "source": "0005-Add-Galaxy-Store-device-spoof-hook.patch",
+      "hunks": [
+        {
+          "old": "    invoke-static {p0}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p0\n",
+          "new": "    invoke-static {p0}, Lio/mesalabs/unica/SamsungPropsHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    if-eqz v0, :unica_samsung_real_property\n\n    return-object v0\n\n    :unica_samsung_real_property\n    invoke-static {p0}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p0\n"
+        },
+        {
+          "old": "    invoke-static {p0, p1}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p0\n",
+          "new": "    invoke-static {p0}, Lio/mesalabs/unica/SamsungPropsHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    if-eqz v0, :unica_samsung_real_property\n\n    return-object v0\n\n    :unica_samsung_real_property\n    invoke-static {p0, p1}, Landroid/os/SystemProperties;->native_get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object p0\n"
+        }
+      ]
+    },
+    {
+      "path": "smali_classes7/io/mesalabs/unica/SamsungPropsHooks.smali",
+      "source": "0005-Add-Galaxy-Store-device-spoof-hook.patch",
+      "hunks": [
+        {
+          "old": "\n.field private static final blacklist FM_RADIO_PACKAGE_NAME:Ljava/lang/String; = \"com.sec.android.app.fm\"\n\n.field private static final blacklist GOOD_LOCK_PACKAGE_NAME:Ljava/lang/String; = \"com.samsung.android.goodlock\"\n\n.field private static final blacklist GPHOTOS_PACKAGE_NAME:Ljava/lang/String; = \"com.google.android.apps.photos\"\n\n.field private static final blacklist SINGLE_TAKE_PACKAGE_NAME:Ljava/lang/String; = \"com.samsung.android.singletake.service\"\n",
+          "new": "\n.field private static final blacklist FM_RADIO_PACKAGE_NAME:Ljava/lang/String; = \"com.sec.android.app.fm\"\n\n.field private static final blacklist GALAXY_STORE_PACKAGE_NAME:Ljava/lang/String; = \"com.sec.android.app.samsungapps\"\n\n.field private static final blacklist GOOD_LOCK_PACKAGE_NAME:Ljava/lang/String; = \"com.samsung.android.goodlock\"\n\n.field private static final blacklist GPHOTOS_PACKAGE_NAME:Ljava/lang/String; = \"com.google.android.apps.photos\"\n\n.field private static final blacklist SINGLE_TAKE_PACKAGE_NAME:Ljava/lang/String; = \"com.samsung.android.singletake.service\"\n"
+        },
+        {
+          "old": "    goto/16 :goto_2\n\n    :cond_2\n    const-string p0, \"com.sec.android.app.fm\"\n\n    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n",
+          "new": "    goto/16 :goto_2\n\n    :cond_2\n    const-string p0, \"com.sec.android.app.samsungapps\"\n\n    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result p0\n\n    if-eqz p0, :cond_galaxy_store\n\n    invoke-static {}, Lio/mesalabs/unica/SamsungPropsHooks;->isGalaxyStoreSpoofEnabled()Z\n\n    move-result p0\n\n    if-eqz p0, :cond_galaxy_store\n\n    invoke-static {}, Lio/mesalabs/unica/SamsungPropsHooks;->spoofGalaxyStoreBuild()V\n\n    goto/16 :goto_3\n\n    :cond_galaxy_store\n    invoke-static {}, Lio/mesalabs/unica/SamsungPropsHooks;->isGalaxyStoreSpoofEnabled()Z\n\n    move-result p0\n\n    if-eqz p0, :cond_apps_s26u_spoof\n\n    invoke-static {}, Lio/mesalabs/unica/SamsungPropsHooks;->spoofGalaxyStoreBuild()V\n\n    goto/16 :goto_3\n\n    :cond_apps_s26u_spoof\n    const-string p0, \"com.samsung.android.bixby.agent\"\n\n    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result p0\n\n    if-eqz p0, :cond_unica_bixby\n\n    sget-object p0, Landroid/os/Build;->MODEL:Ljava/lang/String;\n\n    const-string v1, \"SM-G98\"\n\n    invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z\n\n    move-result v1\n\n    if-nez v1, :cond_unica_bixby_spoof\n\n    const-string v1, \"SM-N98\"\n\n    invoke-virtual {p0, v1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z\n\n    move-result v1\n\n    if-eqz v1, :cond_unica_bixby\n\n    :cond_unica_bixby_spoof\n    const-string p0, \"SM-S911N\"\n\n    invoke-static {v4, p0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V\n\n    goto/16 :goto_3\n\n    :cond_unica_bixby\n\n    const-string p0, \"com.sec.android.app.fm\"\n\n    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n"
+        },
+        {
+          "old": "\n    invoke-static {p0, v0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V\n\n    goto :goto_3\n\n    :cond_5\n",
+          "new": "\n    invoke-static {p0, v0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V\n\n    const-string p0, \"ID\"\n\n    const-string v0, \"QP1A.191005.007.A3\"\n\n    invoke-static {p0, v0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V\n\n    const-string p0, \"DISPLAY\"\n\n    invoke-static {p0, v0}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V\n\n    goto :goto_3\n\n    :cond_5\n"
+        },
+        {
+          "old": "    return-void\n.end method\n\n.method public static blacklist onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;\n    .locals 3\n\n",
+          "new": "    return-void\n.end method\n\n.method private static blacklist spoofGalaxyStoreBuild()V\n    .locals 2\n\n    const-string v0, \"BRAND\"\n\n    const-string/jumbo v1, \"samsung\"\n\n    invoke-static {v0, v1}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V\n\n    const-string v0, \"MANUFACTURER\"\n\n    invoke-static {v0, v1}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V\n\n    const-string v0, \"DEVICE\"\n\n    const-string v1, \"m3q\"\n\n    invoke-static {v0, v1}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V\n\n    const-string v0, \"PRODUCT\"\n\n    const-string v1, \"m3qxxx\"\n\n    invoke-static {v0, v1}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V\n\n    const-string v0, \"MODEL\"\n\n    const-string v1, \"SM-S948B\"\n\n    invoke-static {v0, v1}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V\n\n    const-string v0, \"FINGERPRINT\"\n\n    const-string/jumbo v1, \"samsung/m3qxxx/m3q:16/BP4A.251205.006/S948BXXSAFZE1:user/release-keys\"\n\n    invoke-static {v0, v1}, Lio/mesalabs/unica/SamsungPropsHooks;->setBuildField(Ljava/lang/String;Ljava/lang/Object;)V\n\n    return-void\n.end method\n\n.method private static blacklist isGalaxyStoreSpoofEnabled()Z\n    .locals 2\n\n    const-string v0, \"com.sec.android.app.samsungapps\"\n\n    sget-object v1, Lio/mesalabs/unica/SamsungPropsHooks;->sPackageName:Ljava/lang/String;\n\n    if-nez v1, :cond_package_name\n\n    invoke-static {}, Landroid/app/ActivityThread;->currentPackageName()Ljava/lang/String;\n\n    move-result-object v1\n\n    :cond_package_name\n    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_spoof_apps\n\n    const-string v0, \"com.samsung.android.smartsuggestions\"\n\n    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_spoof_apps\n\n    const-string v0, \"com.samsung.android.intellivoiceservice\"\n\n    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_spoof_apps\n\n    const-string v0, \"com.osp.app.signin\"\n\n    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_spoof_apps\n\n    const-string v0, \"com.samsung.android.aicore\"\n\n    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_spoof_apps\n\n    const-string v0, \"com.samsung.android.scloud\"\n\n    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_0\n\n    :cond_spoof_apps\n\n    const-string v0, \"persist.sys.unica.galaxy_store_spoof\"\n\n    const/4 v1, 0x0\n\n    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z\n\n    move-result v0\n\n    return v0\n\n    :cond_0\n    const/4 v0, 0x0\n\n    return v0\n.end method\n\n.method private static blacklist isGooglePhotosSpoofEnabled()Z\n    .locals 2\n\n    const-string v0, \"com.google.android.apps.photos\"\n\n    sget-object v1, Lio/mesalabs/unica/SamsungPropsHooks;->sPackageName:Ljava/lang/String;\n\n    if-nez v1, :cond_package_name\n\n    invoke-static {}, Landroid/app/ActivityThread;->currentPackageName()Ljava/lang/String;\n\n    move-result-object v1\n\n    :cond_package_name\n    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_0\n\n    const-string v0, \"persist.sys.unica.gphotos\"\n\n    const/4 v1, 0x1\n\n    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z\n\n    move-result v0\n\n    return v0\n\n    :cond_0\n    const/4 v0, 0x0\n\n    return v0\n.end method\n\n.method public static blacklist onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;\n    .locals 3\n\n"
+        },
+        {
+          "old": "    const-string v0, \"ro.product.model\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n",
+          "new": "    invoke-static {}, Lio/mesalabs/unica/SamsungPropsHooks;->isGooglePhotosSpoofEnabled()Z\n\n    move-result v0\n\n    if-eqz v0, :cond_gphotos_done\n\n    const-string v0, \"ro.product.\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_gphotos_build_product\n\n    const-string v0, \".model\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_model\n\n    const-string v0, \".device\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_device\n\n    const-string v0, \".name\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_device\n\n    const-string v0, \".brand\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_google\n\n    const-string v0, \".manufacturer\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_manufacturer\n\n    :cond_gphotos_build_product\n    const-string v0, \"ro.build.product\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_device\n\n    const-string v0, \"ro.build.id\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_build_id\n\n    const-string v0, \"ro.build.display.id\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_build_id\n\n    const-string v0, \"ro.build.version.incremental\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_incremental\n\n    const-string v0, \"ro.build.version.release\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_release\n\n    const-string v0, \"ro.build.version.release_or_codename\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_release\n\n    const-string v0, \"ro.build.version.release_or_preview_display\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_release\n\n    const-string v0, \"ro.product.first_api_level\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_first_api\n\n    const-string v0, \".fingerprint\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_fingerprint\n\n    const-string v0, \".description\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_gphotos_description\n\n    goto :cond_gphotos_done\n\n    :cond_gphotos_model\n    const-string v0, \"Pixel XL\"\n\n    goto :goto_0\n\n    :cond_gphotos_device\n    const-string v0, \"marlin\"\n\n    goto :goto_0\n\n    :cond_gphotos_google\n    const-string v0, \"google\"\n\n    goto :goto_0\n\n    :cond_gphotos_manufacturer\n    const-string v0, \"Google\"\n\n    goto :goto_0\n\n    :cond_gphotos_build_id\n    const-string v0, \"QP1A.191005.007.A3\"\n\n    goto :goto_0\n\n    :cond_gphotos_incremental\n    const-string v0, \"5972272\"\n\n    goto :goto_0\n\n    :cond_gphotos_release\n    const-string v0, \"10\"\n\n    goto :goto_0\n\n    :cond_gphotos_first_api\n    const-string v0, \"25\"\n\n    goto :goto_0\n\n    :cond_gphotos_fingerprint\n    const-string/jumbo v0, \"google/marlin/marlin:10/QP1A.191005.007.A3/5972272:user/release-keys\"\n\n    goto :goto_0\n\n    :cond_gphotos_description\n    const-string v0, \"marlin-user 10 QP1A.191005.007.A3 5972272 release-keys\"\n\n    goto :goto_0\n\n    :cond_gphotos_done\n    invoke-static {}, Lio/mesalabs/unica/SamsungPropsHooks;->isGalaxyStoreSpoofEnabled()Z\n\n    move-result v0\n\n    if-eqz v0, :cond_singletake_model\n\n    const-string v0, \"ro.product.\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_galaxy_boot_model\n\n    const-string v0, \".model\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_galaxy_model\n\n    const-string v0, \".device\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_galaxy_device\n\n    const-string v0, \".name\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_galaxy_name\n\n    const-string v0, \".brand\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_galaxy_samsung\n\n    const-string v0, \".manufacturer\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_galaxy_samsung\n\n    :cond_galaxy_boot_model\n    const-string v0, \"ro.boot.em.model\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_galaxy_model\n\n    const-string v0, \"ro.build.product\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_galaxy_device\n\n    const-string v0, \".fingerprint\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_galaxy_fingerprint\n\n    const-string v0, \".description\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-nez v0, :cond_galaxy_description\n\n    goto :cond_0\n\n    :cond_galaxy_model\n    const-string v0, \"SM-S948B\"\n\n    goto :goto_0\n\n    :cond_galaxy_device\n    const-string v0, \"m3q\"\n\n    goto :goto_0\n\n    :cond_galaxy_name\n    const-string v0, \"m3qxxx\"\n\n    goto :goto_0\n\n    :cond_galaxy_samsung\n    const-string/jumbo v0, \"samsung\"\n\n    goto :goto_0\n\n    :cond_galaxy_fingerprint\n    const-string/jumbo v0, \"samsung/m3qxxx/m3q:16/BP4A.251205.006/S948BXXSAFZE1:user/release-keys\"\n\n    goto :goto_0\n\n    :cond_galaxy_description\n    const-string v0, \"m3qxxx-user 16 BP4A.251205.006 S948BXXSAFZE1 release-keys\"\n\n    goto :goto_0\n\n    :cond_singletake_model\n    const-string v0, \"ro.product.model\"\n\n    invoke-virtual {p0, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n"
+        }
+      ]
+    }
+  ],
+  "new_classes": [
+    {
+      "path": "smali_classes7/io/mesalabs/unica/FloatingFeatureHooks.smali",
+      "sha256": "673fcc9fecbaec81f6fd87f3b4ffff990bd27ded687101bd9cd4dce8a9513937",
+      "final_sha256": "673fcc9fecbaec81f6fd87f3b4ffff990bd27ded687101bd9cd4dce8a9513937"
+    },
+    {
+      "path": "smali_classes7/io/mesalabs/unica/HideDeveloperStatusUtils$Action.smali",
+      "sha256": "9d5c1643c814e0b4e6f5be678c3ff6b25e3214740f28177d809f81ca2e3ae2e4",
+      "final_sha256": "9d5c1643c814e0b4e6f5be678c3ff6b25e3214740f28177d809f81ca2e3ae2e4"
+    },
+    {
+      "path": "smali_classes7/io/mesalabs/unica/HideDeveloperStatusUtils.smali",
+      "sha256": "1c26e279726d335eca8cfda41e2d76e1a9af13a59493b0d4a1df4bc778044cb4",
+      "final_sha256": "1c26e279726d335eca8cfda41e2d76e1a9af13a59493b0d4a1df4bc778044cb4"
+    },
+    {
+      "path": "smali_classes7/io/mesalabs/unica/SamsungPropsHooks.smali",
+      "sha256": "74997fc5248906454b6c485a4962df239af2ba42995c290be3b0798f52bf4a67",
+      "final_sha256": "b57ef4727782d0eac020d86314de8b0bb75775dd86fab8190ea61951704438b4"
+    }
+  ]
+}

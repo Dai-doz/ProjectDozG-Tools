@@ -31,6 +31,84 @@ with open(target, "w") as f:
 PY
 }
 
+PATCH_SETTINGS_FRAMEWORK_SERVICES() {
+    if [ "$#" -ne 2 ]; then
+        echo -e "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR> <SDK_FULL>"
+        return 1
+    fi
+
+    local EXTRACTED_FIRM_DIR="$1" SDK_FULL="$2" UPSTREAM_BRANCH FRAMEWORK_DIR
+    case "$SDK_FULL" in
+        36.1) UPSTREAM_BRANCH="sixteen-qpr2" ;;
+        37|37.*) UPSTREAM_BRANCH="seventeen" ;;
+        *)
+            echo "- No framework/services Settings edits for SDK '${SDK_FULL:-unset}'. Skipping."
+            return 0
+            ;;
+    esac
+
+    FRAMEWORK_DIR="$EXTRACTED_FIRM_DIR/system/system/framework"
+    local FRAMEWORK_JAR="$FRAMEWORK_DIR/framework.jar"
+    local SERVICES_JAR="$FRAMEWORK_DIR/services.jar"
+    local BASE_WORK="${WORK_DIR:-${QT_DIR}/WORK}"
+    local WORK_TMP="$BASE_WORK/settings_framework_services"
+    local DECODE_DIR="$WORK_TMP/decoded" REBUILD_DIR="$WORK_TMP/rebuilt"
+    local APPLY_SCRIPT="$QT_DIR/ProjectDozG/Mods/settings/apply_framework_services.py"
+    local CHECK_ARTIFACT
+
+    for CHECK_ARTIFACT in "$FRAMEWORK_JAR" "$SERVICES_JAR"; do
+        if [ ! -f "$CHECK_ARTIFACT" ]; then
+            echo "! Settings upstream artifact not found: $CHECK_ARTIFACT"
+            return 1
+        fi
+    done
+
+    rm -rf "$WORK_TMP"
+    mkdir -p "$DECODE_DIR" "$REBUILD_DIR"
+    DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$FRAMEWORK_JAR" "$DECODE_DIR" || {
+        rm -rf "$WORK_TMP"
+        return 1
+    }
+    DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$SERVICES_JAR" "$DECODE_DIR" || {
+        rm -rf "$WORK_TMP"
+        return 1
+    }
+
+    python3 "$APPLY_SCRIPT" "$UPSTREAM_BRANCH" framework "$DECODE_DIR/framework" || {
+        rm -rf "$WORK_TMP"
+        return 1
+    }
+    python3 "$APPLY_SCRIPT" "$UPSTREAM_BRANCH" services "$DECODE_DIR/services" || {
+        rm -rf "$WORK_TMP"
+        return 1
+    }
+
+    RECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$DECODE_DIR/framework" "$REBUILD_DIR" || {
+        rm -rf "$WORK_TMP"
+        return 1
+    }
+    RECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$DECODE_DIR/services" "$REBUILD_DIR" || {
+        rm -rf "$WORK_TMP"
+        return 1
+    }
+    if [ ! -f "$REBUILD_DIR/framework.jar" ] || [ ! -f "$REBUILD_DIR/services.jar" ]; then
+        echo "! Settings upstream edits did not produce both rebuilt framework jars."
+        rm -rf "$WORK_TMP"
+        return 1
+    fi
+
+    mv -f "$REBUILD_DIR/framework.jar" "$FRAMEWORK_JAR" || {
+        rm -rf "$WORK_TMP"
+        return 1
+    }
+    mv -f "$REBUILD_DIR/services.jar" "$SERVICES_JAR" || {
+        rm -rf "$WORK_TMP"
+        return 1
+    }
+    rm -rf "$WORK_TMP"
+    echo "- Settings upstream framework/services edits applied ($UPSTREAM_BRANCH)."
+}
+
 PATCH_SEC_SETTINGS() {
     echo " "
     echo -e "Patch SecSettings"
@@ -54,6 +132,8 @@ PATCH_SEC_SETTINGS() {
             return 0
             ;;
     esac
+
+    PATCH_SETTINGS_FRAMEWORK_SERVICES "$EXTRACTED_FIRM_DIR" "$SDK_FULL" || return 1
 
     local TARGET_DIR="${EXTRACTED_FIRM_DIR}/system/system/priv-app/SecSettings"
     local INPUT_APK="${TARGET_DIR}/SecSettings.apk"
