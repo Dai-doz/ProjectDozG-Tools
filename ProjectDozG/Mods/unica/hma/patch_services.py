@@ -667,6 +667,71 @@ def _pick_method(ce: SmaliFile, *sigs: str) -> str:
     raise RuntimeError(f"{ce.path.name}: none of the expected methods found: {', '.join(sigs)}")
 
 
+def _reserve_locals(method: str, sig: str, count: int) -> tuple[str, int]:
+    decl = re.search(r"(?m)^([ \t]*)\.(locals|registers)[ \t]+(\d+)[ \t]*$", method)
+    if decl is None:
+        raise RuntimeError(f"{sig}: register declaration not found")
+
+    directive = decl.group(2)
+    register_count = int(decl.group(3))
+    local_count = register_count
+    if directive == "registers":
+        header = method[: method.find("\n")]
+        is_static = bool(re.search(r"\bstatic\b", header))
+        descriptor = sig[sig.find("(") + 1 : sig.rfind(")")]
+        parameter_words = 0 if is_static else 1
+        index = 0
+        while index < len(descriptor):
+            char = descriptor[index]
+            if char == "[":
+                while index < len(descriptor) and descriptor[index] == "[":
+                    index += 1
+                if index < len(descriptor) and descriptor[index] == "L":
+                    index = descriptor.find(";", index) + 1
+                else:
+                    index += 1
+                parameter_words += 1
+            elif char == "L":
+                index = descriptor.find(";", index) + 1
+                parameter_words += 1
+            else:
+                parameter_words += 2 if char in "JD" else 1
+                index += 1
+        local_count = register_count - parameter_words
+        if local_count < 0:
+            raise RuntimeError(f"{sig}: invalid register count")
+
+    register_ref = re.compile(r"(?<![A-Za-z0-9_$/])v(\d+)(?![A-Za-z0-9_$/])")
+
+    def shift_parameter_registers(line: str) -> str:
+        if line.lstrip().startswith("#"):
+            return line
+        boundaries = [position for position in (line.find('"'), line.find("#")) if position >= 0]
+        code_end = min(boundaries) if boundaries else len(line)
+        code, suffix = line[:code_end], line[code_end:]
+        code = register_ref.sub(
+            lambda match: (
+                f"v{int(match.group(1)) + count}"
+                if int(match.group(1)) >= local_count
+                else match.group(0)
+            ),
+            code,
+        )
+        return code + suffix
+
+    method = "".join(
+        shift_parameter_registers(line) for line in method.splitlines(keepends=True)
+    )
+    decl = re.search(r"(?m)^([ \t]*)\.(locals|registers)[ \t]+(\d+)[ \t]*$", method)
+    if decl is None:
+        raise RuntimeError(f"{sig}: register declaration lost")
+    new_decl = f"{decl.group(1)}.{directive} {int(decl.group(3)) + count}"
+    method = method[: decl.start()] + new_decl + method[decl.end() :]
+    if local_count + count > 256:
+        raise RuntimeError(f"{sig}: too many local registers for move/from16")
+    return method, local_count
+
+
 def main() -> int:
     services_dir = sys.argv[1]
     mod_dir = pathlib.Path(__file__).resolve().parent
@@ -821,23 +886,44 @@ def main() -> int:
     # 6) shouldFilterApplication
     for m in re.finditer(r"^[ \t]*\.method\b[^\n]*[ \t](shouldFilterApplication\([^\s]+)[ \t]*$", ce.text, re.MULTILINE):
         sig = m.group(1)
-        if not re.search(r":goto_1\s+if-eqz p1, :cond_\w+", ce.get_method(sig)):
+        method = ce.get_method(sig)
+        if "->shouldFilterApplicationCustom(" in method:
             continue
-        ce.regex_in_method(
-            sig,
-            r"(:goto_1\s+)(if-eqz p1, :cond_\w+)",
-            r"""\1invoke-virtual {p0, p1, v4, p5}, Lcom/android/server/pm/ComputerEngine;->shouldFilterApplicationCustom(Lcom/android/server/pm/pkg/PackageStateInternal;II)Z
+        if not re.search(r":goto_1\s+if-eqz p1, :cond_\w+", method):
+            continue
 
-    move-result v3
+        def add_filter_hook(method: str) -> str:
+            method, base = _reserve_locals(method, sig, 4)
+            hook = re.compile(r"(:goto_1\s+)(if-eqz p1, :cond_\w+)")
+            match = hook.search(method)
+            if match is None:
+                raise RuntimeError(f"{sig}: HMA insertion point not found")
+            indent = re.search(r"[ \t]*$", match.group(1)).group(0)
+            local_register = lambda index: index + 4 if index >= base else index
+            result_reg = local_register(3)
+            source_reg = local_register(4)
+            return_reg = local_register(0)
+            instructions = [
+                f"move-object/from16 v{base}, p0",
+                f"move-object/from16 v{base + 1}, p1",
+                f"move/from16 v{base + 2}, v{source_reg}",
+                f"move/from16 v{base + 3}, p5",
+                f"invoke-virtual/range {{v{base} .. v{base + 3}}}, Lcom/android/server/pm/ComputerEngine;->shouldFilterApplicationCustom(Lcom/android/server/pm/pkg/PackageStateInternal;II)Z",
+                f"move-result v{result_reg}",
+                f"if-eqz v{result_reg}, :cond_unica_hma_sfa",
+                f"return v{return_reg}",
+                ":cond_unica_hma_sfa",
+            ]
+            replacement = (
+                match.group(1)
+                + ("\n\n" + indent).join(instructions)
+                + "\n\n"
+                + indent
+                + match.group(2)
+            )
+            return hook.sub(lambda _: replacement, method, count=1)
 
-    if-eqz v3, :cond_unica_hma_sfa
-
-    return v0
-
-    :cond_unica_hma_sfa
-    \2""",
-            label="shouldFilterApplication HMA hook",
-        )
+        ce.edit_method(sig, add_filter_hook)
     ce.write()
 
     # ActivityStarter
