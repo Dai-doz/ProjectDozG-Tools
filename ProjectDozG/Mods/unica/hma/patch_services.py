@@ -667,6 +667,223 @@ def _pick_method(ce: SmaliFile, *sigs: str) -> str:
     raise RuntimeError(f"{ce.path.name}: none of the expected methods found: {', '.join(sigs)}")
 
 
+def _descriptor_types(descriptor: str) -> list[str]:
+    result: list[str] = []
+    index = 0
+    while index < len(descriptor):
+        start = index
+        while index < len(descriptor) and descriptor[index] == "[":
+            index += 1
+        if index < len(descriptor) and descriptor[index] == "L":
+            end = descriptor.find(";", index)
+            if end < 0:
+                raise RuntimeError(f"Malformed Smali descriptor: {descriptor}")
+            index = end + 1
+        elif index < len(descriptor):
+            index += 1
+        else:
+            raise RuntimeError(f"Malformed Smali descriptor: {descriptor}")
+        result.append(descriptor[start:index])
+    return result
+
+
+def _register_layout(method: str, sig: str) -> tuple[str, int, bool]:
+    declaration = re.search(r"(?m)^\s*\.(locals|registers)\s+(\d+)\s*$", method)
+    if declaration is None:
+        raise RuntimeError(f"{sig}: register declaration not found")
+    directive = declaration.group(1)
+    count = int(declaration.group(2))
+    header = method[: method.find("\n")]
+    is_static = bool(re.search(r"\bstatic\b", header))
+    if directive == "locals":
+        return directive, count, is_static
+
+    descriptor_start = sig.find("(")
+    descriptor_end = sig.rfind(")")
+    if descriptor_start < 0 or descriptor_end < descriptor_start:
+        raise RuntimeError(f"{sig}: method descriptor not found")
+    parameter_words = 0 if is_static else 1
+    for parameter in _descriptor_types(sig[descriptor_start + 1 : descriptor_end]):
+        parameter_words += 2 if parameter in ("J", "D") else 1
+    locals_count = count - parameter_words
+    if locals_count < 0:
+        raise RuntimeError(f"{sig}: invalid .registers count")
+    return directive, locals_count, is_static
+
+
+def _reserve_locals(method: str, sig: str, count: int) -> tuple[str, int]:
+    """Append scratch locals while keeping explicit parameter v-registers aligned."""
+    declaration = re.search(r"(?m)^([ \t]*)\.(locals|registers)[ \t]+(\d+)[ \t]*$", method)
+    if declaration is None:
+        raise RuntimeError(f"{sig}: register declaration not found")
+    directive, local_count, _ = _register_layout(method, sig)
+    declared_count = int(declaration.group(3))
+    register_ref = re.compile(r"(?<![A-Za-z0-9_$/])v(\d+)(?![A-Za-z0-9_$/])")
+
+    def shift_parameter_registers(line: str) -> str:
+        if line.lstrip().startswith("#"):
+            return line
+        boundaries = [position for position in (line.find('"'), line.find("#")) if position >= 0]
+        code_end = min(boundaries) if boundaries else len(line)
+        code, suffix = line[:code_end], line[code_end:]
+        code = register_ref.sub(
+            lambda match: (
+                f"v{int(match.group(1)) + count}"
+                if int(match.group(1)) >= local_count
+                else match.group(0)
+            ),
+            code,
+        )
+        return code + suffix
+
+    shifted = "".join(shift_parameter_registers(line) for line in method.splitlines(keepends=True))
+    declaration = re.search(r"(?m)^([ \t]*)\.(locals|registers)[ \t]+(\d+)[ \t]*$", shifted)
+    if declaration is None:
+        raise RuntimeError(f"{sig}: register declaration lost")
+    updated = f"{declaration.group(1)}.{directive} {declared_count + count}"
+    shifted = shifted[: declaration.start()] + updated + shifted[declaration.end() :]
+    if local_count + count > 256:
+        raise RuntimeError(f"{sig}: scratch registers exceed move/from16 limits")
+    return shifted, local_count
+
+
+def _physical_register(register: str, locals_count: int) -> int:
+    if register.startswith("p"):
+        return locals_count + int(register[1:])
+    if register.startswith("v"):
+        return int(register[1:])
+    raise RuntimeError(f"Unsupported Smali register: {register}")
+
+
+def _invoke_word_types(opcode: str, target: str, register_count: int) -> list[str]:
+    if opcode == "filled-new-array":
+        array_type = target.split("#", 1)[0].strip()
+        if not array_type.startswith("["):
+            raise RuntimeError(f"Malformed filled-new-array target: {target}")
+        element_type = array_type[1:]
+        if element_type.startswith("[") or element_type.startswith("L"):
+            kind = "object"
+        elif element_type in ("J", "D"):
+            kind = "wide"
+        else:
+            kind = "value"
+        return [kind] * register_count
+
+    invocation = target.split("#", 1)[0].strip()
+    if opcode == "invoke-polymorphic":
+        method_target = invocation.split(",", 1)[-1].strip()
+    else:
+        method_target = invocation.split(",", 1)[0].strip()
+    descriptor_start = method_target.find("(")
+    descriptor_end = method_target.find(")", descriptor_start)
+    if descriptor_start < 0 or descriptor_end < 0:
+        raise RuntimeError(f"Cannot read invocation descriptor: {target}")
+    types = _descriptor_types(method_target[descriptor_start + 1 : descriptor_end])
+    word_types: list[str] = []
+    if opcode != "invoke-static":
+        word_types.append("object")
+    for value_type in types:
+        if value_type in ("J", "D"):
+            word_types.extend(("wide", "wide"))
+        elif value_type.startswith("[") or value_type.startswith("L"):
+            word_types.append("object")
+        else:
+            word_types.append("value")
+    return word_types
+
+
+def _repair_high_invokes(method: str, sig: str, scratch_base: int, scratch_count: int) -> tuple[str, bool]:
+    _, locals_count, _ = _register_layout(method, sig)
+    line_pattern = re.compile(
+        r"^([ \t]*)(invoke-[a-z-]+|filled-new-array)(/range)?[ \t]+\{([^}]+)\},[ \t]*(.*?)(\r?\n)?$"
+    )
+    repaired = False
+    output: list[str] = []
+    for line in method.splitlines(keepends=True):
+        match = line_pattern.match(line)
+        if match is None or match.group(3) == "/range":
+            output.append(line)
+            continue
+
+        indent, opcode, _, registers_text, target, newline = match.groups()
+        registers = [register.strip() for register in registers_text.split(",")]
+        if not any(_physical_register(register, locals_count) > 15 for register in registers):
+            output.append(line)
+            continue
+        if opcode not in {
+            "invoke-virtual", "invoke-super", "invoke-direct", "invoke-static",
+            "invoke-interface", "invoke-polymorphic", "filled-new-array",
+        }:
+            raise RuntimeError(f"{sig}: cannot repair high-register instruction: {line.strip()}")
+
+        word_types = _invoke_word_types(opcode, target, len(registers))
+        if len(word_types) != len(registers):
+            raise RuntimeError(
+                f"{sig}: {opcode} register count does not match invocation descriptor: {line.strip()}"
+            )
+        if len(registers) > scratch_count:
+            raise RuntimeError(f"{sig}: invocation needs {len(registers)} scratch registers")
+
+        moves: list[str] = []
+        index = 0
+        while index < len(registers):
+            register = registers[index]
+            kind = word_types[index]
+            if kind == "object":
+                move_opcode = "move-object/from16"
+            elif kind == "wide":
+                if index + 1 >= len(registers) or registers[index + 1] != f"{register[0]}{int(register[1:]) + 1}":
+                    raise RuntimeError(f"{sig}: malformed wide register pair in {line.strip()}")
+                move_opcode = "move-wide/from16"
+            else:
+                move_opcode = "move/from16"
+            moves.append(f"{indent}{move_opcode} v{scratch_base + index}, {register}\n")
+            index += 2 if kind == "wide" else 1
+
+        range_end = scratch_base + len(registers) - 1
+        range_opcode = f"{opcode}/range"
+        moves.append(
+            f"{indent}{range_opcode} {{v{scratch_base} .. v{range_end}}}, {target.strip()}"
+            f"{newline or ''}"
+        )
+        output.extend(moves)
+        repaired = True
+    return "".join(output), repaired
+
+
+def _repair_computer_engine_invokes(ce: SmaliFile) -> None:
+    method_sigs = [
+        match.group(1)
+        for match in re.finditer(
+            r"(?m)^[ \t]*\.method\b[^\n]*[ \t]([^\s]+)[ \t]*$", ce.text
+        )
+    ]
+    for sig in method_sigs:
+        method = ce.get_method(sig)
+        if not re.search(r"(?m)^\s*\.(?:locals|registers)\s+\d+\s*$", method):
+            continue
+        _, locals_count, _ = _register_layout(method, sig)
+        line_pattern = re.compile(
+            r"(?m)^[ \t]*(?:invoke-[a-z-]+|filled-new-array)(?!/range)[ \t]+\{([^}]+)\}"
+        )
+        has_high_invoke = any(
+            _physical_register(register.strip(), locals_count) > 15
+            for match in line_pattern.finditer(method)
+            for register in match.group(1).split(",")
+        )
+        if not has_high_invoke:
+            continue
+
+        # HMA hooks use ordinary invoke instructions with p-registers. Once
+        # those aliases map above v15, copy the arguments to scratch locals and
+        # emit an /range call so Apktool can encode them correctly.
+        method, scratch_base = _reserve_locals(method, sig, 5)
+        method, repaired = _repair_high_invokes(method, sig, scratch_base, 5)
+        if not repaired:
+            raise RuntimeError(f"{sig}: high-register invoke was detected but not repaired")
+        ce.replace_method(sig, method)
+
+
 def main() -> int:
     services_dir = sys.argv[1]
     mod_dir = pathlib.Path(__file__).resolve().parent
@@ -851,6 +1068,7 @@ def main() -> int:
             return hook.sub(lambda _: replacement, method, count=1)
 
         ce.edit_method(sig, add_filter_hook)
+    _repair_computer_engine_invokes(ce)
     ce.write()
 
     # ActivityStarter
