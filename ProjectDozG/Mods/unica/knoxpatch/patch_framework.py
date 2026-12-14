@@ -30,44 +30,38 @@ def _hook_sysprop_get(sp: SmaliFile, sig: str) -> None:
             )
 
     method = sp.get_method(sig)
-    call_pattern = re.compile(
-        r"(?m)^(?P<indent>[ \t]*)invoke-static(?:/range)?[ \t]+\{(?P<args>[^}]+)\},[ \t]*"
-        r"Landroid/os/SystemProperties;->native_get\([^\n]+\)[ \t]*$"
+    # Hook at the getter entry instead of relying on a native_get call being
+    # present in a particular framework implementation. A null hook result
+    # falls through to the original getter unchanged.
+    label_index = 0
+    label = "cond_unica_kp_sp_entry"
+    while re.search(rf"(?m)^[ \t]*:{re.escape(label)}(?:[ \t]|$)", method):
+        label_index += 1
+        label = f"cond_unica_kp_sp_entry_{label_index}"
+
+    directive_pattern = re.compile(
+        r"(?m)^(?P<indent>[ \t]*)\.(?:locals|registers)[ \t]+\d+[^\n]*\n"
     )
-    calls = list(call_pattern.finditer(method))
-    if not calls:
-        raise RuntimeError(f"SystemProperties.smali: native_get call not found in {sig}")
+    if not directive_pattern.search(method):
+        raise RuntimeError(f"SystemProperties.smali: no register directive in {sig}")
 
-    suffix = 0
-    labels = ["cond_unica_kp_sp" if index == 0 else f"cond_unica_kp_sp_{index}" for index in range(len(calls))]
-    while any(f":{label}" in method for label in labels):
-        suffix += len(calls)
-        labels = [
-            "cond_unica_kp_sp" if suffix + index == 0 else f"cond_unica_kp_sp_{suffix + index}"
-            for index in range(len(calls))
-        ]
-    next_label = 0
-
-    def hook(match: re.Match[str]) -> str:
-        nonlocal next_label
+    def hook_at_entry(match: re.Match[str]) -> str:
         indent = match.group("indent")
-        label = labels[next_label]
-        next_label += 1
         return (
-            f"{indent}invoke-static {{p0}}, "
-            "Lio/mesalabs/unica/KnoxPatchHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;\n\n"
-            f"{indent}move-result-object v0\n\n"
-            f"{indent}if-eqz v0, :{label}\n\n"
-            f"{indent}return-object v0\n\n"
-            f"{indent}:{label}\n"
-            f"{match.group(0)}"
+            match.group(0)
+            + f"{indent}if-eqz p0, :{label}\n\n"
+            + f"{indent}invoke-static/range {{p0 .. p0}}, "
+            + "Lio/mesalabs/unica/KnoxPatchHooks;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;\n\n"
+            + f"{indent}move-result-object v0\n\n"
+            + f"{indent}if-eqz v0, :{label}\n\n"
+            + f"{indent}return-object v0\n\n"
+            + f"{indent}:{label}\n"
         )
 
     sp.regex_in_method(
         sig,
-        call_pattern.pattern,
-        hook,
-        count=0,
+        directive_pattern.pattern,
+        hook_at_entry,
         label=sig,
     )
 
