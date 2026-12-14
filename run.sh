@@ -74,4 +74,6 @@ BUILD_PROP "$FIRM_DIR" "system" "persist.bluetooth.a2dp_offload.disabled" "true"
 BUILD_PROP "$FIRM_DIR" "system" "persist.sys.unica.vulkan" "false"
 BUILD_PROP "$FIRM_DIR" "system" "persist.sys.unica.bootsound" "true"
 
-BUILD_IMG "$FIRM_DIR" "all" "$OUTPUT_FILESYSTEM" "$OUT_DIR"
+BUILD_IMG "$FIRM_DIR" "system" "$OUTPUT_FILESYSTEM" "$OUT_DIR"
+BUILD_IMG "$FIRM_DIR" "product" "$OUTPUT_FILESYSTEM" "$OUT_DIR"
+BUILD_IMG "$FIRM_DIR" "system_ext" "$OUTPUT_FILESYSTEM" "$OUT_DIR"
