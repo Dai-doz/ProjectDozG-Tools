@@ -157,32 +157,6 @@ PATCH_SEC_SETTINGS() {
     done
     unset smali_dir smali_name
 
-    echo "[-] [SecSettings] Applying SecOutDoorModePreferenceController dynamic patch..."
-    OUTDOOR_CTRL="$(find "$WORK_TMP/d" -type f -name 'SecOutDoorModePreferenceController.smali' | sed -n '1p')"
-    if [ -n "${OUTDOOR_CTRL:-}" ]; then
-        python3 -c '
-import re, sys
-filepath = sys.argv[1]
-with open(filepath, "r", encoding="utf-8") as f:
-    content = f.read()
-pattern = re.compile(r"(\.method\s+(?:[^ \n]+\s+)*isAvailable\(\)Z.*?\.end method)", re.DOTALL)
-def replacement(match):
-    header_match = re.search(r"(\.method\s+[^ \n]+(?: [^ \n]+)*\s+isAvailable\(\)Z)", match.group(1))
-    header = header_match.group(1) if header_match else ".method public isAvailable()Z"
-    return f"""{header}
-    .registers 1
-
-    const/4 v0, 0x1
-
-    return v0
-.end method"""
-new_content, count = pattern.subn(replacement, content)
-if count > 0:
-    with open(filepath, "w", encoding="utf-8") as f:
-        f.write(new_content)
-' "$OUTDOOR_CTRL"
-    fi
-
     echo "[-] Applying DexModePreferenceController dynamic patch..."
     DEX_CONTROLLER="$(find "$WORK_TMP/d" -type f -name 'DexModePreferenceController.smali' | sed -n '1p')"
     if [ -n "${DEX_CONTROLLER:-}" ]; then
@@ -360,6 +334,23 @@ else:
 with open(filepath, "w", encoding="utf-8") as f:
     f.write(content)
 ' "$IMEI_INFO_CTRL"
+    fi
+
+    python3 "$QT_DIR/ProjectDozG/Mods/settings/patch_upstream_settings.py" \
+        "$WORK_TMP/d" "$EXTRACTED_FIRM_DIR" || { rm -rf "$WORK_TMP"; return 1; }
+
+    local INTELLIGENCE_APK="${EXTRACTED_FIRM_DIR}/system/system/priv-app/SecSettingsIntelligence/SecSettingsIntelligence.apk"
+    if [ -f "$INTELLIGENCE_APK" ]; then
+        local INTELLIGENCE_WORK="$WORK_TMP/intelligence"
+        local INTELLIGENCE_OUT="$WORK_TMP/SecSettingsIntelligence_patched.apk"
+        _RUN_APKTOOL_QT d -f -p "$FW_DIR" -t "$TAG" \
+            -o "$INTELLIGENCE_WORK/d" "$INTELLIGENCE_APK" || { rm -rf "$WORK_TMP"; return 1; }
+        python3 "$QT_DIR/ProjectDozG/Mods/settings/patch_upstream_settings.py" \
+            --intelligence "$INTELLIGENCE_WORK/d" || { rm -rf "$WORK_TMP"; return 1; }
+        _RUN_APKTOOL_QT b -p "$FW_DIR" -o "$INTELLIGENCE_OUT" \
+            "$INTELLIGENCE_WORK/d" || { rm -rf "$WORK_TMP"; return 1; }
+        _SIGN_APK_QT "$INTELLIGENCE_OUT" || { rm -rf "$WORK_TMP"; return 1; }
+        cp -f "$INTELLIGENCE_OUT" "$INTELLIGENCE_APK"
     fi
 
     _RUN_APKTOOL_QT b -p "$FW_DIR" -o "$OUT_APK" "$WORK_TMP/d"
