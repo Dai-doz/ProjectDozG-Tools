@@ -40,6 +40,7 @@ PATCH_SIDE_FINGERPRINT() {
     local SERVICES_JAR="$FRAMEWORK_DIR/services.jar"
     local SETTINGS_APK="$EXTRACTED_FIRM_DIR/system/system/priv-app/SecSettings/SecSettings.apk"
     local SYSTEMUI_APK="$EXTRACTED_FIRM_DIR/system_ext/priv-app/SystemUI/SystemUI.apk"
+    local SYSTEM_EXT_DIR="$(GET_SYSTEM_EXT_DIR "$EXTRACTED_FIRM_DIR")"
     local PATCH_DIR="${QT_DIR}/ProjectDozG/patches/side_fingerprint"
     local WORK_TMP="${WORK_DIR:-${QT_DIR}/WORK}/side_fingerprint"
     local DECODE_DIR="$WORK_TMP/decoded"
@@ -52,13 +53,24 @@ PATCH_SIDE_FINGERPRINT() {
             [ -f "$SETTINGS_APK" ] && break
         done
     fi
+    if [ ! -f "$SYSTEMUI_APK" ] && [ -n "$SYSTEM_EXT_DIR" ] && \
+        [ -f "$SYSTEM_EXT_DIR/priv-app/SystemUI/SystemUI.apk" ]; then
+        SYSTEMUI_APK="$SYSTEM_EXT_DIR/priv-app/SystemUI/SystemUI.apk"
+    fi
     if [ ! -f "$SYSTEMUI_APK" ]; then
         for SYSTEMUI_APK in \
             "$EXTRACTED_FIRM_DIR/system/system_ext/priv-app/SystemUI/SystemUI.apk" \
+            "$EXTRACTED_FIRM_DIR/system/system/system_ext/priv-app/SystemUI/SystemUI.apk" \
             "$EXTRACTED_FIRM_DIR/system/priv-app/SystemUI/SystemUI.apk" \
             "$EXTRACTED_FIRM_DIR/system/system/priv-app/SystemUI/SystemUI.apk"; do
             [ -f "$SYSTEMUI_APK" ] && break
         done
+    fi
+    if [ ! -f "$SYSTEMUI_APK" ]; then
+        local FOUND_SYSTEMUI
+        FOUND_SYSTEMUI="$(find "$EXTRACTED_FIRM_DIR" -type f \
+            -path '*/system_ext/priv-app/SystemUI/SystemUI.apk' -print -quit)"
+        [ -n "$FOUND_SYSTEMUI" ] && SYSTEMUI_APK="$FOUND_SYSTEMUI"
     fi
 
     local ARTIFACT
