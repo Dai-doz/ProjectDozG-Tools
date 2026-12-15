@@ -130,78 +130,73 @@ def patch_floating_feature(root: pathlib.Path) -> None:
         raise RuntimeError("SemFloatingFeature.smali not found")
     smali = SmaliFile(path)
     getters = (
-        ("getBoolean(Ljava/lang/String;)Z", "onGetBoolean", "v1", "Boolean", "booleanValue", "Z"),
-        ("getBoolean(Ljava/lang/String;Z)Z", "onGetBoolean", "v0", "Boolean", "booleanValue", "Z"),
-        ("getInt(Ljava/lang/String;)I", "onGetInt", "v1", "Integer", "intValue", "I"),
-        ("getInt(Ljava/lang/String;I)I", "onGetInt", "v0", "Integer", "intValue", "I"),
+        ("getBoolean(Ljava/lang/String;)Z", "onGetBoolean", "Boolean", "booleanValue", "Z"),
+        ("getBoolean(Ljava/lang/String;Z)Z", "onGetBoolean", "Boolean", "booleanValue", "Z"),
+        ("getInt(Ljava/lang/String;)I", "onGetInt", "Integer", "intValue", "I"),
+        ("getInt(Ljava/lang/String;I)I", "onGetInt", "Integer", "intValue", "I"),
         (
             "getString(Ljava/lang/String;)Ljava/lang/String;",
             "onGetString",
-            "v1",
-            "String",
+            None,
             None,
             "Ljava/lang/String;",
         ),
         (
             "getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
             "onGetString",
-            "v0",
-            "String",
+            None,
             None,
             "Ljava/lang/String;",
         ),
     )
-    for sig, hook_name, temp, boxed, unbox, _kind in getters:
+    for sig, hook_name, boxed, unbox, kind in getters:
         if not smali.has_method(sig):
             log(f"Skipping missing SemFloatingFeature.{sig}")
             continue
         if f"FloatingFeatureHooks;->{hook_name}" in smali.get_method(sig):
             continue
-        smali.ensure_locals(sig, 2)
+        smali.ensure_locals(sig, 1)
         body = smali.get_method(sig)
-        if unbox is None:
+        if not re.search(r"(?m)^[ \t]*\.locals[ \t]+\d+", body):
+            log(f"Skipping SemFloatingFeature.{sig}: no .locals directive")
+            continue
+        lines = body.splitlines(keepends=True)
+        insert_at = next(
+            (
+                index
+                for index, line in enumerate(lines)
+                if line.strip()
+                and not line.lstrip().startswith((".", "#", ":"))
+            ),
+            None,
+        )
+        if insert_at is None:
+            log(f"Skipping SemFloatingFeature.{sig}: no instructions")
+            continue
+        if boxed is None:
             code = (
+                "    if-eqz p1, :unica_ff_continue\n\n"
                 f"    invoke-static {{p1}}, Lio/mesalabs/unica/FloatingFeatureHooks;->"
                 f"{hook_name}(Ljava/lang/String;)Ljava/lang/String;\n\n"
-                f"    move-result-object {temp}\n\n"
-                f"    if-eqz {temp}, :unica_ff_continue\n\n"
-                f"    move-object p0, {temp}\n\n"
-                "    goto :unica_ff_done\n"
-            )
-            body = body.replace(
-                "    return-object p0\n.end method",
-                "    :unica_ff_done\n    return-object p0\n.end method",
-                1,
+                "    move-result-object v0\n\n"
+                "    if-eqz v0, :unica_ff_continue\n\n"
+                "    return-object v0\n\n"
+                "    :unica_ff_continue\n"
             )
         else:
             code = (
+                "    if-eqz p1, :unica_ff_continue\n\n"
                 f"    invoke-static {{p1}}, Lio/mesalabs/unica/FloatingFeatureHooks;->"
                 f"{hook_name}(Ljava/lang/String;)Ljava/lang/{boxed};\n\n"
-                f"    move-result-object {temp}\n\n"
-                f"    if-eqz {temp}, :unica_ff_continue\n\n"
-                f"    invoke-virtual {{{temp}}}, Ljava/lang/{boxed};->{unbox}()"
-                f"{'Z' if boxed == 'Boolean' else 'I'}\n\n"
-                "    move-result p0\n\n"
-                "    return p0\n"
+                "    move-result-object v0\n\n"
+                "    if-eqz v0, :unica_ff_continue\n\n"
+                f"    invoke-virtual {{v0}}, Ljava/lang/{boxed};->{unbox}(){kind}\n\n"
+                "    move-result v0\n\n"
+                "    return v0\n\n"
+                "    :unica_ff_continue\n"
             )
-        anchor = re.search(
-            r"(?m)^([ \t]*):cond_0[ \t]*\n(?=[ \t]*(?:\.line[ \t]+\d+[ \t]*\n[ \t]*)?"
-            r"iget-object p0, p0, Lcom/samsung/android/feature/SemFloatingFeature;->"
-            r"mFeatureList:Ljava/util/Hashtable;)",
-            body,
-        )
-        if anchor is None:
-            raise RuntimeError(f"SemFloatingFeature.{sig}: insertion point not found")
-        body = (
-            body[: anchor.end()]
-            + "\n"
-            + code
-            + "\n    :unica_ff_continue\n"
-            + body[anchor.end() :]
-        )
-        body = body.replace("if-nez p0, :cond_1", "if-nez p0, :unica_ff_missing", 1)
-        body = body.replace("\n    :cond_1\n", "\n    :unica_ff_missing\n", 1)
-        smali.replace_method(sig, body)
+        lines.insert(insert_at, code)
+        smali.replace_method(sig, "".join(lines))
         log(f"Hooked SemFloatingFeature.{sig}")
     smali.write()
 
