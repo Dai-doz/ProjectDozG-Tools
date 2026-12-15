@@ -938,7 +938,7 @@ def main() -> int:
     )
     ce.regex_in_method(
         app_info_sig,
-        r"(invoke-virtual \{p0, v\d+, v\d+, p5\}, Lcom/android/server/pm/ComputerEngine;->resolveInternalPackageName\(JLjava/lang/String;\)Ljava/lang/String;\s+move-result-object p5)",
+        r"(invoke-virtual \{p0, v\d+, v\d+, p5\}, Lcom/android/server/pm/ComputerEngine;->resolveInternalPackageName\(JLjava/lang/String;\)Ljava/lang/String;)\s*(?:\.line[ \t]+\d+[ \t]*\n\s*)*move-result-object p5",
         rf"""\1
 
     invoke-virtual/range {{p0 .. p5}}, Lcom/android/server/pm/ComputerEngine;->shouldHideApplicationInfoInternal{app_info_helper_sig}
@@ -962,9 +962,9 @@ def main() -> int:
             "getInstalledApplications(JII)Ljava/util/List;",
             "getInstalledApplications(IIJZ)Ljava/util/List;",
         ),
-        r"(invoke-virtual \{v0, v1, v8, v9, v4\}, Lcom/android/server/pm/ComputerEngine;->getPackageInfo\(Ljava/lang/String;JI\)Landroid/content/pm/PackageInfo;\s+)"
-        r"move-result-object v0\s+"
-        r"iget-object v0, v0, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;\s+"
+        r"(invoke-virtual \{v0, v1, v8, v9, v4\}, Lcom/android/server/pm/ComputerEngine;->getPackageInfo\(Ljava/lang/String;JI\)Landroid/content/pm/PackageInfo;\s*(?:\.line[ \t]+\d+[ \t]*\n\s*)*)"
+        r"move-result-object v0\s*(?:\.line[ \t]+\d+[ \t]*\n\s*)*"
+        r"iget-object v0, v0, Landroid/content/pm/PackageInfo;->applicationInfo:Landroid/content/pm/ApplicationInfo;\s*(?:\.line[ \t]+\d+[ \t]*\n\s*)*"
         r"invoke-static \{v0\}, Ljava/util/Collections;->singletonList\(Ljava/lang/Object;\)Ljava/util/List;",
         r"""\1move-result-object v1
 
@@ -987,12 +987,14 @@ def main() -> int:
             "getInstalledPackages(JI)Landroid/content/pm/ParceledListSlice;",
             "getInstalledPackages(JI)Landroid/content/pm/PackageInfoList;",
         ),
-        r"([ \t]*)(new-instance v0, Landroid/content/pm/(?:PackageInfoList|ParceledListSlice);\s+invoke-direct \{v0, v6\}, Landroid/content/pm/(?:PackageInfoList|ParceledListSlice);-><init>\(Ljava/util/List;\)V)",
+        r"([ \t]*)(new-instance v0, Landroid/content/pm/(?:PackageInfoList|ParceledListSlice);\s*(?:\.line[ \t]+\d+[ \t]*\n\s*)*invoke-direct \{v0, v6\}, Landroid/content/pm/(?:PackageInfoList|ParceledListSlice);-><init>\(Ljava/util/List;\)V)",
         r"""\1invoke-static {}, Landroid/os/Binder;->getCallingUid()I
 
     move-result v1
 
-    iget-object v2, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
+    move-object/from16 v2, p0
+
+    iget-object v2, v2, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 
     move/from16 v3, p3
 
@@ -1122,8 +1124,8 @@ def main() -> int:
                 )
 
             updated, n = re.subn(
-                r"(if-nez v0, (:cond_\w+)\s+)"
-                r"if-nez (v\d+), \2\s+"
+                r"(if-nez v0, (:cond_\w+)\s*(?:\.line[ \t]+\d+[ \t]*\n\s*)*)"
+                r"if-nez (v\d+), \2\s*(?:\.line[ \t]+\d+[ \t]*\n\s*)*"
                 r"(sget-object v0, Lcom/android/server/pm/PackageArchiver;->OPACITY_LAYER_FILTER)",
                 insert,
                 body,

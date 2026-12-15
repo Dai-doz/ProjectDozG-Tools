@@ -87,15 +87,7 @@ def patch_device_image(root: Path) -> None:
     if path is None:
         return
     text = path.read_text(encoding="utf-8")
-    method = re.search(r"(?m)^\.method [^\n]*requestPki\([^\n]*$", text)
-    if method is None:
-        return
-    end = re.search(r"(?m)^\.end method\s*$", text[method.start():])
-    if end is None:
-        return
-    method_end = method.start() + end.end()
-    block = text[method.start():method_end]
-    if '"persist.sys.unica.device_image"' in block:
+    if '"persist.sys.unica.device_image"' in text:
         return
 
     property_read = re.compile(
@@ -105,15 +97,17 @@ def patch_device_image(root: Path) -> None:
         r'Landroid/os/SystemProperties;->get\(Ljava/lang/String;\)Ljava/lang/String;\s*\n'
         r'(?P=indent)move-result-object[ \t]+(?P=register)[ \t]*$'
     )
-    match = property_read.search(block)
-    if match is None:
+    if len(property_read.findall(text)) != 1:
+        log("Skipping DeviceImageManager, unexpected product code reads")
         return
+    match = property_read.search(text)
+    assert match is not None
 
     indent = match.group("indent")
     register = match.group("register")
     label = "cond_unica_dev_img"
     suffix = 1
-    while f":{label}" in block:
+    while f":{label}" in text:
         label = f"cond_unica_dev_img_{suffix}"
         suffix += 1
     hook = (
@@ -131,8 +125,8 @@ def patch_device_image(root: Path) -> None:
         f"{indent}move-result-object {register}\n\n"
         f"{indent}:{label}"
     )
-    updated_block = property_read.sub(lambda _: hook, block, count=1)
-    path.write_text(text[:method.start()] + updated_block + text[method_end:], encoding="utf-8")
+    updated = text[: match.start()] + hook + text[match.end() :]
+    path.write_text(updated, encoding="utf-8")
     log("Hooked DeviceImageManager to read persist.sys.unica.device_image")
 
 
@@ -197,12 +191,50 @@ def patch_ota_reference(root: Path, firmware: Path) -> None:
         replace_method_return(controller, "getAvailabilityStatus()I", 3)
 
 
+def patch_background_transparency(root: Path) -> None:
+    path = find_smali(root, "SecSettingsBaseActivity.smali")
+    if path is None:
+        raise RuntimeError("SecSettingsBaseActivity.smali not found")
+    text = path.read_text(encoding="utf-8")
+    hook = (
+        "    invoke-static {p0}, Lio/mesalabs/unica/settings/display/"
+        "SettingsBackgroundTransparencyUtils;->apply(Landroid/content/Context;)V"
+    )
+    if hook in text:
+        return
+
+    anchor = re.search(
+        r"(?m)^([ \t]*)iput-object p1, p0, Lcom/samsung/android/settings/core/"
+        r"SecSettingsBaseActivity;->mAccessibilityManager:"
+        r"Landroid/view/accessibility/AccessibilityManager;[ \t]*$",
+        text,
+    )
+    if anchor is None:
+        raise RuntimeError("SecSettingsBaseActivity: onCreate anchor not found")
+    text = text[: anchor.end()] + "\n\n" + hook + text[anchor.end() :]
+
+    bounds = method_bounds(text, "onResume()V")
+    if bounds is None:
+        raise RuntimeError("SecSettingsBaseActivity: onResume not found")
+    start, end = bounds
+    block = text[start:end]
+    return_line = None
+    for return_line in re.finditer(r"(?m)^[ \t]*return-void[ \t]*$", block):
+        pass
+    if return_line is None:
+        raise RuntimeError("SecSettingsBaseActivity: onResume return not found")
+    block = block[: return_line.start()] + hook + "\n\n" + block[return_line.start() :]
+    path.write_text(text[:start] + block + text[end:], encoding="utf-8")
+    log("Hooked Settings background transparency")
+
+
 def patch_settings(root: Path, firmware: Path) -> None:
     oneui = find_smali(root, "OneUIVersionPreferenceController.smali")
     replace_method_return(oneui, "isDeviceWithMicroVersion()Z", 1)
     patch_model_name(root)
     patch_device_image(root)
     patch_search_indexes(root)
+    patch_background_transparency(root)
     patch_ota_reference(root, firmware)
 
 
@@ -222,7 +254,7 @@ def patch_intelligence(root: Path) -> None:
     locals_match = re.search(r"(?m)^([ \t]*)\.locals ([0-9]+)$", block)
     array_match = re.search(
         r"(?m)^(?P<indent>[ \t]*)filled-new-array/range \{v1 \.\. v(?P<last>[0-9]+)\}, "
-        r"\[Ljava/lang/String;\]$",
+        r"\[Ljava/lang/String;$",
         block,
     )
     if locals_match is None or array_match is None:
@@ -234,7 +266,7 @@ def patch_intelligence(root: Path) -> None:
     block = block[:locals_match.start(2)] + str(local_count + 1) + block[locals_match.end(2):]
     array_match = re.search(
         r"(?m)^(?P<indent>[ \t]*)filled-new-array/range \{v1 \.\. v(?P<last>[0-9]+)\}, "
-        r"\[Ljava/lang/String;\]$",
+        r"\[Ljava/lang/String;$",
         block,
     )
     assert array_match is not None
@@ -244,7 +276,7 @@ def patch_intelligence(root: Path) -> None:
     block = re.sub(
         r"(?m)^(\s*filled-new-array/range \{v1 \.\. v)"
         + str(last_register)
-        + r"(\}, \[Ljava/lang/String;\])$",
+        + r"(\}, \[Ljava/lang/String;)$",
         r"\g<1>" + str(new_register) + r"\g<2>",
         block,
         count=1,
@@ -253,15 +285,56 @@ def patch_intelligence(root: Path) -> None:
     log("Added UN1CA Settings to SecSettingsIntelligence search categories")
 
 
+def patch_multisound(root: Path) -> None:
+    path = find_smali(root, "SelectMultipleAppsFragment.smali")
+    if path is None:
+        raise RuntimeError("SelectMultipleAppsFragment.smali not found")
+    text = path.read_text(encoding="utf-8")
+    if ".field private static final MAX_SELECTION:I = 0x7fff" in text:
+        return
+
+    text, count = re.subn(
+        r"(?m)^([ \t]*)\.field private static final MAX_SELECTION:I = 0x5[ \t]*$",
+        r"\1.field private static final MAX_SELECTION:I = 0x7fff",
+        text,
+        count=1,
+    )
+    if count != 1:
+        raise RuntimeError("MultiSoundSetting: MAX_SELECTION field not found")
+
+    pattern = re.compile(
+        r"(?m)^([ \t]*)const/4 (?P<limit>v2|p2), 0x5[ \t]*\n"
+        r"(?P<between>(?:(?:[ \t]*\n|[ \t]*\.line[ \t]+\d+[ \t]*\n|"
+        r"[ \t]*const/4 v0, 0x0[ \t]*\n)*))"
+        r"([ \t]*)if-lt (?P<value>v1|p1), (?P=limit), :(?P<label>cond_\w+)[ \t]*$"
+    )
+    text, count = pattern.subn(
+        lambda match: (
+            f"{match.group(1)}const/16 {match.group('limit')}, 0x7fff\n"
+            f"{match.group('between')}{match.group(4)}"
+            f"if-lt {match.group('value')}, {match.group('limit')}, :{match.group('label')}"
+        ),
+        text,
+    )
+    if count != 2:
+        raise RuntimeError(f"MultiSoundSetting: expected 2 selection limits, found {count}")
+    path.write_text(text, encoding="utf-8")
+    log("Allowed more than five MultiSound apps")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--intelligence", type=Path)
+    parser.add_argument("--multisound", type=Path)
     parser.add_argument("settings_root", nargs="?", type=Path)
     parser.add_argument("firmware_root", nargs="?", type=Path)
     args = parser.parse_args()
 
     if args.intelligence:
         patch_intelligence(args.intelligence)
+        return
+    if args.multisound:
+        patch_multisound(args.multisound)
         return
     if args.settings_root is None or args.firmware_root is None:
         parser.error("settings_root and firmware_root are required")

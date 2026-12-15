@@ -85,136 +85,6 @@ _SETTINGS_INJECT_SMALI_CODE() {
     mv -f "$TMP_FILE" "$FILE"
 }
 
-_SETTINGS_APPLY_TEXT_HUNKS() {
-    local BRANCH="$1" ARTIFACT="$2" ROOT="$3" MANIFEST="$4" WORK_TMP="$5"
-    local RECORD REL_PATH SOURCE_NAME OLD_B64 NEW_B64 TARGET OLD_FILE NEW_FILE OUT_FILE
-    OLD_FILE="$WORK_TMP/edit.old"
-    NEW_FILE="$WORK_TMP/edit.new"
-    OUT_FILE="$WORK_TMP/edit.out"
-
-    jq -e --arg branch "$BRANCH" --arg artifact "$ARTIFACT" \
-        '.format == 2 and .branch == $branch and .artifact == $artifact' \
-        "$MANIFEST" >/dev/null || {
-        echo "! Invalid Settings conversion manifest: $MANIFEST"
-        return 1
-    }
-
-    while IFS=$'\t' read -r REL_PATH SOURCE_NAME OLD_B64 NEW_B64; do
-        [ -n "$REL_PATH" ] || continue
-        TARGET="$(find "$ROOT" -type f -path "*/${REL_PATH#*/}" -print -quit)"
-        if [ -z "$TARGET" ]; then
-            echo "! Settings Smali file not found: $REL_PATH"
-            return 1
-        fi
-        printf '%s' "$OLD_B64" | base64 --decode > "$OLD_FILE" || return 1
-        printf '%s' "$NEW_B64" | base64 --decode > "$NEW_FILE" || return 1
-
-        awk -v old_file="$OLD_FILE" -v new_file="$NEW_FILE" '
-            function slurp(path, text, line) {
-                while ((getline line < path) > 0) text = text line "\n"
-                close(path)
-                return text
-            }
-            function count_text(text, needle,    rest, position, count) {
-                count = 0
-                rest = text
-                while ((position = index(rest, needle)) > 0) {
-                    count++
-                    rest = substr(rest, position + length(needle))
-                }
-                return count
-            }
-            BEGIN {
-                old = slurp(old_file)
-                new = slurp(new_file)
-            }
-            { text = text $0 "\n" }
-            END {
-                old_count = count_text(text, old)
-                if (old_count == 1) {
-                    position = index(text, old)
-                    printf "%s%s%s", substr(text, 1, position - 1), new, \
-                        substr(text, position + length(old))
-                    exit 0
-                }
-                new_count = count_text(text, new)
-                if (old_count == 0 && new_count == 1) {
-                    printf "%s", text
-                    exit 0
-                }
-                printf "text anchor mismatch: old=%d new=%d\n", old_count, new_count > "/dev/stderr"
-                exit 2
-            }
-        ' "$TARGET" > "$OUT_FILE" || {
-            echo "! Settings edit failed: $ARTIFACT/$REL_PATH ($SOURCE_NAME)"
-            return 1
-        }
-        mv -f "$OUT_FILE" "$TARGET" || return 1
-    done < <(jq -r '.edits[] as $edit | $edit.hunks[] | [$edit.path, $edit.source, (.old | @base64), (.new | @base64)] | @tsv' "$MANIFEST")
-}
-
-_SETTINGS_INSTALL_OVERLAYS() {
-    local ARTIFACT="$1" ROOT="$2" CONVERTED_DIR="$3" MANIFEST="$4"
-    local REL_PATH BASE_HASH FINAL_HASH REL_CLASS SOURCE TARGET HASH PREFERRED LAST_DEX
-
-    while IFS=$'\t' read -r REL_PATH BASE_HASH FINAL_HASH; do
-        [ -n "$REL_PATH" ] || continue
-        REL_CLASS="${REL_PATH#*/}"
-        SOURCE="$CONVERTED_DIR/overlays/$REL_CLASS"
-        if [ ! -f "$SOURCE" ]; then
-            echo "! Converted Settings overlay missing: $SOURCE"
-            return 1
-        fi
-        HASH="$(sha256sum "$SOURCE" | awk '{print $1}')"
-        if [ "$HASH" != "$BASE_HASH" ]; then
-            echo "! Converted Settings overlay checksum mismatch: $SOURCE"
-            return 1
-        fi
-
-        TARGET="$(find "$ROOT" -type f -path "*/$REL_CLASS" -print -quit)"
-        if [ -n "$TARGET" ]; then
-            HASH="$(sha256sum "$TARGET" | awk '{print $1}')"
-            if [ "$HASH" != "$BASE_HASH" ] && [ "$HASH" != "$FINAL_HASH" ]; then
-                echo "! Existing class conflicts with converted upstream class: $TARGET"
-                return 1
-            fi
-            continue
-        fi
-
-        PREFERRED="${REL_PATH%%/*}"
-        if [ -d "$ROOT/$PREFERRED" ]; then
-            LAST_DEX="$ROOT/$PREFERRED"
-        else
-            LAST_DEX="$(find "$ROOT" -mindepth 1 -maxdepth 1 -type d \
-                \( -name smali -o -name 'smali_classes[0-9]*' \) -print | sort -V | tail -n 1)"
-        fi
-        if [ -z "$LAST_DEX" ]; then
-            echo "! No decoded Smali dex directory in $ROOT"
-            return 1
-        fi
-        TARGET="$LAST_DEX/$REL_CLASS"
-        mkdir -p "$(dirname "$TARGET")"
-        cp -f "$SOURCE" "$TARGET" || return 1
-    done < <(jq -r '.new_classes[] | [.path, .sha256, .final_sha256] | @tsv' "$MANIFEST")
-}
-
-_SETTINGS_VERIFY_OVERLAYS() {
-    local ROOT="$1" MANIFEST="$2" REL_PATH EXPECTED_HASH TARGET ACTUAL_HASH
-    while IFS=$'\t' read -r REL_PATH EXPECTED_HASH; do
-        [ -n "$REL_PATH" ] || continue
-        TARGET="$(find "$ROOT" -type f -path "*/${REL_PATH#*/}" -print -quit)"
-        if [ -z "$TARGET" ]; then
-            echo "! Converted Settings class not found after edits: $REL_PATH"
-            return 1
-        fi
-        ACTUAL_HASH="$(sha256sum "$TARGET" | awk '{print $1}')"
-        if [ "$ACTUAL_HASH" != "$EXPECTED_HASH" ]; then
-            echo "! Converted Settings class did not reach expected content: $TARGET"
-            return 1
-        fi
-    done < <(jq -r '.new_classes[] | [.path, .final_sha256] | @tsv' "$MANIFEST")
-}
-
 _SETTINGS_APPLY_GOOGLE_PHOTOS() {
     local ROOT="$1"
     local FILE="$ROOT/smali/android/app/ApplicationPackageManager.smali"
@@ -297,19 +167,68 @@ EOF
         'hasSystemFeature(Ljava/lang/String;I)Z' 3 6 "$HOOK"
 }
 
+_SETTINGS_APPLY_BATTERY_FEATURES() {
+    local FIRM_DIR="$1"
+
+    if [ ! -f "$FIRM_DIR/system/system/etc/floating_feature.xml" ] && \
+        [ ! -f "$FIRM_DIR/vendor/etc/floating_feature.xml" ]; then
+        echo "- No floating_feature.xml found. Skipping battery features."
+        return 0
+    fi
+
+    (
+        source "$QT_DIR/ProjectDozG/Mods/unica_mods/compat.sh"
+        WORK_DIR="$FIRM_DIR"
+        local BSOH
+        BSOH="$(GET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_BATTERY_SUPPORT_BSOH_SETTINGS")" || exit 1
+        if [ -n "$BSOH" ]; then
+            SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_BATTERY_SUPPORT_BSOH_SETTINGS" --delete || exit 1
+        fi
+        SET_FLOATING_FEATURE_CONFIG "SEC_FLOATING_FEATURE_SETTINGS_ENABLE_EU_BATTERY_REGULATORY" "TRUE" || exit 1
+    )
+}
+
+_SETTINGS_COPY_VULKAN_RC() {
+    local FIRM_DIR="$1"
+    local SOURCE="$QT_DIR/ProjectDozG/Mods/settings/system/etc/init/vulkan.rc"
+    local TARGET="$FIRM_DIR/system/system/etc/init/vulkan.rc"
+
+    [ -f "$SOURCE" ] || return 0
+    mkdir -p "$(dirname "$TARGET")" || return 1
+    cp -f "$SOURCE" "$TARGET" || return 1
+}
+
+_SETTINGS_PATCH_MULTISOUND() {
+    local FIRM_DIR="$1" WORK_TMP="$2" FW_DIR="$3" TAG="$4"
+    local INPUT_APK="$FIRM_DIR/system/system/priv-app/MultiSoundSetting/MultiSoundSetting.apk"
+    local DECODE_DIR="$WORK_TMP/multisound"
+    local OUT_APK="$WORK_TMP/MultiSoundSetting_patched.apk"
+
+    if [ ! -f "$INPUT_APK" ]; then
+        echo "- MultiSoundSetting.apk not found. Skipping."
+        return 0
+    fi
+    echo "[-] Decoding MultiSoundSetting..."
+    _RUN_APKTOOL_QT d -f -p "$FW_DIR" -t "$TAG" -o "$DECODE_DIR" "$INPUT_APK" || return 1
+    python3 "$QT_DIR/ProjectDozG/Mods/settings/patch_upstream_settings.py" \
+        --multisound "$DECODE_DIR" || return 1
+    _RUN_APKTOOL_QT b -p "$FW_DIR" -o "$OUT_APK" "$DECODE_DIR" || return 1
+    _SIGN_APK_QT "$OUT_APK" || return 1
+    cp -f "$OUT_APK" "$INPUT_APK" || return 1
+}
+
 _SETTINGS_APPLY_UPSTREAM_EDITS() {
     local BRANCH="$1" ARTIFACT="$2" ROOT="$3"
     local CONVERTED_DIR="$QT_DIR/ProjectDozG/Mods/settings/upstream/converted/$BRANCH/$ARTIFACT"
     local MANIFEST="$CONVERTED_DIR/direct_edits.json"
-    local WORK_TMP="$4" SPECIAL TOTAL_EDITS
+    local SPECIAL
 
     if [ ! -f "$MANIFEST" ]; then
         echo "! Converted Settings manifest missing: $MANIFEST"
         return 1
     fi
-    _SETTINGS_INSTALL_OVERLAYS "$ARTIFACT" "$ROOT" "$CONVERTED_DIR" "$MANIFEST" || return 1
-    _SETTINGS_APPLY_TEXT_HUNKS "$BRANCH" "$ARTIFACT" "$ROOT" "$MANIFEST" "$WORK_TMP" || return 1
-    _SETTINGS_VERIFY_OVERLAYS "$ROOT" "$MANIFEST" || return 1
+    python3 "$QT_DIR/ProjectDozG/Mods/settings/patch_framework_services.py" \
+        "$BRANCH" "$ARTIFACT" "$ROOT" || return 1
 
     while IFS= read -r SPECIAL; do
         case "$SPECIAL" in
@@ -361,11 +280,11 @@ PATCH_SETTINGS_FRAMEWORK_SERVICES() {
         return 1
     }
 
-    _SETTINGS_APPLY_UPSTREAM_EDITS "$UPSTREAM_BRANCH" framework "$DECODE_DIR/framework" "$WORK_TMP" || {
+    _SETTINGS_APPLY_UPSTREAM_EDITS "$UPSTREAM_BRANCH" framework "$DECODE_DIR/framework" || {
         rm -rf "$WORK_TMP"
         return 1
     }
-    _SETTINGS_APPLY_UPSTREAM_EDITS "$UPSTREAM_BRANCH" services "$DECODE_DIR/services" "$WORK_TMP" || {
+    _SETTINGS_APPLY_UPSTREAM_EDITS "$UPSTREAM_BRANCH" services "$DECODE_DIR/services" || {
         rm -rf "$WORK_TMP"
         return 1
     }
@@ -420,6 +339,9 @@ PATCH_SEC_SETTINGS() {
             ;;
     esac
 
+    _SETTINGS_APPLY_BATTERY_FEATURES "$EXTRACTED_FIRM_DIR" || return 1
+    _SETTINGS_COPY_VULKAN_RC "$EXTRACTED_FIRM_DIR" || return 1
+
     PATCH_SETTINGS_FRAMEWORK_SERVICES "$EXTRACTED_FIRM_DIR" "$SDK_FULL" || return 1
 
     local TARGET_DIR="${EXTRACTED_FIRM_DIR}/system/system/priv-app/SecSettings"
@@ -455,6 +377,13 @@ PATCH_SEC_SETTINGS() {
     echo "[-] Decoding SecSettings..."
     _RUN_APKTOOL_QT d -f -p "$FW_DIR" -t "$TAG" -o "$WORK_TMP/d" "$INPUT_APK"
 
+    # apktool decodes a null android:keyboardViewStyle reference as raw "false",
+    # which aapt2 refuses to link.
+    if [ -f "$WORK_TMP/d/res/values/styles.xml" ]; then
+        sed -i 's#<item name="android:keyboardViewStyle">false</item>#<item name="android:keyboardViewStyle">@null</item>#' \
+            "$WORK_TMP/d/res/values/styles.xml"
+    fi
+
     [ -d "$MOD_DIR/smali_classes4" ] && {
         mkdir -p "$WORK_TMP/d/smali_classes4"
         cp -a "$MOD_DIR/smali_classes4/." "$WORK_TMP/d/smali_classes4/"
@@ -486,6 +415,11 @@ PATCH_SEC_SETTINGS() {
     if [ -f "$MOD_DIR/res/xml/sec_top_level_settings.xml" ] && [ -f "$WORK_TMP/d/res/xml/sec_top_level_settings.xml" ]; then
         MERGE_XML_SNIPPET "$WORK_TMP/d/res/xml/sec_top_level_settings.xml" \
             "$MOD_DIR/res/xml/sec_top_level_settings.xml" || return 1
+    fi
+
+    if [ -f "$MOD_DIR/res/xml/sec_display_settings.xml" ] && [ -f "$WORK_TMP/d/res/xml/sec_display_settings.xml" ]; then
+        MERGE_XML_SNIPPET "$WORK_TMP/d/res/xml/sec_display_settings.xml" \
+            "$MOD_DIR/res/xml/sec_display_settings.xml" || return 1
     fi
 
     for f in "$MOD_DIR"/res/values/*.xml; do
@@ -723,6 +657,11 @@ with open(filepath, "w", encoding="utf-8") as f:
     _RUN_APKTOOL_QT b -p "$FW_DIR" -o "$OUT_APK" "$WORK_TMP/d"
     _SIGN_APK_QT "$OUT_APK" || { rm -rf "$WORK_TMP"; return 1; }
     cp -f "$OUT_APK" "$INPUT_APK"
+
+    _SETTINGS_PATCH_MULTISOUND "$EXTRACTED_FIRM_DIR" "$WORK_TMP" "$FW_DIR" "$TAG" || {
+        rm -rf "$WORK_TMP"
+        return 1
+    }
 
     rm -rf "$WORK_TMP"
     echo "[-] Done patching extracted SecSettings.apk: $INPUT_APK"
