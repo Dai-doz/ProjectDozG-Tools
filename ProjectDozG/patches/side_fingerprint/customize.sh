@@ -38,7 +38,6 @@ PATCH_SIDE_FINGERPRINT() {
     local FRAMEWORK_DIR="$EXTRACTED_FIRM_DIR/system/system/framework"
     local FRAMEWORK_JAR="$FRAMEWORK_DIR/framework.jar"
     local SERVICES_JAR="$FRAMEWORK_DIR/services.jar"
-    local SETTINGS_APK="$EXTRACTED_FIRM_DIR/system/system/priv-app/SecSettings/SecSettings.apk"
     local SYSTEMUI_APK="$EXTRACTED_FIRM_DIR/system_ext/priv-app/SystemUI/SystemUI.apk"
     local SYSTEM_EXT_DIR="$(GET_SYSTEM_EXT_DIR "$EXTRACTED_FIRM_DIR")"
     local PATCH_DIR="${QT_DIR}/ProjectDozG/patches/side_fingerprint"
@@ -46,13 +45,6 @@ PATCH_SIDE_FINGERPRINT() {
     local DECODE_DIR="$WORK_TMP/decoded"
     local REBUILD_DIR="$WORK_TMP/rebuilt"
 
-    if [ ! -f "$SETTINGS_APK" ]; then
-        for SETTINGS_APK in \
-            "$EXTRACTED_FIRM_DIR/system/priv-app/SecSettings/SecSettings.apk" \
-            "$EXTRACTED_FIRM_DIR/system/system_ext/priv-app/SecSettings/SecSettings.apk"; do
-            [ -f "$SETTINGS_APK" ] && break
-        done
-    fi
     if [ ! -f "$SYSTEMUI_APK" ] && [ -n "$SYSTEM_EXT_DIR" ] && \
         [ -f "$SYSTEM_EXT_DIR/priv-app/SystemUI/SystemUI.apk" ]; then
         SYSTEMUI_APK="$SYSTEM_EXT_DIR/priv-app/SystemUI/SystemUI.apk"
@@ -74,7 +66,7 @@ PATCH_SIDE_FINGERPRINT() {
     fi
 
     local ARTIFACT
-    for ARTIFACT in "$FRAMEWORK_JAR" "$SERVICES_JAR" "$SETTINGS_APK" "$SYSTEMUI_APK"; do
+    for ARTIFACT in "$FRAMEWORK_JAR" "$SERVICES_JAR" "$SYSTEMUI_APK"; do
         if [ ! -f "$ARTIFACT" ]; then
             echo "! Side fingerprint artifact not found: $ARTIFACT"
             return 1
@@ -85,17 +77,17 @@ PATCH_SIDE_FINGERPRINT() {
     mkdir -p "$DECODE_DIR" "$REBUILD_DIR"
     DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$FRAMEWORK_JAR" "$DECODE_DIR" || return 1
     DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$SERVICES_JAR" "$DECODE_DIR" || return 1
-    DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$SETTINGS_APK" "$DECODE_DIR" || return 1
     DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$SYSTEMUI_APK" "$DECODE_DIR" || return 1
 
     PYTHONPATH="${QT_DIR}/ProjectDozG/Mods/unica_mods${PYTHONPATH:+:$PYTHONPATH}" \
         python3 "$PATCH_DIR/patch_framework.py" "$DECODE_DIR/framework" || return 1
     PYTHONPATH="${QT_DIR}/ProjectDozG/Mods/unica_mods${PYTHONPATH:+:$PYTHONPATH}" \
-        python3 "$PATCH_DIR/apply_direct_edits.py" \
-            "$DECODE_DIR/services" "$DECODE_DIR/SecSettings" "$DECODE_DIR/SystemUI" || return 1
+        python3 "$PATCH_DIR/patch_services.py" "$DECODE_DIR/services" || return 1
+    PYTHONPATH="${QT_DIR}/ProjectDozG/Mods/unica_mods${PYTHONPATH:+:$PYTHONPATH}" \
+        python3 "$PATCH_DIR/patch_systemui.py" "$DECODE_DIR/SystemUI" || return 1
 
     local DECODED
-    for DECODED in framework services SecSettings SystemUI; do
+    for DECODED in framework services SystemUI; do
         if ! RECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$DECODE_DIR/$DECODED" "$REBUILD_DIR"; then
             echo "! Failed to rebuild $DECODED with side fingerprint mapping."
             return 1
@@ -106,7 +98,6 @@ PATCH_SIDE_FINGERPRINT() {
     for OUTPUT in \
         "$REBUILD_DIR/framework.jar" \
         "$REBUILD_DIR/services.jar" \
-        "$REBUILD_DIR/SecSettings.apk" \
         "$REBUILD_DIR/SystemUI.apk"; do
         if [ ! -f "$OUTPUT" ]; then
             echo "! Rebuilt side fingerprint artifact was not produced: $OUTPUT"
@@ -116,10 +107,9 @@ PATCH_SIDE_FINGERPRINT() {
 
     mv -f "$REBUILD_DIR/framework.jar" "$FRAMEWORK_JAR" || return 1
     mv -f "$REBUILD_DIR/services.jar" "$SERVICES_JAR" || return 1
-    mv -f "$REBUILD_DIR/SecSettings.apk" "$SETTINGS_APK" || return 1
     mv -f "$REBUILD_DIR/SystemUI.apk" "$SYSTEMUI_APK" || return 1
     rm -rf "$WORK_TMP"
-    echo "- Side fingerprint support applied to framework, services, Settings, and SystemUI; display FOD is disabled."
+    echo "- Side fingerprint support applied to framework, services, and SystemUI; display FOD is disabled."
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then

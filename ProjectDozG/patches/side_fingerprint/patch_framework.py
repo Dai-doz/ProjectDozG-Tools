@@ -6,8 +6,11 @@ import sys
 from smali_patcher import SmaliFile, find_smali
 
 
-HIDL_SENSOR_TYPE = (
-    "Landroid/hardware/fingerprint/HidlFingerprintSensorConfig;->sensorType:B"
+WRITE_OP = re.compile(
+    r"(?:const\S*|move\S*|sget\S*|iget\S*|new-\S+|add-\S+|sub-\S+|mul-\S+|"
+    r"div-\S+|rem-\S+|and-\S+|or-\S+|xor-\S+|shl-\S+|shr-\S+|ushr-\S+|"
+    r"neg-\S+|not-\S+|int-to-\S+|long-to-\S+|float-to-\S+|double-to-\S+|"
+    r"cmp\S*|check-cast|instance-of|array-length|string-length|create-\S+)"
 )
 
 
@@ -16,77 +19,51 @@ def _replace_method_body(smali: SmaliFile, sig: str, body: str) -> None:
         smali.replace_method_body(sig, body)
 
 
-def _set_side_sensor_type(hidl: SmaliFile) -> None:
-    methods = re.finditer(
-        r"(?m)^[ \t]*\.method\b[^\n]*[ \t]([^\s]+)[ \t]*$", hidl.text
-    )
-    target_sig = None
-    for match in methods:
-        sig = match.group(1)
-        body = hidl.get_method(sig)
-        if HIDL_SENSOR_TYPE in body and "->setSensorLocation(III)V" in body:
-            target_sig = sig
-            break
+def _last_write(method: str, register: str, end: int) -> str | None:
+    pattern = re.compile(rf"(?m)^[ \t]*(\S+)[ \t]+{re.escape(register)}\b[^\n]*$")
+    last = None
+    for match in pattern.finditer(method, 0, end):
+        if WRITE_OP.fullmatch(match.group(1)):
+            last = match.group(0).strip()
+    return last
 
-    if target_sig is None:
-        raise RuntimeError(
-            "HidlFingerprintSensorConfig: constructor assigning sensorType not found"
-        )
 
-    body = hidl.get_method(target_sig)
-    field_write = re.compile(
-        rf"(?m)^([ \t]*)iput-byte ([vp]\d+), p0, {re.escape(HIDL_SENSOR_TYPE)}[ \t]*$"
-    )
-    writes = list(field_write.finditer(body))
-    if not writes:
-        raise RuntimeError(
-            "HidlFingerprintSensorConfig: sensorType assignment not found"
-        )
-    already_patched = re.findall(
-        rf"(?m)^[ \t]*const/4 ([vp]\d+), 0x5[ \t]*\n(?:[ \t]*\n)*"
-        rf"[ \t]*iput-byte \1, p0, {re.escape(HIDL_SENSOR_TYPE)}[ \t]*$",
-        body,
-    )
-    if len(already_patched) == len(writes):
-        return
-
-    def add_override(method: str) -> str:
-        def replace_assignment(write: re.Match[str]) -> str:
-            indent, source_register = write.groups()
-            return (
-                f"{indent}const/4 {source_register}, 0x5\n"
-                f"{indent}iput-byte {source_register}, p0, {HIDL_SENSOR_TYPE}"
-            )
-
-        updated_method, replacements = field_write.subn(replace_assignment, method)
-        if replacements != len(writes):
-            raise RuntimeError(
-                "HidlFingerprintSensorConfig: sensorType assignments changed unexpectedly"
-            )
-        return updated_method
-
-    hidl.edit_method(target_sig, add_override)
+def _true_register(method: str, end: int) -> str:
+    registers = sorted(set(re.findall(r"(?m)^[ \t]*\S+[ \t]+([vp]\d+)\b", method[:end])))
+    for register in registers:
+        if _last_write(method, register, end) == f"const/4 {register}, 0x1":
+            return register
+    raise RuntimeError("InputRune: no register holds 1 before the flag assignment")
 
 
 def _enable_input_rune_flag(input_rune: SmaliFile, field: str) -> None:
     sig = "<clinit>()V"
+    method = input_rune.get_method(sig)
+    field_ref = f"Lcom/samsung/android/rune/InputRune;->{field}:Z"
     pattern = re.compile(
-        rf"(?m)^([ \t]*sput-boolean )v\d+(, Lcom/samsung/android/rune/InputRune;->{re.escape(field)}:Z[ \t]*)$"
+        rf"(?m)^([ \t]*)sput-boolean ([vp]\d+), {re.escape(field_ref)}[ \t]*$"
     )
-    matches = list(pattern.finditer(input_rune.get_method(sig)))
+    matches = list(pattern.finditer(method))
     if len(matches) != 1:
         raise RuntimeError(f"InputRune: expected one assignment for {field}, found {len(matches)}")
-    if matches[0].group(0).split()[1] == "v4":
+
+    target = matches[0]
+    register = target.group(2)
+    if _last_write(method, register, target.start()) == f"const/4 {register}, 0x1":
         return
-    input_rune.regex_in_method(
-        sig,
-        pattern.pattern,
-        rf"\1v4\2",
-        label=f"enable {field}",
+
+    constant = _true_register(method, target.start())
+    updated = (
+        method[: target.start()]
+        + f"{target.group(1)}sput-boolean {constant}, {field_ref}"
+        + method[target.end() :]
     )
+    input_rune.replace_method(sig, updated)
 
 
 def main() -> int:
+    if len(sys.argv) != 2:
+        raise SystemExit("Usage: patch_framework.py <framework-smali>")
     framework_dir = pathlib.Path(sys.argv[1])
 
     fingerprint_manager = SmaliFile(
@@ -102,15 +79,6 @@ def main() -> int:
     return v0""",
     )
     fingerprint_manager.write()
-
-    hidl_sensor_config = SmaliFile(
-        find_smali(
-            framework_dir,
-            "android/hardware/fingerprint/HidlFingerprintSensorConfig.smali",
-        )
-    )
-    _set_side_sensor_type(hidl_sensor_config)
-    hidl_sensor_config.write()
 
     characteristics = SmaliFile(
         find_smali(
