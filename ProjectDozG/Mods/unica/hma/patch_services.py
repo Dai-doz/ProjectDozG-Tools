@@ -901,23 +901,27 @@ def main() -> int:
 
     move-result v0
 
-    invoke-virtual {p0, v0, p1}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
+    move-object/from16 v2, p0
+
+    move-object/from16 v4, p1
+
+    invoke-virtual {v2, v0, v4}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
 
     move-result v0
 
     if-eqz v0, :cond_unica_hma_cpq
 
-    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
+    iget-object v0, v2, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 
-    invoke-static {v0, p1}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
+    invoke-static {v0, v4}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
 
     move-result v0
 
     if-eqz v0, :cond_unica_hma_cpq
 
-    const/4 p0, 0x0
+    const/4 v0, 0x0
 
-    return-object p0
+    return-object v0
 
     :cond_unica_hma_cpq
     invoke-static {}, Landroid/os/Binder;->getCallingUid()I""",
@@ -992,13 +996,11 @@ def main() -> int:
 
     move-result v1
 
-    move-object/from16 v2, p0
-
-    iget-object v2, v2, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
+    iget-object v2, v0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 
     move/from16 v3, p3
 
-    invoke-virtual {p0, v1, v2, v3, v6}, Lcom/android/server/pm/ComputerEngine;->recreatePackageList(ILandroid/content/Context;ILjava/util/List;)Ljava/util/List;
+    invoke-virtual {v0, v1, v2, v3, v6}, Lcom/android/server/pm/ComputerEngine;->recreatePackageList(ILandroid/content/Context;ILjava/util/List;)Ljava/util/List;
 
     move-result-object v6
 
@@ -1014,23 +1016,27 @@ def main() -> int:
 
     move-result v0
 
-    invoke-virtual {p0, v0, p1}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
+    move-object/from16 v1, p0
+
+    move-object/from16 v2, p1
+
+    invoke-virtual {v1, v0, v2}, Lcom/android/server/pm/ComputerEngine;->canHideApp(ILjava/lang/String;)Z
 
     move-result v0
 
     if-eqz v0, :cond_unica_hma_gpi
 
-    iget-object v0, p0, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
+    iget-object v0, v1, Lcom/android/server/pm/ComputerEngine;->mContext:Landroid/content/Context;
 
-    invoke-static {v0, p1}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
+    invoke-static {v0, v2}, Lio/mesalabs/unica/HideAppListUtils;->shouldHideAppList(Landroid/content/Context;Ljava/lang/String;)Z
 
     move-result v0
 
     if-eqz v0, :cond_unica_hma_gpi
 
-    const/4 p0, 0x0
+    const/4 v0, 0x0
 
-    return-object p0
+    return-object v0
 
     :cond_unica_hma_gpi
 """,
