@@ -27,7 +27,8 @@ def _last_write_before(method: str, register: str, end: int) -> str | None:
 
 
 def _constant_register(method: str, end: int, value: bool) -> str:
-    for register in ("v3", "v2"):
+    registers = sorted(set(re.findall(r"(?m)^[ \t]*\S+[ \t]+([vp]\d+)\b", method[:end])))
+    for register in registers:
         if _last_write_before(method, register, end) == f"const/4 {register}, 0x{int(value):x}":
             return register
     raise RuntimeError("no register holds the requested constant at the side-FP assignment")
@@ -43,6 +44,8 @@ def _force_boolean(smali: SmaliFile, field: str, value: bool) -> None:
     pattern = re.compile(rf"(?m)^([ \t]*)sput-boolean ([vp]\d+), {re.escape(field_ref)}[ \t]*$")
     matches = list(pattern.finditer(method))
     if not matches:
+        if re.search(rf"(?m)^[ \t]*sput-boolean [vp]\d+, {re.escape(field_ref)}[ \t]*$", smali.text):
+            raise RuntimeError(f"{smali.path.name}: {field} is not assigned in <clinit>")
         return
     if len(matches) != 1:
         raise RuntimeError(f"{smali.path.name}: expected one assignment for {field}")
