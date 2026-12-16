@@ -36,6 +36,7 @@ PATCH_SIDE_FINGERPRINT() {
     IS_SIDE_FP_SUPPORTED "$EXTRACTED_FIRM_DIR" || return 0
 
     local FRAMEWORK_DIR="$EXTRACTED_FIRM_DIR/system/system/framework"
+    local FRAMEWORK_RES="$FRAMEWORK_DIR/framework-res.apk"
     local FRAMEWORK_JAR="$FRAMEWORK_DIR/framework.jar"
     local SERVICES_JAR="$FRAMEWORK_DIR/services.jar"
     local SYSTEMUI_APK="$EXTRACTED_FIRM_DIR/system_ext/priv-app/SystemUI/SystemUI.apk"
@@ -66,18 +67,26 @@ PATCH_SIDE_FINGERPRINT() {
     fi
 
     local ARTIFACT
-    for ARTIFACT in "$FRAMEWORK_JAR" "$SERVICES_JAR" "$SYSTEMUI_APK"; do
+    for ARTIFACT in "$FRAMEWORK_RES" "$FRAMEWORK_JAR" "$SERVICES_JAR" "$SYSTEMUI_APK"; do
         if [ ! -f "$ARTIFACT" ]; then
             echo "! Side fingerprint artifact not found: $ARTIFACT"
             return 1
         fi
     done
 
+    local APKTOOL_FW_DIR="$WORK_TMP/framework"
     rm -rf "$WORK_TMP"
-    mkdir -p "$DECODE_DIR" "$REBUILD_DIR"
-    DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$FRAMEWORK_JAR" "$DECODE_DIR" || return 1
-    DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$SERVICES_JAR" "$DECODE_DIR" || return 1
-    DECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$SYSTEMUI_APK" "$DECODE_DIR" || return 1
+    mkdir -p "$DECODE_DIR" "$REBUILD_DIR" "$APKTOOL_FW_DIR"
+    # Without an installed 1.apk, apktool extracts its built-in framework into
+    # --frame-path. That mismatches stock resources and makes aapt2 reject
+    # private framework references when SystemUI is rebuilt.
+    java -jar "$APKTOOL" if -p "$APKTOOL_FW_DIR" "$FRAMEWORK_RES" >/dev/null || {
+        echo "! Failed to install stock framework for side fingerprint mapping."
+        return 1
+    }
+    DECOMPILE "$APKTOOL" "$APKTOOL_FW_DIR" "$FRAMEWORK_JAR" "$DECODE_DIR" || return 1
+    DECOMPILE "$APKTOOL" "$APKTOOL_FW_DIR" "$SERVICES_JAR" "$DECODE_DIR" || return 1
+    DECOMPILE "$APKTOOL" "$APKTOOL_FW_DIR" "$SYSTEMUI_APK" "$DECODE_DIR" || return 1
 
     PYTHONPATH="${QT_DIR}/ProjectDozG/Mods/unica_mods${PYTHONPATH:+:$PYTHONPATH}" \
         python3 "$PATCH_DIR/patch_framework.py" "$DECODE_DIR/framework" || return 1
@@ -88,7 +97,7 @@ PATCH_SIDE_FINGERPRINT() {
 
     local DECODED
     for DECODED in framework services SystemUI; do
-        if ! RECOMPILE "$APKTOOL" "$FRAMEWORK_DIR" "$DECODE_DIR/$DECODED" "$REBUILD_DIR"; then
+        if ! RECOMPILE "$APKTOOL" "$APKTOOL_FW_DIR" "$DECODE_DIR/$DECODED" "$REBUILD_DIR"; then
             echo "! Failed to rebuild $DECODED with side fingerprint mapping."
             return 1
         fi
