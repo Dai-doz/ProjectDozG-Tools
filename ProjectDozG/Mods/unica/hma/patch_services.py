@@ -951,7 +951,7 @@ def main() -> int:
 
     if-eqz v0, :unica_hma_get_app_info_continue
 
-    const/4 p0, 0x0
+    const/16 p0, 0x0
 
     return-object p0
 
