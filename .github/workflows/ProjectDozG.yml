@@ -145,7 +145,7 @@ on:
         options:
           - "True"
           - "False"
-        default: "True"
+        default: "False"
 
       PATCH_PRIVATE_SHARE:
         description: "Patch Samsung Private Share integrity check (True/False)"
