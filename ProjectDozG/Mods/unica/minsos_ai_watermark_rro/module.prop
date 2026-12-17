@@ -1,0 +1,6 @@
+id=minsos_ai_watermark_rro
+name=No visible AI-generated label (static RRO)
+version=1
+versionCode=1
+author=Claude, kmu1757 / MinsOS, LucaszTheLarper
+description=Preinstalled static RRO overlays (/product/overlay) that replace the visible "AI-generated content" label and watermark drawables in Galaxy AI image tools (SketchBook, DressRoom, PhotoEditor_AIFull, SpriteWallpaper) without modifying system APKs, so the suppression persists across Galaxy Store updates. C2PA content credentials are untouched.
