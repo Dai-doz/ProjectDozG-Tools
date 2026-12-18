@@ -3,7 +3,12 @@
 UNICA_MODS_ROOT="${UNICA_MODS_ROOT:-$QT_DIR/ProjectDozG/Mods/unica}"
 
 UNICA_AVAILABLE_MODS() {
-    find "$UNICA_MODS_ROOT" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | LC_ALL=C sort
+    # minsos_ai_watermark_rro builds RROs from the APKs present in WORK_DIR, so it
+    # must run after mods that add or replace those APKs (e.g. paradigm, wallpaper).
+    find "$UNICA_MODS_ROOT" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' |
+        awk '{ rank = ($0 == "minsos_ai_watermark_rro") ? 1 : 0; print rank "\t" $0 }' |
+        LC_ALL=C sort -k1,1n -k2,2 |
+        cut -f2-
 }
 
 _UNICA_FEATURE_BOOL() {
