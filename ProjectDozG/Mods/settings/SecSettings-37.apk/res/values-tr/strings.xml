@@ -24,7 +24,7 @@
     <string name="unica_dialog_reboot_title">Yeniden başlatma gerekli</string>
     <string name="unica_elite_apps_failed">Uygulama durumu değiştirilemedi:</string>
     <string name="unica_elite_apps_summary">Herhangi bir sistem uygulamasını kısıtlama olmadan dondurun veya yeniden etkinleştirin.</string>
-    <string name="unica_elite_apps_title">ProjectDozG</string>
+    <string name="unica_elite_apps_title">ProjectDozG App Manager</string>
     <string name="unica_extra_settings_title">Ekstra Ayarlar</string>
     <string name="unica_games_spoof_title">Oyunlardaki kilitli grafik ayarlarını aç</string>
     <string name="unica_gphotos_title">Google Fotoğraflarda sınırsız depolama</string>

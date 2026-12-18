@@ -24,7 +24,7 @@
     <string name="unica_dialog_reboot_title">Требуется перезагрузка</string>
     <string name="unica_elite_apps_failed">Не удалось изменить состояние приложения:</string>
     <string name="unica_elite_apps_summary">Заморозьте или повторно активируйте любое системное приложение без ограничений.</string>
-    <string name="unica_elite_apps_title">ProjectDozG</string>
+    <string name="unica_elite_apps_title">ProjectDozG App Manager</string>
     <string name="unica_extra_settings_title">Дополнительные настройки</string>
     <string name="unica_games_spoof_title">Разблокировка более высокого FPS в играх</string>
     <string name="unica_gphotos_title">Неограниченное хранилище в Google Фото</string>

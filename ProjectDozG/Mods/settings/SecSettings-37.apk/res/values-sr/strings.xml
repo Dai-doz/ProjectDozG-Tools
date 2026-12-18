@@ -24,7 +24,7 @@
     <string name="unica_dialog_reboot_title">Поновно покретање је потребно</string>
     <string name="unica_elite_apps_failed">Није могуће променити стање апликације:</string>
     <string name="unica_elite_apps_summary">Замрзните или поново активирајте било коју системску апликацију без ограничења.</string>
-    <string name="unica_elite_apps_title">ProjectDozG</string>
+    <string name="unica_elite_apps_title">ProjectDozG App Manager</string>
     <string name="unica_extra_settings_title">Додатна подешавања</string>
     <string name="unica_games_spoof_title">Откључај већи FPS у играма</string>
     <string name="unica_gphotos_title">Бесконачан простор на Google сликама</string>

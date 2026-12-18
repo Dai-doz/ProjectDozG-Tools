@@ -24,7 +24,7 @@
     <string name="unica_dialog_reboot_title">Απαιτείται επανεκκίνηση</string>
     <string name="unica_elite_apps_failed">Δεν ήταν δυνατή η αλλαγή της κατάστασης της εφαρμογής:</string>
     <string name="unica_elite_apps_summary">Παγώστε ή ενεργοποιήστε ξανά οποιαδήποτε εφαρμογή συστήματος χωρίς περιορισμούς.</string>
-    <string name="unica_elite_apps_title">ProjectDozG</string>
+    <string name="unica_elite_apps_title">ProjectDozG App Manager</string>
     <string name="unica_extra_settings_title">Πρόσθετες ρυθμίσεις</string>
     <string name="unica_games_spoof_title">Ξεκλείδωμα υψηλότερου FPS στα παιχνίδια</string>
     <string name="unica_gphotos_title">Απεριόριστος αποθηκευτικός χώρος στο Google Photos</string>
