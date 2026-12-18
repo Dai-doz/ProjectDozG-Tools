@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">Nu, continuă să apeși... (%d)</string>
     <string name="artisanrom_version_toast_final">Ce cauți? Setările de dezvoltator nu sunt aici!</string>
     <string name="artisanrom_version_toast_done">Încă aici? Ți-am spus, setările de dezvoltator nu sunt aici!</string>
+    <string name="rom_date">ID semnat</string>
+    <string name="rom_date_details">Indisponibil</string>
+    <string name="rom_developer">Dezvoltator</string>
+    <string name="rom_name">Versiunea ProjectDozG</string>
+    <string name="rom_name_details">Instrumente de acțiune</string>
 </resources>

@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">Ne, nastavi tapkati... (%d)</string>
     <string name="artisanrom_version_toast_final">Šta tražiš? Developerska podešavanja nisu ovdje!</string>
     <string name="artisanrom_version_toast_done">Još uvijek si ovdje? Rekao sam ti, developerska podešavanja nisu ovdje!</string>
+    <string name="rom_date">Potpisani ID</string>
+    <string name="rom_date_details">Nedostupno</string>
+    <string name="rom_developer">Razvijalac</string>
+    <string name="rom_name">ProjectDozG verzija</string>
+    <string name="rom_name_details">Alati za akciju</string>
 </resources>

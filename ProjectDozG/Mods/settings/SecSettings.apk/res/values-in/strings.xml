@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">Nggak, terus tap... (%d)</string>
     <string name="artisanrom_version_toast_final">Cari apa? Pengaturan developer tidak ada di sini!</string>
     <string name="artisanrom_version_toast_done">Masih di sini? Udah bilang, pengaturan developer tidak ada di sini!</string>
+    <string name="rom_date">ID bertanda tangan</string>
+    <string name="rom_date_details">Tidak tersedia</string>
+    <string name="rom_developer">Pengembang</string>
+    <string name="rom_name">Versi ProjectDozG</string>
+    <string name="rom_name_details">Alat tindakan</string>
 </resources>

@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">Jo, vazhdo të prekësh... (%d)</string>
     <string name="artisanrom_version_toast_final">Çfarë kërkon? Cilësimet e zhvilluesit nuk janë këtu!</string>
     <string name="artisanrom_version_toast_done">Ende këtu? Të thashë, cilësimet e zhvilluesit nuk janë këtu!</string>
+    <string name="rom_date">ID e firmosur</string>
+    <string name="rom_date_details">I padisponueshëm</string>
+    <string name="rom_developer">Zhvillues</string>
+    <string name="rom_name">Versioni ProjectDozG</string>
+    <string name="rom_name_details">Mjete veprimi</string>
 </resources>

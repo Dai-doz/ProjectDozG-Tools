@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">नाही, टॅप करत रहा... (%d)</string>
     <string name="artisanrom_version_toast_final">तुम्ही काय शोधत आहात? डेव्हलपर सेटिंग्ज येथे नाहीत!</string>
     <string name="artisanrom_version_toast_done">अजूनही येथे आहात? मी सांगितले होते, डेव्हलपर सेटिंग्ज येथे नाहीत!</string>
+    <string name="rom_date">स्वाक्षरी केलेली ID</string>
+    <string name="rom_date_details">उपलब्ध नाही</string>
+    <string name="rom_developer">डेव्हलपर</string>
+    <string name="rom_name">ProjectDozG आवृत्ती</string>
+    <string name="rom_name_details">कृती साधने</string>
 </resources>

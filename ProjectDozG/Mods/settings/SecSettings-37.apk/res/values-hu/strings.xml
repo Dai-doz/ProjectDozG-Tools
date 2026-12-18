@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">Nem, koppintson tovább... (%d)</string>
     <string name="artisanrom_version_toast_final">Mit keresel? A fejlesztői beállítások nincsenek itt!</string>
     <string name="artisanrom_version_toast_done">Még mindig itt? Mondtam, hogy a fejlesztői beállítások nincsenek itt!</string>
+    <string name="rom_date">Aláírt ID</string>
+    <string name="rom_date_details">Nem elérhető</string>
+    <string name="rom_developer">Fejlesztő</string>
+    <string name="rom_name">ProjectDozG verzió</string>
+    <string name="rom_name_details">Műveleti eszközök</string>
 </resources>

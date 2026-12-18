@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">Xeyr, toxunmağa davam et... (%d)</string>
     <string name="artisanrom_version_toast_final">Nə axtarırsan? Tərtibatçı parametrləri burada deyil!</string>
     <string name="artisanrom_version_toast_done">Hələ buradasansan? Dedim sənə, tərtibatçı parametrləri burada deyil!</string>
+    <string name="rom_date">İmzalanmış ID</string>
+    <string name="rom_date_details">Əlçatan deyil</string>
+    <string name="rom_developer">Tərtibatçı</string>
+    <string name="rom_name">ProjectDozG versiyası</string>
+    <string name="rom_name_details">Fəaliyyət alətləri</string>
 </resources>

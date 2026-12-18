@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">No, sigue tocando... (%d)</string>
     <string name="artisanrom_version_toast_final">¿Qué buscas? ¡Los ajustes de desarrollador no están aquí!</string>
     <string name="artisanrom_version_toast_done">¿Todavía aquí? ¡Te dije que los ajustes de desarrollador no están aquí!</string>
+    <string name="rom_date">ID firmado</string>
+    <string name="rom_date_details">No disponible</string>
+    <string name="rom_developer">Desarrollador</string>
+    <string name="rom_name">Versión de ProjectDozG</string>
+    <string name="rom_name_details">Herramientas de acción</string>
 </resources>

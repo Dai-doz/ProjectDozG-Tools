@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">Hayır, dokunmaya devam et... (%d)</string>
     <string name="artisanrom_version_toast_final">Ne arıyorsun? Geliştirici ayarları burada değil!</string>
     <string name="artisanrom_version_toast_done">Hâlâ burada mısın? Sana söylemiştim, geliştirici ayarları burada değil!</string>
+    <string name="rom_date">İmzalı ID</string>
+    <string name="rom_date_details">Kullanılamıyor</string>
+    <string name="rom_developer">Geliştirici</string>
+    <string name="rom_name">ProjectDozG Sürümü</string>
+    <string name="rom_name_details">Eylem araçları</string>
 </resources>

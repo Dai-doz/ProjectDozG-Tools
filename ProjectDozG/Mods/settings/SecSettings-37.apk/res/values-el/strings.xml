@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">Όχι, συνέχισε να πατάς... (%d)</string>
     <string name="artisanrom_version_toast_final">Τι ψάχνεις; Οι ρυθμίσεις προγραμματιστή δεν είναι εδώ!</string>
     <string name="artisanrom_version_toast_done">Ακόμα εδώ; Σου είπα, οι ρυθμίσεις προγραμματιστή δεν είναι εδώ!</string>
+    <string name="rom_date">Υπογεγραμμένο ID</string>
+    <string name="rom_date_details">Μη διαθέσιμο</string>
+    <string name="rom_developer">Προγραμματιστής</string>
+    <string name="rom_name">Έκδοση ProjectDozG</string>
+    <string name="rom_name_details">Εργαλεία δράσης</string>
 </resources>

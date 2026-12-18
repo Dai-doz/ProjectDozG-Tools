@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">ไม่ แตะต่อไป... (%d)</string>
     <string name="artisanrom_version_toast_final">กำลังหาอะไร? การตั้งค่าสำหรับนักพัฒนาไม่ได้อยู่ที่นี่!</string>
     <string name="artisanrom_version_toast_done">ยังอยู่ที่นี่อีกเหรอ? บอกแล้วไง การตั้งค่าสำหรับนักพัฒนาไม่ได้อยู่ที่นี่!</string>
+    <string name="rom_date">ID ที่ลงนามแล้ว</string>
+    <string name="rom_date_details">ไม่พร้อมใช้งาน</string>
+    <string name="rom_developer">นักพัฒนา</string>
+    <string name="rom_name">เวอร์ชัน ProjectDozG</string>
+    <string name="rom_name_details">เครื่องมือการดำเนินการ</string>
 </resources>

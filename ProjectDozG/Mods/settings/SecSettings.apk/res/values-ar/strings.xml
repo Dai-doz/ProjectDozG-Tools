@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">لا، استمر في النقر... (%d)</string>
     <string name="artisanrom_version_toast_final">عم تبحث؟ إعدادات المطور ليست هنا!</string>
     <string name="artisanrom_version_toast_done">ما زلت هنا؟ أخبرتك، إعدادات المطور ليست هنا!</string>
+    <string name="rom_date">معرّف التوقيع</string>
+    <string name="rom_date_details">غير متوفر</string>
+    <string name="rom_developer">المطور</string>
+    <string name="rom_name">إصدار ProjectDozG</string>
+    <string name="rom_name_details">أدوات الإجراءات</string>
 </resources>

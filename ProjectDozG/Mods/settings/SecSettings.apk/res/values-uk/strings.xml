@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">Ні, продовжуй натискати... (%d)</string>
     <string name="artisanrom_version_toast_final">Що ти шукаєш? Налаштувань розробника тут немає!</string>
     <string name="artisanrom_version_toast_done">Все ще тут? Я ж сказав, налаштувань розробника тут немає!</string>
+    <string name="rom_date">Підписаний ID</string>
+    <string name="rom_date_details">Недоступно</string>
+    <string name="rom_developer">Розробник</string>
+    <string name="rom_name">Версія ProjectDozG</string>
+    <string name="rom_name_details">Інструменти дій</string>
 </resources>

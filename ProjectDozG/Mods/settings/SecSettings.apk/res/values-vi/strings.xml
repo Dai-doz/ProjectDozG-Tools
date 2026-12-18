@@ -89,4 +89,9 @@
     <string name="artisanrom_version_toast_counting">Không, tiếp tục chạm... (%d)</string>
     <string name="artisanrom_version_toast_final">Bạn đang tìm gì? Cài đặt nhà phát triển không có ở đây!</string>
     <string name="artisanrom_version_toast_done">Vẫn còn ở đây? Tôi đã nói rồi, cài đặt nhà phát triển không có ở đây!</string>
+    <string name="rom_date">ID đã ký</string>
+    <string name="rom_date_details">Không khả dụng</string>
+    <string name="rom_developer">Nhà phát triển</string>
+    <string name="rom_name">Phiên bản ProjectDozG</string>
+    <string name="rom_name_details">Công cụ hành động</string>
 </resources>
