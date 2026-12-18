@@ -24,7 +24,7 @@
     <string name="unica_dialog_reboot_title">需要重新啟動</string>
     <string name="unica_elite_apps_failed">無法變更應用程式狀態：</string>
     <string name="unica_elite_apps_summary">無限制地凍結或重新啟用任何系統應用程式。</string>
-    <string name="unica_elite_apps_title">ProjectDozG App Manager</string>
+    <string name="unica_elite_apps_title">ProjectDozG 應用程式管理員</string>
     <string name="unica_extra_settings_title">額外設定</string>
     <string name="unica_games_spoof_title">解鎖遊戲FPS</string>
     <string name="unica_gphotos_title">Google 相簿無限備份</string>

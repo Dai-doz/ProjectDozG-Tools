@@ -24,7 +24,7 @@
     <string name="unica_dialog_reboot_title">จำเป็นต้องรีสตาร์ท</string>
     <string name="unica_elite_apps_failed">ไม่สามารถเปลี่ยนสถานะแอปได้:</string>
     <string name="unica_elite_apps_summary">ตรึงหรือเปิดใช้งานแอประบบใดก็ได้อีกครั้งโดยไม่มีข้อจำกัด</string>
-    <string name="unica_elite_apps_title">ProjectDozG App Manager</string>
+    <string name="unica_elite_apps_title">ตัวจัดการแอป ProjectDozG</string>
     <string name="unica_extra_settings_title">การตั้งค่าเพิ่มเติม</string>
     <string name="unica_games_spoof_title">ปลดล็อค FPS ที่สูงขี้นในเกม</string>
     <string name="unica_gphotos_title">พื้นที่เก็บข้อมูลไม่จำกัดบน Google Photos</string>

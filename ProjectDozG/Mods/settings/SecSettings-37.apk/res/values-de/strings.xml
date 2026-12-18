@@ -24,7 +24,7 @@
     <string name="unica_dialog_reboot_title">Neustart benötigt</string>
     <string name="unica_elite_apps_failed">App-Status konnte nicht geändert werden:</string>
     <string name="unica_elite_apps_summary">Friere jede System-App ohne Einschränkungen ein oder reaktiviere sie.</string>
-    <string name="unica_elite_apps_title">ProjectDozG App Manager</string>
+    <string name="unica_elite_apps_title">ProjectDozG-App-Manager</string>
     <string name="unica_extra_settings_title">Weitere Einstellungen</string>
     <string name="unica_games_spoof_title">Höhere FPS in Spielen entsperren</string>
     <string name="unica_gphotos_title">Unbegrenzter Speicher auf Google Fotos</string>

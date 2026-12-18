@@ -24,7 +24,7 @@
     <string name="unica_dialog_reboot_title">需要重启</string>
     <string name="unica_elite_apps_failed">无法更改应用状态：</string>
     <string name="unica_elite_apps_summary">无限制地冻结或重新启用任何系统应用。</string>
-    <string name="unica_elite_apps_title">ProjectDozG App Manager</string>
+    <string name="unica_elite_apps_title">ProjectDozG 应用管理器</string>
     <string name="unica_extra_settings_title">更多设置</string>
     <string name="unica_games_spoof_title">解锁游戏FPS</string>
     <string name="unica_gphotos_title">Google相册无限备份</string>

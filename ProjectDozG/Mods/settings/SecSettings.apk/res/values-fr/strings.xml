@@ -24,7 +24,7 @@
     <string name="unica_dialog_reboot_title">Redémarrage requis</string>
     <string name="unica_elite_apps_failed">"Impossible de modifier l'état de l'application :"</string>
     <string name="unica_elite_apps_summary">"Gelez ou réactivez n'importe quelle application système sans restrictions."</string>
-    <string name="unica_elite_apps_title">ProjectDozG App Manager</string>
+    <string name="unica_elite_apps_title">"Gestionnaire d'applications ProjectDozG"</string>
     <string name="unica_extra_settings_title">Paramètres supplémentaires</string>
     <string name="unica_games_spoof_title">Débloquez des FPS plus élevés dans les jeux</string>
     <string name="unica_gphotos_title">Stockage illimité sur Google Photos</string>
