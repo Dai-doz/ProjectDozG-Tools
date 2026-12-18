@@ -396,7 +396,7 @@ PATCH_SEC_SETTINGS() {
         }
     done
 
-    for xml_file in unica_top_settings.xml unica_extra_settings.xml unica_ui_settings.xml artisanrom_about_settings.xml unica_spoof_settings.xml; do
+    for xml_file in unica_top_settings.xml unica_extra_settings.xml unica_ui_settings.xml artisanrom_about_settings.xml unica_spoof_settings.xml unica_hiding_settings.xml unica_pif_settings.xml unica_keybox_settings.xml unica_elite_apps.xml; do
         if [ -f "$MOD_DIR/res/xml/$xml_file" ]; then
             mkdir -p "$WORK_TMP/d/res/xml"
             cp "$MOD_DIR/res/xml/$xml_file" "$WORK_TMP/d/res/xml/"

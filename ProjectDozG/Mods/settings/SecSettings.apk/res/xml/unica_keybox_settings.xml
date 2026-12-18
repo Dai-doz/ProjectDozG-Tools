@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/unica_keybox_settings_title"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecSwitchPreference android:title="@string/unica_keybox_title" android:key="unica_keybox" android:summary="@string/summary_placeholder" settings:controller="io.mesalabs.unica.settings.keybox.KeyboxPreferenceController" />
+    <SecPreference android:title="@string/unica_keybox_load_title" android:key="unica_keybox_load" />
+    <SecPreference android:title="@string/unica_keybox_clear_title" android:key="unica_keybox_clear" settings:controller="io.mesalabs.unica.settings.keybox.KeyboxClearPreferenceController" />
+</PreferenceScreen>

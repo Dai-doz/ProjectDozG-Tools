@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PreferenceScreen android:title="@string/unica_extra_settings_title" settings:hierarchicalParentFragment="io.mesalabs.unica.settings.UnicaSettingsFragment" settings:topLevelPreferenceKey="unica_extra_settings"
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <SecPreference android:title="@string/unica_cpu_gpu_temp_title" android:key="unica_cpu_gpu_temp" settings:controller="io.mesalabs.unica.settings.extra.CpuGpuTemperaturePreferenceController" />
+    <SecPreference android:title="@string/unica_ram_monitor_title" android:key="unica_ram_monitor" settings:controller="io.mesalabs.unica.settings.extra.RamMonitorPreferenceController" />
+    <SecPreference android:title="@string/unica_battery_info_title" android:key="unica_battery_info" android:summary="@string/unica_battery_info_summary" android:fragment="com.samsung.android.settings.deviceinfo.batteryinfo.SecBatteryInfoFragment" />
+    <SecPreferenceCategory android:title="@string/unica_resource_management_title" />
+    <SecPreference android:title="@string/unica_hiding_settings_title" android:key="unica_hiding_settings" android:fragment="io.mesalabs.unica.settings.spoof.HidingSettingsFragment" />
+    <SecPreference android:title="@string/unica_pif_settings_title" android:key="unica_pif_settings" android:fragment="io.mesalabs.unica.settings.pif.PIFSettingsFragment" />
+    <SecPreference android:title="@string/unica_keybox_settings_title" android:key="unica_keybox_settings" android:fragment="io.mesalabs.unica.settings.keybox.KeyboxSettingsFragment" />
+    <SecSwitchPreference android:title="@string/unica_privacy_mode_title" android:key="unica_privacy_mode" android:summary="@string/unica_privacy_mode_summary" settings:controller="io.mesalabs.unica.settings.extra.PrivacyModePreferenceController" />
+    <SecSwitchPreference android:title="@string/unica_wifi_ping_stabilizer_title" android:key="unica_wifi_ping_stabilizer" android:summary="@string/unica_wifi_ping_stabilizer_summary" settings:controller="io.mesalabs.unica.settings.extra.WifiPingStabilizerPreferenceController" />
+    <SecSwitchPreference android:title="@string/unica_deep_sleep_title" android:key="unica_deep_sleep" android:summary="@string/unica_deep_sleep_summary" settings:controller="io.mesalabs.unica.settings.extra.DeepSleepPreferenceController" />
+    <SecPreference android:title="@string/unica_elite_apps_title" android:key="unica_elite_apps" android:summary="@string/unica_elite_apps_summary" android:fragment="io.mesalabs.unica.settings.extra.EliteAppManagerFragment" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <SecSwitchPreference android:title="@string/unica_allow_downgrade_title" android:key="unica_allow_downgrade" settings:controller="io.mesalabs.unica.settings.pm.AppDowngradePreferenceController" />
     <SecSwitchPreference android:title="@string/unica_allow_sdkbypass_title" android:key="unica_allow_sdkbypass" settings:controller="io.mesalabs.unica.settings.pm.AppTargetSDKBypassPreferenceController" />
     <SecSwitchPreference android:title="@string/unica_asks_title" android:key="unica_asks" settings:controller="io.mesalabs.unica.settings.pm.ASKSPreferenceController" />
@@ -10,4 +22,8 @@
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <SecSwitchPreference android:title="@string/unica_gphotos_title" android:key="unica_gphotos" settings:controller="io.mesalabs.unica.settings.extra.GooglePhotosPreferenceController" />
     <SecSwitchPreference android:title="@string/unica_games_spoof_title" android:key="unica_games_spoof" settings:controller="io.mesalabs.unica.settings.extra.GamesPropsPreferenceController" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <SecPreference android:title="@string/unica_testing_settings_title" android:key="unica_testing_settings" android:fragment="com.android.settings.TestingSettings" />
+    <SecPreference android:title="@string/unica_notification_history_title" android:key="unica_notification_history" android:fragment="com.android.settings.notification.history.NotificationStation" />
+    <SecPreference android:title="@string/unica_running_services_title" android:key="unica_running_services" android:fragment="com.android.settings.applications.RunningServices" />
 </PreferenceScreen>
