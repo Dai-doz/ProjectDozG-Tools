@@ -94,7 +94,7 @@
     <string name="rom_developer">Geliştirici</string>
     <string name="rom_name">ProjectDozG Sürümü</string>
     <string name="rom_name_details">Eylem araçları</string>
-    <string name="unica_fingerprint_gestures_summary">Bildirimleri ve Hızlı Ayarlar'ı açmak için parmak izi sensöründe aşağı kaydırın.</string>
+    <string name="unica_fingerprint_gestures_summary">"Bildirimleri ve Hızlı Ayarlar'ı açmak için parmak izi sensöründe aşağı kaydırın."</string>
     <string name="unica_fingerprint_gestures_title">Parmak izi sensörü hareketleri</string>
     <string name="unica_motion_smoothness_48_summary">Okuma ve statik içerik görüntüleme için. Daha az pil kullanır.</string>
     <string name="unica_motion_smoothness_48_title">48 Hz</string>

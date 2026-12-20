@@ -94,11 +94,11 @@
     <string name="rom_developer">Développeur</string>
     <string name="rom_name">"Version de ProjectDozG"</string>
     <string name="rom_name_details">"Outils d'action"</string>
-    <string name="unica_fingerprint_gestures_summary">Balayez vers le bas sur le capteur d'empreintes digitales pour ouvrir les notifications et les Paramètres rapides.</string>
-    <string name="unica_fingerprint_gestures_title">Gestes du capteur d'empreintes digitales</string>
+    <string name="unica_fingerprint_gestures_summary">"Balayez vers le bas sur le capteur d'empreintes digitales pour ouvrir les notifications et les Paramètres rapides."</string>
+    <string name="unica_fingerprint_gestures_title">"Gestes du capteur d'empreintes digitales"</string>
     <string name="unica_motion_smoothness_48_summary">Pour lire et consulter du contenu statique. Économise la batterie.</string>
     <string name="unica_motion_smoothness_48_title">48 Hz</string>
-    <string name="unica_motion_smoothness_60_summary">Pour regarder des films et d'autres contenus vidéo.</string>
+    <string name="unica_motion_smoothness_60_summary">"Pour regarder des films et d'autres contenus vidéo."</string>
     <string name="unica_motion_smoothness_60_title">60 Hz</string>
     <string name="unica_motion_smoothness_75_summary">Pour un usage quotidien avec un défilement plus fluide et une autonomie équilibrée.</string>
     <string name="unica_motion_smoothness_75_title">75 Hz</string>

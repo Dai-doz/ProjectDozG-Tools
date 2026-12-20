@@ -100,7 +100,7 @@
     <string name="unica_motion_smoothness_48_title">48 Hz</string>
     <string name="unica_motion_smoothness_60_summary">Per guardare film e altri contenuti video.</string>
     <string name="unica_motion_smoothness_60_title">60 Hz</string>
-    <string name="unica_motion_smoothness_75_summary">Per l'uso quotidiano con scorrimento più fluido e autonomia bilanciata.</string>
+    <string name="unica_motion_smoothness_75_summary">"Per l'uso quotidiano con scorrimento più fluido e autonomia bilanciata."</string>
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">Per movimenti più fluidi durante il gioco. Consuma più batteria.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
