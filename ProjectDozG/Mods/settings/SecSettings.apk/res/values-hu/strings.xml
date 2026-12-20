@@ -94,4 +94,14 @@
     <string name="rom_developer">Fejlesztő</string>
     <string name="rom_name">ProjectDozG verzió</string>
     <string name="rom_name_details">Műveleti eszközök</string>
+    <string name="unica_fingerprint_gestures_summary">Húzzon lefelé az ujjlenyomat-érzékelőn az értesítések és a Gyorsbeállítások megnyitásához.</string>
+    <string name="unica_fingerprint_gestures_title">Ujjlenyomat-érzékelő kézmozdulatai</string>
+    <string name="unica_motion_smoothness_48_summary">Olvasáshoz és statikus tartalom megtekintéséhez. Kevesebb akkumulátort használ.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">Filmek és egyéb videók megtekintéséhez.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">Mindennapi használathoz simább görgetéssel és kiegyensúlyozott akkumulátoridővel.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">Simább mozgáshoz játék közben. Több akkumulátort használ.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

@@ -94,4 +94,14 @@
     <string name="rom_developer">Tərtibatçı</string>
     <string name="rom_name">ProjectDozG versiyası</string>
     <string name="rom_name_details">Fəaliyyət alətləri</string>
+    <string name="unica_fingerprint_gestures_summary">Bildirişləri və Sürətli Parametrləri açmaq üçün barmaq sensorunda aşağı sürüşdürün.</string>
+    <string name="unica_fingerprint_gestures_title">Barmaq sensoru jestləri</string>
+    <string name="unica_motion_smoothness_48_summary">Oxumaq və statik məzmunu görmək üçün. Daha az batareya istifadə edir.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">Film və digər video məzmunu izləmək üçün.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">Daha hamar sürüşmə və balanslı batareya ömrü ilə gündəlik istifadə üçün.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">Oyun zamanı daha hamar hərəkət üçün. Daha çox batareya istifadə edir.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

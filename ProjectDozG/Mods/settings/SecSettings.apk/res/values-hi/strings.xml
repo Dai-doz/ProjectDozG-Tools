@@ -94,4 +94,14 @@
     <string name="rom_developer">डेवलपर</string>
     <string name="rom_name">ProjectDozG संस्करण</string>
     <string name="rom_name_details">कार्रवाई टूल्स</string>
+    <string name="unica_fingerprint_gestures_summary">सूचनाएं और त्वरित सेटिंग खोलने के लिए फ़िंगरप्रिंट सेंसर पर नीचे स्वाइप करें।</string>
+    <string name="unica_fingerprint_gestures_title">फ़िंगरप्रिंट सेंसर इशारे</string>
+    <string name="unica_motion_smoothness_48_summary">पढ़ने और स्थिर सामग्री देखने के लिए। कम बैटरी लेता है।</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">फ़िल्में और अन्य वीडियो सामग्री देखने के लिए।</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">अधिक स्मूद स्क्रॉलिंग और संतुलित बैटरी लाइफ के साथ रोज़मर्रा के उपयोग के लिए।</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">गेमिंग के दौरान अधिक स्मूद मोशन के लिए। अधिक बैटरी लेता है।</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

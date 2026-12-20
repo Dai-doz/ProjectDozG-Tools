@@ -94,4 +94,14 @@
     <string name="rom_developer">Desarrollador</string>
     <string name="rom_name">Versión de ProjectDozG</string>
     <string name="rom_name_details">Herramientas de acción</string>
+    <string name="unica_fingerprint_gestures_summary">Desliza hacia abajo sobre el sensor de huellas dactilares para abrir las notificaciones y Ajustes rápidos.</string>
+    <string name="unica_fingerprint_gestures_title">Gestos del sensor de huellas dactilares</string>
+    <string name="unica_motion_smoothness_48_summary">Para leer y ver contenido estático. Consume menos batería.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">Para ver películas y otro contenido de vídeo.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">Para el uso diario con un desplazamiento más fluido y una batería equilibrada.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">Para un movimiento más fluido mientras juegas. Consume más batería.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

@@ -94,4 +94,14 @@
     <string name="rom_developer">Разработчик</string>
     <string name="rom_name">Версия ProjectDozG</string>
     <string name="rom_name_details">Инструменты действий</string>
+    <string name="unica_fingerprint_gestures_summary">Проведите вниз по датчику отпечатков пальцев, чтобы открыть уведомления и Быстрые настройки.</string>
+    <string name="unica_fingerprint_gestures_title">Жесты датчика отпечатков пальцев</string>
+    <string name="unica_motion_smoothness_48_summary">Для чтения и просмотра статичного контента. Экономит заряд аккумулятора.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">Для просмотра фильмов и другого видео.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">Для повседневного использования с более плавной прокруткой и сбалансированной работой батареи.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">Для более плавного движения во время игр. Расходует больше заряда.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

@@ -228,6 +228,31 @@ def patch_background_transparency(root: Path) -> None:
     log("Hooked Settings background transparency")
 
 
+def patch_motion_smoothness(root: Path) -> None:
+    stock = "com.samsung.android.settings.display.HighRefreshRateFragment"
+    custom = "io.mesalabs.unica.settings.display.MotionSmoothnessFragment"
+    manifest = root / "AndroidManifest.xml"
+    if manifest.is_file():
+        text = manifest.read_text(encoding="utf-8")
+        if stock in text:
+            manifest.write_text(text.replace(stock, custom), encoding="utf-8")
+            log("Routed High refresh rate settings activity to Motion smoothness fragment")
+    display_xml = root / "res/xml/sec_display_settings.xml"
+    if display_xml.is_file():
+        text = display_xml.read_text(encoding="utf-8")
+        if stock in text:
+            display_xml.write_text(text.replace(stock, custom), encoding="utf-8")
+            log("Routed display preference to Motion smoothness fragment")
+    needle = f"L{stock.replace('.', '/')};"
+    replacement = f"L{custom.replace('.', '/')};"
+    for name in ("HighRefreshRatePreferenceController.smali", "SettingsGateway.smali"):
+        for path in root.rglob(name):
+            text = path.read_text(encoding="utf-8")
+            if needle in text:
+                path.write_text(text.replace(needle, replacement), encoding="utf-8")
+                log(f"Routed {name} to Motion smoothness fragment")
+
+
 def patch_settings(root: Path, firmware: Path) -> None:
     oneui = find_smali(root, "OneUIVersionPreferenceController.smali")
     replace_method_return(oneui, "isDeviceWithMicroVersion()Z", 1)
@@ -235,6 +260,7 @@ def patch_settings(root: Path, firmware: Path) -> None:
     patch_device_image(root)
     patch_search_indexes(root)
     patch_background_transparency(root)
+    patch_motion_smoothness(root)
     patch_ota_reference(root, firmware)
 
 

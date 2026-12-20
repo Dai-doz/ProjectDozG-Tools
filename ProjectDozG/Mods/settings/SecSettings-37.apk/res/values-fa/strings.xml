@@ -94,4 +94,14 @@
     <string name="rom_developer">توسعه‌دهنده</string>
     <string name="rom_name">نسخه ProjectDozG</string>
     <string name="rom_name_details">ابزارهای اقدام</string>
+    <string name="unica_fingerprint_gestures_summary">برای باز کردن اعلان‌ها و تنظیمات سریع، روی حسگر اثر انگشت به پایین بکشید.</string>
+    <string name="unica_fingerprint_gestures_title">حرکات حسگر اثر انگشت</string>
+    <string name="unica_motion_smoothness_48_summary">برای خواندن و مشاهده محتوای ثابت. مصرف باتری کمتر.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">برای تماشای فیلم و سایر محتوای ویدیویی.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">برای استفاده روزمره با پیمایش روان‌تر و عمر باتری متعادل.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">برای حرکت روان‌تر هنگام بازی. مصرف باتری بیشتر.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

@@ -94,4 +94,14 @@
     <string name="rom_developer">开发者</string>
     <string name="rom_name">ProjectDozG 版本</string>
     <string name="rom_name_details">操作工具</string>
+    <string name="unica_fingerprint_gestures_summary">在指纹传感器上向下滑动以打开通知和快捷设置。</string>
+    <string name="unica_fingerprint_gestures_title">指纹传感器手势</string>
+    <string name="unica_motion_smoothness_48_summary">用于阅读和查看静态内容。更省电。</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">用于观看电影和其他视频内容。</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">用于日常使用，滚动更流畅，续航更均衡。</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">用于游戏时更流畅的画面。更耗电。</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

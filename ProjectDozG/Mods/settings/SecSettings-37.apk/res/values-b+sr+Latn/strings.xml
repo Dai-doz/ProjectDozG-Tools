@@ -94,4 +94,14 @@
     <string name="rom_developer">Programer</string>
     <string name="rom_name">ProjectDozG verzija</string>
     <string name="rom_name_details">Alati za akciju</string>
+    <string name="unica_fingerprint_gestures_summary">Prevucite nadole na senzoru za otisak prsta da otvorite obaveštenja i brze postavke.</string>
+    <string name="unica_fingerprint_gestures_title">Pokreti senzora za otisak prsta</string>
+    <string name="unica_motion_smoothness_48_summary">Za čitanje i pregled statičkog sadržaja. Troši manje baterije.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">Za gledanje filmova i drugog video sadržaja.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">Za svakodnevnu upotrebu sa glatkijim skrolovanjem i uravnoteženim trajanjem baterije.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">Za glatkije kretanje tokom igranja. Troši više baterije.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

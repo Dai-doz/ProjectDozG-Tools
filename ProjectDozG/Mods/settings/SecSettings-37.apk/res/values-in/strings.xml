@@ -94,4 +94,14 @@
     <string name="rom_developer">Pengembang</string>
     <string name="rom_name">Versi ProjectDozG</string>
     <string name="rom_name_details">Alat tindakan</string>
+    <string name="unica_fingerprint_gestures_summary">Geser ke bawah pada sensor sidik jari untuk membuka notifikasi dan Setelan cepat.</string>
+    <string name="unica_fingerprint_gestures_title">Gestur sensor sidik jari</string>
+    <string name="unica_motion_smoothness_48_summary">Untuk membaca dan melihat konten statis. Menghemat baterai.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">Untuk menonton film dan konten video lainnya.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">Untuk penggunaan sehari-hari dengan gulir yang lebih mulus dan daya tahan baterai yang seimbang.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">Untuk gerakan yang lebih mulus saat bermain game. Menggunakan lebih banyak baterai.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

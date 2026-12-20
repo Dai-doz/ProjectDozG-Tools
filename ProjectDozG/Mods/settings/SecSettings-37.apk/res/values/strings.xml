@@ -102,4 +102,14 @@
     <string name="rom_developer_name">Dai-doz</string>
     <string name="rom_name">ProjectDozG version</string>
     <string name="rom_name_details">Action-tools</string>
+    <string name="unica_fingerprint_gestures_summary">Swipe down on the fingerprint sensor to open notifications and Quick Settings.</string>
+    <string name="unica_fingerprint_gestures_title">Fingerprint sensor gestures</string>
+    <string name="unica_motion_smoothness_48_summary">For reading and viewing static content. Uses less battery.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">For watching movies and other video content.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">For everyday use with smoother scrolling and balanced battery life.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">For smoother motion while gaming. Uses more battery.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

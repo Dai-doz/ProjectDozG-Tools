@@ -94,4 +94,14 @@
     <string name="rom_developer">Entwickler</string>
     <string name="rom_name">ProjectDozG-Version</string>
     <string name="rom_name_details">Aktionswerkzeuge</string>
+    <string name="unica_fingerprint_gestures_summary">Wische auf dem Fingerabdrucksensor nach unten, um Benachrichtigungen und Schnelleinstellungen zu öffnen.</string>
+    <string name="unica_fingerprint_gestures_title">Gesten für den Fingerabdrucksensor</string>
+    <string name="unica_motion_smoothness_48_summary">Zum Lesen und Ansehen statischer Inhalte. Verbraucht weniger Akku.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">Zum Ansehen von Filmen und anderen Videoinhalten.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">Für den täglichen Gebrauch mit flüssigerem Scrollen und ausgewogener Akkulaufzeit.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">Für flüssigere Bewegungen beim Spielen. Verbraucht mehr Akku.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

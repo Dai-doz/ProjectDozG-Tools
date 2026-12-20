@@ -94,4 +94,14 @@
     <string name="rom_developer">Προγραμματιστής</string>
     <string name="rom_name">Έκδοση ProjectDozG</string>
     <string name="rom_name_details">Εργαλεία δράσης</string>
+    <string name="unica_fingerprint_gestures_summary">Σύρετε προς τα κάτω στον αισθητήρα δακτυλικών αποτυπωμάτων για να ανοίξετε τις ειδοποιήσεις και τις Γρήγορες ρυθμίσεις.</string>
+    <string name="unica_fingerprint_gestures_title">Χειρονομίες αισθητήρα δακτυλικών αποτυπωμάτων</string>
+    <string name="unica_motion_smoothness_48_summary">Για ανάγνωση και προβολή στατικού περιεχομένου. Καταναλώνει λιγότερη μπαταρία.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">Για παρακολούθηση ταινιών και άλλου περιεχομένου βίντεο.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">Για καθημερινή χρήση με ομαλότερη κύλιση και ισορροπημένη διάρκεια μπαταρίας.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">Για ομαλότερη κίνηση κατά το παιχνίδι. Καταναλώνει περισσότερη μπαταρία.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

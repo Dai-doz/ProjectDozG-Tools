@@ -94,4 +94,14 @@
     <string name="rom_developer">Nhà phát triển</string>
     <string name="rom_name">Phiên bản ProjectDozG</string>
     <string name="rom_name_details">Công cụ hành động</string>
+    <string name="unica_fingerprint_gestures_summary">Vuốt xuống trên cảm biến vân tay để mở thông báo và Cài đặt nhanh.</string>
+    <string name="unica_fingerprint_gestures_title">Cử chỉ cảm biến vân tay</string>
+    <string name="unica_motion_smoothness_48_summary">Dùng để đọc và xem nội dung tĩnh. Ít tốn pin hơn.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">Dùng để xem phim và nội dung video khác.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">Dùng cho nhu cầu hàng ngày với thao tác cuộn mượt hơn và thời lượng pin cân bằng.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">Dùng cho chuyển động mượt hơn khi chơi game. Tốn nhiều pin hơn.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

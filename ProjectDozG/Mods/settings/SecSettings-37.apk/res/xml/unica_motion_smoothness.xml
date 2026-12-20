@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/sec_high_refresh_rate_title"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <PreferenceCategory>
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:title="@string/unica_motion_smoothness_48_title" android:key="unica_motion_smoothness_48" android:summary="@string/unica_motion_smoothness_48_summary" settings:allowDividerBelow="false" settings:roundStroke="top_left|top_right" />
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:title="@string/unica_motion_smoothness_60_title" android:key="unica_motion_smoothness_60" android:summary="@string/unica_motion_smoothness_60_summary" settings:allowDividerBelow="false" />
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:title="@string/unica_motion_smoothness_75_title" android:key="unica_motion_smoothness_75" android:summary="@string/unica_motion_smoothness_75_summary" settings:allowDividerBelow="false" />
+        <com.samsung.android.settings.widget.SecRadioButtonPreference android:title="@string/unica_motion_smoothness_90_title" android:key="unica_motion_smoothness_90" android:summary="@string/unica_motion_smoothness_90_summary" settings:roundStroke="bottom_left|bottom_right" />
+    </PreferenceCategory>
+</PreferenceScreen>

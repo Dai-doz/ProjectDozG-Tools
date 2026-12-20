@@ -94,4 +94,14 @@
     <string name="rom_developer">المطور</string>
     <string name="rom_name">إصدار ProjectDozG</string>
     <string name="rom_name_details">أدوات الإجراءات</string>
+    <string name="unica_fingerprint_gestures_summary">اسحب لأسفل على مستشعر بصمة الإصبع لفتح الإشعارات والإعدادات السريعة.</string>
+    <string name="unica_fingerprint_gestures_title">إيماءات مستشعر بصمة الإصبع</string>
+    <string name="unica_motion_smoothness_48_summary">للقراءة وعرض المحتوى الثابت. يستهلك بطارية أقل.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">لمشاهدة الأفلام ومحتوى الفيديو الآخر.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">للاستخدام اليومي مع تمرير أكثر سلاسة وعمر بطارية متوازن.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">لحركة أكثر سلاسة أثناء الألعاب. يستهلك بطارية أكثر.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>

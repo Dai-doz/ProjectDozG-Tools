@@ -94,4 +94,14 @@
     <string name="rom_developer">Dezvoltator</string>
     <string name="rom_name">Versiunea ProjectDozG</string>
     <string name="rom_name_details">Instrumente de acțiune</string>
+    <string name="unica_fingerprint_gestures_summary">Glisați în jos pe senzorul de amprente pentru a deschide notificările și Setările rapide.</string>
+    <string name="unica_fingerprint_gestures_title">Gestionarea senzorului de amprente</string>
+    <string name="unica_motion_smoothness_48_summary">Pentru citire și vizualizarea conținutului static. Consumă mai puțină baterie.</string>
+    <string name="unica_motion_smoothness_48_title">48 Hz</string>
+    <string name="unica_motion_smoothness_60_summary">Pentru vizionarea filmelor și a altor conținuturi video.</string>
+    <string name="unica_motion_smoothness_60_title">60 Hz</string>
+    <string name="unica_motion_smoothness_75_summary">Pentru utilizarea zilnică cu o derulare mai fluidă și o baterie echilibrată.</string>
+    <string name="unica_motion_smoothness_75_title">75 Hz</string>
+    <string name="unica_motion_smoothness_90_summary">Pentru mișcări mai fluide în timpul jocurilor. Consumă mai multă baterie.</string>
+    <string name="unica_motion_smoothness_90_title">90 Hz</string>
 </resources>
