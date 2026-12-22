@@ -1,0 +1,4 @@
+id=eureka
+name=Eureka fixes
+author=Luminous418
+description=Ships the patched zygote_next library and the One UI 8.5 libion backport for MSSI devices on SDK 37.0.

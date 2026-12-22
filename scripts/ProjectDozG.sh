@@ -16,6 +16,7 @@ source "${QT_DIR}/ProjectDozG/patches/hals_32bit/customize.sh"
 source "${QT_DIR}/ProjectDozG/Mods/settings/customize.sh"
 source "${QT_DIR}/ProjectDozG/Mods/setupwizard/customize.sh"
 source "${QT_DIR}/ProjectDozG/patches/side_fingerprint/customize.sh"
+source "${QT_DIR}/ProjectDozG/patches/eureka/customize.sh"
 source "${QT_DIR}/ProjectDozG/patches/security/customize.sh"
 
 # Mods
