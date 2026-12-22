@@ -49,11 +49,8 @@ def replace_method_return(path: Path | None, signature: str, value: int) -> bool
 
     start, end = bounds
     block = text[start:end]
-    literal = f"const/4 v0, 0x{value:x}"
-    if literal in block and "return v0" in block:
-        return False
-
     header = block.splitlines()[0]
+    literal = f"const/4 v0, 0x{value:x}"
     replacement = (
         f"{header}\n"
         "    .locals 1\n\n"
@@ -61,6 +58,9 @@ def replace_method_return(path: Path | None, signature: str, value: int) -> bool
         "    return v0\n"
         ".end method"
     )
+    if block.strip() == replacement.strip():
+        return False
+
     path.write_text(text[:start] + replacement + text[end:], encoding="utf-8")
     log(f"Hooked {signature} in {path.name}")
     return True
@@ -253,6 +253,18 @@ def patch_motion_smoothness(root: Path) -> None:
                 log(f"Routed {name} to Motion smoothness fragment")
 
 
+def patch_fingerprint_gestures(root: Path) -> None:
+    rune = next(
+        (
+            path
+            for path in smali_files(root)
+            if path.as_posix().endswith("/com/samsung/android/settings/Rune.smali")
+        ),
+        None,
+    )
+    replace_method_return(rune, "supportFingerPrint(Landroid/content/Context;)Z", 1)
+
+
 def patch_settings(root: Path, firmware: Path) -> None:
     oneui = find_smali(root, "OneUIVersionPreferenceController.smali")
     replace_method_return(oneui, "isDeviceWithMicroVersion()Z", 1)
@@ -261,6 +273,7 @@ def patch_settings(root: Path, firmware: Path) -> None:
     patch_search_indexes(root)
     patch_background_transparency(root)
     patch_motion_smoothness(root)
+    patch_fingerprint_gestures(root)
     patch_ota_reference(root, firmware)
 
 
