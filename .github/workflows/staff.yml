@@ -37,6 +37,7 @@ on:
           - normal
           - deep
           - max
+          - none
         default: "max"
 
       UNICA_MODS:
@@ -162,6 +163,9 @@ jobs:
           source "$(pwd)/scripts/debloat.sh"
 
           case "$DEBLOAT_LEVEL" in
+              none)
+                  echo "- Skipping debloat."
+                  ;;
               normal)
                   DEBLOAT "$FIRM_DIR"
                   ;;
