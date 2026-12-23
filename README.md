@@ -31,14 +31,13 @@ Thanks to everyone who has used the project and contributed. 💙
 
 ## 📱 Supported Devices
 
-| Device | Model | Fingerprint |
-| :--- | :--- | :--- |
-| Samsung Galaxy A22 | SM-A225F | Sidemount-FP |
-| Samsung Galaxy Note 20 Ultra 4G | SM-N985F | FOD |
-| Samsung Galaxy A12s | SM-A127F | Sidemount-FP |
-| Samsung Galaxy A06 4G | SM-A065F | Sidemount-FP |
+| Device | Stock profile | Model | Fingerprint |
+| :--- | :--- | :--- | :--- |
+| Samsung Galaxy A22 | `a22` | SM-A225F | Sidemount-FP |
+| Samsung Galaxy A12s | `a12s` | SM-A127F | Sidemount-FP |
+| Samsung Galaxy Note 9 (Exynos) | `crownlte` | SM-N960F | FOD |
 
-> **Device configs are stored in [`platform/<MODEL>/`](platform/).** Each build verifies `config`, `floating_feature.xml` and `Stock/` locally — no device configs are downloaded from an external repository.
+> **Device configs are stored in [`platform/`](platform/) using codenames.** Each build verifies `config`, `floating_feature.xml` and `Stock/` locally — no device configs are downloaded from an external repository.
 
 ---
 
@@ -94,15 +93,11 @@ bash run.sh <STOCK_DEVICE> <TARGET_DEVICE> <USE_UI_8_TETHERING_APEX> <OUTPUT_FIL
 
 ### 4. Notes
 
-- Please use 5.10 for Android 17 + [ OneUI 9 + ] and 4.19 for android 14 - 16.2 [ OneUI 6 - OneUI 8.5 ] , in fact you can use 5.10 for OneUI 6 - 8.5
+- The A12s profile uses kernel 5.10 vendor/ODM images. The A22 profile uses kernel 4.14 vendor/ODM images.
 
-- Use latest Kernel file , and 5.10 flash via odin , 4.19 flash via custom recovery
-
-- Known limit ,that flashable zip - super.img build only available for SM-A127 also this tools only support exynos so any base device with mediatek your device won't boot up !
+- Builds automatically pack the logical partitions into `super.img` and create an installer flashable ZIP.
 
 - If OneUI 8.5 build not booting please use this [custom vendor](https://github.com/Dai-doz/android_vendor_a12snsxx/releases/download/A127FXXSDDXJ5/vendor.img) 
-
-- Switch to 4.19 ? remember flash this stock [DTBO](https://t.me/folkvalleyfiles/17)
 
 <details>
 <summary><b>🙏 Credits & Acknowledgements</b></summary>
@@ -138,9 +133,7 @@ This project is licensed under the **GNU GPL v3** — see the [LICENSE](LICENSE)
 | [platform_build](https://android.googlesource.com/platform/build) | Apache License 2.0 |
 | [e2fsprogs](https://github.com/tytso/e2fsprogs) | GPL-2.0 / LGPL-2.1 |
 | [5.10 Kernel Repository](https://github.com/rsuntk/android_kernel_samsung_a12s-5.10) | Linux Kernel license |
-| [4.19 Kernel Repository](https://github.com/ProjectDozG/android_kernel_samsung_a12s) | Linux Kernel license  |
 | [5.10 vendor Repository](https://github.com/rsuntk/a12s-510_vendor) | No license |
-| [4.19 vendor Repository](https://github.com/Dai-doz/android_vendor_a12snsxx) | No license  |
 
 </details>
 

@@ -33,7 +33,10 @@ APPLY_STOCK_CONFIG() {
     local STOCK_DEVICE="$1"
     local EXTRACTED_FIRM_DIR="$2"
 
-	echo -e "Applying $STOCK_DEVICE device config."
+    local DEVICE_CODENAME="$(GET_DEVICE_CODENAME "$STOCK_DEVICE")"
+    local DEVICE_MODEL="$(GET_DEVICE_MODEL "$STOCK_DEVICE")"
+
+	echo -e "Applying $DEVICE_CODENAME device config."
 
 	local SDK="$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.version.sdk_full")"
 
@@ -64,8 +67,8 @@ APPLY_STOCK_CONFIG() {
         return 0
     fi
 
-    if [ ! -f "${DEVICES_DIR}/$STOCK_DEVICE/config" ]; then
-        echo -e "- Config file for $STOCK_DEVICE not found in $DEVICES_DIR"
+    if [ ! -f "${DEVICES_DIR}/$DEVICE_CODENAME/config" ]; then
+        echo -e "- Config file for $DEVICE_CODENAME not found in $DEVICES_DIR"
         return 1
 	fi
 
@@ -74,23 +77,23 @@ APPLY_STOCK_CONFIG() {
         return 1
 	fi
 
-    if [ -f "${DEVICES_DIR}/$STOCK_DEVICE/config" ]; then
-        echo -e "$STOCK_DEVICE config found."
-        local STOCK_VNDK_VERSION="$(grep -m1 '^STOCK_VNDK_VERSION=' "${DEVICES_DIR}/$STOCK_DEVICE/config" | cut -d= -f2 | tr -d '\r')"
-		local STOCK_DUAL_VNDKS="$(grep -m1 '^STOCK_DUAL_VNDKS=' "${DEVICES_DIR}/$STOCK_DEVICE/config" | cut -d= -f2 | tr -d '\r')"
-        local STOCK_HAS_SEPARATE_SYSTEM_EXT="$(grep -m1 '^STOCK_HAS_SEPARATE_SYSTEM_EXT=' "${DEVICES_DIR}/$STOCK_DEVICE/config" | cut -d= -f2 | tr -d '\r')"
-		local STOCK_DEVICE_CPU_ABILIST="$(grep -m1 '^STOCK_DEVICE_CPU_ABILIST=' "${DEVICES_DIR}/$STOCK_DEVICE/config" | cut -d= -f2 | tr -d '\r')"
-		local STOCK_DEVICE_CHIPSET="$(grep -m1 '^STOCK_DEVICE_CHIPSET=' "${DEVICES_DIR}/$STOCK_DEVICE/config" | cut -d= -f2 | tr -d '\r')"
-		local USE_ALT_SDHMS_APP="$(grep -m1 '^USE_ALT_SDHMS_APP=' "${DEVICES_DIR}/$STOCK_DEVICE/config" | cut -d= -f2 | tr -d '\r')"
-		local STOCK_DEVICE_TYPE="$(grep -m1 '^STOCK_DEVICE_TYPE=' "${DEVICES_DIR}/$STOCK_DEVICE/config" | cut -d= -f2 | tr -d '\r')"
-		local STOCK_HAS_ESIM_SUPPORT="$(grep -m1 '^STOCK_HAS_ESIM_SUPPORT=' "${DEVICES_DIR}/$STOCK_DEVICE/config" | cut -d= -f2 | tr -d '\r')"
-	    local SDHMS_MAX_SUPPORTED_OS_SDK="$(grep -m1 '^SDHMS_MAX_SUPPORTED_OS_SDK=' "${DEVICES_DIR}/$STOCK_DEVICE/config" | cut -d= -f2 | tr -d '\r')"
-		export STOCK_DVFS_FILENAME="$(grep -m1 '^STOCK_DVFS_FILENAME=' "${DEVICES_DIR}/$STOCK_DEVICE/config" | cut -d= -f2 | tr -d '\r')"
-		export STOCK_SIOP_POLICY_FILENAME="$(grep -m1 '^STOCK_SIOP_POLICY_FILENAME=' "${DEVICES_DIR}/$STOCK_DEVICE/config" | cut -d= -f2 | tr -d '\r')"
+    if [ -f "${DEVICES_DIR}/$DEVICE_CODENAME/config" ]; then
+        echo -e "$DEVICE_CODENAME config found."
+        local STOCK_VNDK_VERSION="$(grep -m1 '^STOCK_VNDK_VERSION=' "${DEVICES_DIR}/$DEVICE_CODENAME/config" | cut -d= -f2 | tr -d '\r')"
+		local STOCK_DUAL_VNDKS="$(grep -m1 '^STOCK_DUAL_VNDKS=' "${DEVICES_DIR}/$DEVICE_CODENAME/config" | cut -d= -f2 | tr -d '\r')"
+        local STOCK_HAS_SEPARATE_SYSTEM_EXT="$(grep -m1 '^STOCK_HAS_SEPARATE_SYSTEM_EXT=' "${DEVICES_DIR}/$DEVICE_CODENAME/config" | cut -d= -f2 | tr -d '\r')"
+		local STOCK_DEVICE_CPU_ABILIST="$(grep -m1 '^STOCK_DEVICE_CPU_ABILIST=' "${DEVICES_DIR}/$DEVICE_CODENAME/config" | cut -d= -f2 | tr -d '\r')"
+		local STOCK_DEVICE_CHIPSET="$(grep -m1 '^STOCK_DEVICE_CHIPSET=' "${DEVICES_DIR}/$DEVICE_CODENAME/config" | cut -d= -f2 | tr -d '\r')"
+		local USE_ALT_SDHMS_APP="$(grep -m1 '^USE_ALT_SDHMS_APP=' "${DEVICES_DIR}/$DEVICE_CODENAME/config" | cut -d= -f2 | tr -d '\r')"
+		local STOCK_DEVICE_TYPE="$(grep -m1 '^STOCK_DEVICE_TYPE=' "${DEVICES_DIR}/$DEVICE_CODENAME/config" | cut -d= -f2 | tr -d '\r')"
+		local STOCK_HAS_ESIM_SUPPORT="$(grep -m1 '^STOCK_HAS_ESIM_SUPPORT=' "${DEVICES_DIR}/$DEVICE_CODENAME/config" | cut -d= -f2 | tr -d '\r')"
+	    local SDHMS_MAX_SUPPORTED_OS_SDK="$(grep -m1 '^SDHMS_MAX_SUPPORTED_OS_SDK=' "${DEVICES_DIR}/$DEVICE_CODENAME/config" | cut -d= -f2 | tr -d '\r')"
+		export STOCK_DVFS_FILENAME="$(grep -m1 '^STOCK_DVFS_FILENAME=' "${DEVICES_DIR}/$DEVICE_CODENAME/config" | cut -d= -f2 | tr -d '\r')"
+		export STOCK_SIOP_POLICY_FILENAME="$(grep -m1 '^STOCK_SIOP_POLICY_FILENAME=' "${DEVICES_DIR}/$DEVICE_CODENAME/config" | cut -d= -f2 | tr -d '\r')"
     fi
 
 	echo "Stock device VNDK version: $STOCK_VNDK_VERSION"
-    export STOCK_ROM_FLOATING_FEATURE="${DEVICES_DIR}/$STOCK_DEVICE/floating_feature.xml"
+    export STOCK_ROM_FLOATING_FEATURE="${DEVICES_DIR}/$DEVICE_CODENAME/floating_feature.xml"
 
 	if [ ! -f "$STOCK_ROM_FLOATING_FEATURE" ]; then
         echo "- File not found: STOCK_ROM_FLOATING_FEATURE"
@@ -155,13 +158,13 @@ APPLY_STOCK_CONFIG() {
 	rm -rf ${EXTRACTED_FIRM_DIR}/product/overlay/SystemUI*auto_generated_rro_product.apk
 	rm -rf ${EXTRACTED_FIRM_DIR}/product/overlay/TeleService*auto_generated_rro_product.apk
 
-	cp -a "${DEVICES_DIR}/$STOCK_DEVICE/Stock/." "${EXTRACTED_FIRM_DIR}/"
+	cp -a "${DEVICES_DIR}/$DEVICE_CODENAME/Stock/." "${EXTRACTED_FIRM_DIR}/"
 
-    if [ -d "${DEVICES_DIR}/${STOCK_DEVICE}/extra" ]; then
-        cp -af "${DEVICES_DIR}/${STOCK_DEVICE}/extra/." "${QT_DIR}/OUT"
+    if [ -d "${DEVICES_DIR}/${DEVICE_CODENAME}/extra" ]; then
+        cp -af "${DEVICES_DIR}/${DEVICE_CODENAME}/extra/." "${QT_DIR}/OUT"
     fi
 
-	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.model" "$STOCK_DEVICE"
+	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.product.system.model" "$DEVICE_MODEL"
 }
 
 DECODE_CSC() {
@@ -219,51 +222,48 @@ GET_DEVICE_CONFIG() {
         return 1
     fi
 
-    local CONFIG="${DEVICES_DIR}/$1/config"
+    local DEVICE_CODENAME="$(GET_DEVICE_CODENAME "$1")"
+    local CONFIG="${DEVICES_DIR}/$DEVICE_CODENAME/config"
 
     [ -f "$CONFIG" ] || return 0
     grep -m1 "^${2}=" "$CONFIG" | cut -d= -f2- | tr -d '\r"'"'"
 }
 
-# SM-A127F only: download the prebuilt 5.10 or 4.19 vendor.img and odm.img into OUT_DIR.
-FETCH_A127F_VENDOR_ODM() {
+# Select the kernel-specific vendor.img and odm.img for the supported stock profiles.
+GET_STOCK_KERNEL_VERSION() {
+    case "$(GET_DEVICE_CODENAME "${1:-}")" in
+        a12s) printf '5.10\n' ;;
+        a22) printf '4.14\n' ;;
+        *) printf 'none\n' ;;
+    esac
+}
+
+FETCH_STOCK_VENDOR_ODM() {
     echo " "
 
-    if [ "$#" -ne 3 ]; then
-        echo -e "Usage: ${FUNCNAME[0]} <STOCK_DEVICE> <5.10|4.19> <OUT_DIR>"
+    if [ "$#" -ne 2 ]; then
+        echo -e "Usage: ${FUNCNAME[0]} <STOCK_DEVICE> <OUT_DIR>"
         return 1
     fi
 
-    local DEVICE="$1"
-    local KERNEL="$2"
-    local OUT="$3"
+    local DEVICE="$(GET_DEVICE_CODENAME "$1")"
+    local OUT="$2"
+    local KERNEL="$(GET_STOCK_KERNEL_VERSION "$DEVICE")"
 
-    if [ "$DEVICE" != "SM-A127F" ]; then
-        echo "- Kernel vendor/odm option is only for SM-A127F (stock device: $DEVICE). Skipping."
+    if [ "$KERNEL" = "none" ]; then
+        echo "- No kernel-specific vendor/odm for stock profile '$DEVICE'. Skipping."
         return 0
     fi
 
-    case "$KERNEL" in
-        5.10|4.19) ;;
-        none|"")
-            echo "- No kernel vendor/odm selected. Skipping."
-            return 0
-            ;;
-        *)
-            echo "- Unsupported kernel option: $KERNEL"
-            return 1
-            ;;
-    esac
+    local SOURCE_DIR="${QT_DIR}/prebuilts/kernels/${DEVICE}/${KERNEL}"
 
-    local SOURCE_DIR="${QT_DIR}/prebuilts/kernels/a12s/${KERNEL}"
-
-    echo "Adding SM-A127F $KERNEL vendor and odm."
+    echo "Adding $DEVICE $KERNEL vendor and odm."
     mkdir -p "$OUT"
 
     for part in vendor odm; do
         if [ ! -f "${SOURCE_DIR}/${part}.img" ]; then
-            echo "- Local image not found: ${SOURCE_DIR}/${part}.img (skipping)"
-            continue
+            echo "- Required kernel image not found: ${SOURCE_DIR}/${part}.img"
+            return 1
         fi
 
         cp -f "${SOURCE_DIR}/${part}.img" "$OUT/${part}.img"
@@ -276,10 +276,46 @@ FETCH_A127F_VENDOR_ODM() {
     done
 }
 
+COPY_STOCK_KERNEL() {
+    if [ "$#" -ne 2 ]; then
+        echo -e "Usage: ${FUNCNAME[0]} <STOCK_DEVICE> <OUT_DIR>"
+        return 1
+    fi
+
+    local DEVICE="$(GET_DEVICE_CODENAME "$1")"
+    local OUT="$2"
+    local SOURCE=""
+    local DEST=""
+
+    case "$DEVICE" in
+        a12s)
+            SOURCE="${DEVICES_DIR}/a12s/patches/kernel/kernel.zip"
+            DEST="kernel.zip"
+            ;;
+        a22)
+            SOURCE="${DEVICES_DIR}/a22/patches/kernel/boot.img"
+            DEST="boot.img"
+            ;;
+        *)
+            echo "- No separate stock kernel package for profile '$DEVICE'. Skipping."
+            return 0
+            ;;
+    esac
+
+    if [ ! -s "$SOURCE" ]; then
+        echo "- Required stock kernel file not found: $SOURCE"
+        return 1
+    fi
+
+    mkdir -p "$OUT"
+    cp -f "$SOURCE" "$OUT/$DEST"
+    echo "Added $DEVICE kernel file: $DEST"
+}
+
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
     if [ "$#" -eq 0 ]; then
         echo "Usage: $0 <FUNCTION> [ARGS...]"
-        echo "Functions: INSTALL_FRAMEWORK APPLY_STOCK_CONFIG DECODE_CSC GET_DEVICE_CONFIG FETCH_A127F_VENDOR_ODM"
+        echo "Functions: INSTALL_FRAMEWORK APPLY_STOCK_CONFIG DECODE_CSC GET_DEVICE_CONFIG GET_STOCK_KERNEL_VERSION FETCH_STOCK_VENDOR_ODM COPY_STOCK_KERNEL"
         exit 1
     fi
     "$@"

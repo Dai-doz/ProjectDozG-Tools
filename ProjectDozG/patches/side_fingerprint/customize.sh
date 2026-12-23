@@ -13,7 +13,7 @@ IS_SIDE_FP_SUPPORTED() {
     fi
 
     case "${STOCK_DEVICE:-}" in
-        SM-A055F|SM-A065F|SM-A127F|SM-A225F)
+        a12s|a22)
             return 0
             ;;
         *)

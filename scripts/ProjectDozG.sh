@@ -2,6 +2,7 @@
 
 # Shared helpers (QT_DIR, binaries, prop/apktool/signapk helpers).
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/common.sh"
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/device_utils.sh"
 
 # Patches
 source "${QT_DIR}/ProjectDozG/patches/flag_secure/customize.sh"
