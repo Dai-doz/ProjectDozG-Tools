@@ -77,14 +77,13 @@ def apply_overlay_edits(
         text = path.read_text(encoding="utf-8")
         for hunk in edit["hunks"]:
             old, new = hunk["old"], hunk["new"]
-            if text.count(old) == 1:
-                text = text.replace(old, new, 1)
-            elif new in text:
+            if new in text:
                 continue
-            else:
+            if text.count(old) != 1:
                 raise RuntimeError(
                     f"{edit['path']} ({edit['source']}): overlay anchor not found"
                 )
+            text = text.replace(old, new, 1)
         path.write_text(text, encoding="utf-8")
         final_texts[edit["path"]] = text
 

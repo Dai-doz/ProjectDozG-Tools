@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">فتح معدل تحديث أعلى في الألعاب</string>
     <string name="unica_gphotos_title">مساحة تخزين غير محدودة على صور Google</string>
     <string name="unica_hiding_settings_title">إعدادات الإخفاء</string>
-    <string name="unica_hma_summary">منع التطبيقات من اكتشاف التطبيقات المثبتة الأخرى.</string>
-    <string name="unica_hma_title">إخفاء التطبيقات المثبتة</string>
     <string name="unica_hide_dev_title">إخفاء حالة المطور</string>
     <string name="unica_keybox_clear_title">حذف بيانات ال Keybox</string>
     <string name="unica_keybox_load_title">استيراد مِلَفّ Keybox XML</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">لحركة أكثر سلاسة أثناء الألعاب. يستهلك بطارية أكثر.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">تطبيقات التزييف</string>
+    <string name="unica_spoof_model_title">نموذج التزييف</string>
+    <string name="unica_spoof_codename_title">الاسم الرمزي للتزييف</string>
+    <string name="unica_selected_applications_title">التطبيقات المحددة</string>
+    <string name="unica_spoof_apps_footer">لتطبيق التغييرات، أغلق التطبيقات المحددة وأعد فتحها، أو انقر على قائمة النقاط الثلاث في التطبيقات المحددة، ثم انقر على تطبيق تغييرات التزييف.</string>
+    <string name="unica_apply_spoof_changes">تطبيق تغييرات التزييف</string>
 </resources>

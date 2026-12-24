@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">Oyunlarda daha yüksək FPS kilidini aç</string>
     <string name="unica_gphotos_title">Google Photos-da limitsiz yaddaş</string>
     <string name="unica_hiding_settings_title">Gizlətmə parametrləri</string>
-    <string name="unica_hma_summary">Tətbiqlərin digər tətbiqləri görməsinin qarşısını al.</string>
-    <string name="unica_hma_title">Quraşdırılmış tətbiqləri gizlət</string>
     <string name="unica_hide_dev_title">Developer seçimlərini gizlət</string>
     <string name="unica_keybox_clear_title">Keybox məlumatlarını sil</string>
     <string name="unica_keybox_load_title">Keybox XML faylını idxal et</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">Oyun zamanı daha hamar hərəkət üçün. Daha çox batareya istifadə edir.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">Saxtakarlıq tətbiqləri</string>
+    <string name="unica_spoof_model_title">Saxtakarlıq modeli</string>
+    <string name="unica_spoof_codename_title">Saxtakarlıq kod adı</string>
+    <string name="unica_selected_applications_title">Seçilmiş tətbiqlər</string>
+    <string name="unica_spoof_apps_footer">Dəyişiklikləri tətbiq etmək üçün seçilmiş tətbiqləri bağlayıb yenidən açın və ya Seçilmiş Tətbiqlərdə üç nöqtəli menyuya toxunun və Saxtakarlıq Dəyişikliklərini Tətbiq Etə toxunun.</string>
+    <string name="unica_apply_spoof_changes">Saxtakarlıq dəyişikliklərini tətbiq et</string>
 </resources>

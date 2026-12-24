@@ -30,8 +30,6 @@
     <string name="unica_gphotos_title">Google Photos वर अमर्यादित स्टोरेज</string>
     <string name="unica_hide_dev_title">डेव्हलपर स्थिती लपवा</string>
     <string name="unica_hiding_settings_title">लपवण्याच्या सेटिंग्ज</string>
-    <string name="unica_hma_summary">इतर स्थापित ॲप्स शोधण्यापासून (detecting) ॲप्सना प्रतिबंधित करा.</string>
-    <string name="unica_hma_title">स्थापित ॲप्स लपवा</string>
     <string name="unica_keybox_clear_title">कीबॉक्स डेटा हटवा</string>
     <string name="unica_keybox_load_title">कीबॉक्स XML फाइल आयात करा</string>
     <string name="unica_keybox_settings_title">कीबॉक्स लोडर</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">गेमिंग दरम्यान अधिक गुळगुळीत हालचालीसाठी. अधिक बॅटरी वापरते.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">स्पूफ ॲप्स</string>
+    <string name="unica_spoof_model_title">स्पूफ मॉडेल</string>
+    <string name="unica_spoof_codename_title">स्पूफ कोडनेम</string>
+    <string name="unica_selected_applications_title">निवडलेले ॲप्स</string>
+    <string name="unica_spoof_apps_footer">बदल लागू करण्यासाठी, निवडलेले ॲप्स बंद करा आणि पुन्हा उघडा, किंवा निवडलेले ॲप्स मधील तीन-ठिपके मेनूवर टॅप करा आणि स्पूफ बदल लागू करा वर टॅप करा.</string>
+    <string name="unica_apply_spoof_changes">स्पूफ बदल लागू करा</string>
 </resources>

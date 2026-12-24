@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">رفع محدودیت فریم در بازی‌ها</string>
     <string name="unica_gphotos_title">فضای ذخیره‌سازی نامحدود در Google Photos</string>
     <string name="unica_hiding_settings_title">تنظیمات مخفی‌سازی</string>
-    <string name="unica_hma_summary">مخفی‌کردن برنامه از دید برنامه‌های دیگر.</string>
-    <string name="unica_hma_title">مخفی کردن برنامه‌های نصب شده</string>
     <string name="unica_hide_dev_title">مخفی کردن حالت توسعه دهنده</string>
     <string name="unica_keybox_clear_title">حذف داده‌های keybox</string>
     <string name="unica_keybox_load_title">وارد کردن فایل XML به keybox</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">برای حرکت روان‌تر هنگام بازی. مصرف باتری بیشتر.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">برنامه‌های جعل</string>
+    <string name="unica_spoof_model_title">مدل جعل</string>
+    <string name="unica_spoof_codename_title">نام رمز جعل</string>
+    <string name="unica_selected_applications_title">برنامه‌های انتخاب‌شده</string>
+    <string name="unica_spoof_apps_footer">برای اعمال تغییرات، برنامه‌های انتخاب‌شده را ببندید و دوباره باز کنید، یا در برنامه‌های انتخاب‌شده روی منوی سه‌نقطه بزنید و روی اعمال تغییرات جعل بزنید.</string>
+    <string name="unica_apply_spoof_changes">اعمال تغییرات جعل</string>
 </resources>

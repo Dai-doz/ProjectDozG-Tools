@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">Отклучи повисок FPS во игрите</string>
     <string name="unica_gphotos_title">Неограничено складирање на Google Photos</string>
     <string name="unica_hiding_settings_title">Поставки за криење</string>
-    <string name="unica_hma_summary">Спречи апликациите да детектираат други инсталирани апликации.</string>
-    <string name="unica_hma_title">Скриј инсталирани апликации</string>
     <string name="unica_hide_dev_title">Скриј статус на развивач</string>
     <string name="unica_keybox_clear_title">Избриши ги податоците од кутијата за клучеви</string>
     <string name="unica_keybox_load_title">Увези XML датотека со кутија за клучеви</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">За понепречено движење при играње игри. Троши повеќе батерија.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">Апликации за лажирање</string>
+    <string name="unica_spoof_model_title">Модел за лажирање</string>
+    <string name="unica_spoof_codename_title">Кодно име за лажирање</string>
+    <string name="unica_selected_applications_title">Избрани апликации</string>
+    <string name="unica_spoof_apps_footer">За да ги примените промените, затворете ги и повторно отворете ги избраните апликации или допрете го менито со три точки во Избрани апликации и допрете Примени промени за лажирање.</string>
+    <string name="unica_apply_spoof_changes">Примени промени за лажирање</string>
 </resources>

@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">Desbloquear FPS em jogos</string>
     <string name="unica_gphotos_title">Armazenamento ilimitado no Google Fotos</string>
     <string name="unica_hiding_settings_title">Configurações de ocultação</string>
-    <string name="unica_hma_summary">Impedir que apps detectem outros apps.</string>
-    <string name="unica_hma_title">Ocultar apps instalados</string>
     <string name="unica_hide_dev_title">Ocultar status de desenvolvedor</string>
     <string name="unica_keybox_clear_title">Deletar dados da keybox</string>
     <string name="unica_keybox_load_title">Importar keybox de um arquivo XML</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">Para movimentos mais suaves durante os jogos. Usa mais bateria.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">Apps de spoof</string>
+    <string name="unica_spoof_model_title">Modelo de spoof</string>
+    <string name="unica_spoof_codename_title">Nome de código de spoof</string>
+    <string name="unica_selected_applications_title">Aplicativos selecionados</string>
+    <string name="unica_spoof_apps_footer">Para aplicar as alterações, feche e reabra os aplicativos selecionados ou toque no menu de três pontos em Aplicativos selecionados e toque em Aplicar alterações de spoof.</string>
+    <string name="unica_apply_spoof_changes">Aplicar alterações de spoof</string>
 </resources>

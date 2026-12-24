@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">Aktivizo FPS të lartë në lojra</string>
     <string name="unica_gphotos_title">Hapësirë palimit në Google Photos</string>
     <string name="unica_hiding_settings_title">Cilësimet e fshehjes</string>
-    <string name="unica_hma_summary">Ndalo aplikacionet të shohin aplikacionet e tjera të instaluara.</string>
-    <string name="unica_hma_title">Fshih aplikacionet e instaluara</string>
     <string name="unica_hide_dev_title">Fshih statusin e programuesit</string>
     <string name="unica_keybox_clear_title">Fshi të dhënat e keybox-it</string>
     <string name="unica_keybox_load_title">Importo skedarin XML të keybox-it</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">Për lëvizje më të butë gjatë lojërave. Harxhon më shumë bateri.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">Aplikacionet e maskimit</string>
+    <string name="unica_spoof_model_title">Modeli i maskimit</string>
+    <string name="unica_spoof_codename_title">Emri i koduar i maskimit</string>
+    <string name="unica_selected_applications_title">Aplikacionet e zgjedhura</string>
+    <string name="unica_spoof_apps_footer">Për të aplikuar ndryshimet, mbyllni dhe rihapni aplikacionet e zgjedhura, ose trokitni menunë me tre pika te Aplikacionet e zgjedhura dhe trokitni Apliko ndryshimet e maskimit.</string>
+    <string name="unica_apply_spoof_changes">Apliko ndryshimet e maskimit</string>
 </resources>

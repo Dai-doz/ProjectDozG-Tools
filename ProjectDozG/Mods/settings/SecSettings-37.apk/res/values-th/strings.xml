@@ -30,8 +30,6 @@
     <string name="unica_gphotos_title">พื้นที่เก็บข้อมูลไม่จำกัดบน Google Photos</string>
     <string name="unica_hide_dev_title">ซ่อนสถานะนักพัฒนา</string>
     <string name="unica_hiding_settings_title">การตั้งค่าการซ่อน</string>
-    <string name="unica_hma_summary">ป้องกันไม่ให้แอพตรวจพบแอพอื่นที่ติดตั้งอยู่</string>
-    <string name="unica_hma_title">ซ่อนแอพที่ติดตั้งแล้ว</string>
     <string name="unica_keybox_clear_title">ลบข้อมูล keybox</string>
     <string name="unica_keybox_load_title">นำเข้าไฟล์ XML ของ keybox</string>
     <string name="unica_keybox_settings_title">ตัวโหลด keybox</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">สำหรับการเคลื่อนไหวที่ลื่นขึ้นขณะเล่นเกม ใช้แบตเตอรี่มากขึ้น</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">แอปสปูฟ</string>
+    <string name="unica_spoof_model_title">โมเดลสปูฟ</string>
+    <string name="unica_spoof_codename_title">ชื่อรหัสสปูฟ</string>
+    <string name="unica_selected_applications_title">แอปที่เลือก</string>
+    <string name="unica_spoof_apps_footer">หากต้องการใช้การเปลี่ยนแปลง ให้ปิดและเปิดแอปที่เลือกอีกครั้ง หรือแตะเมนูสามจุดในแอปที่เลือก แล้วแตะใช้การเปลี่ยนแปลงสปูฟ</string>
+    <string name="unica_apply_spoof_changes">ใช้การเปลี่ยนแปลงสปูฟ</string>
 </resources>

@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">Отключване на по-висок FPS в игри</string>
     <string name="unica_gphotos_title">Неограничено място за съхранение в Google Снимки</string>
     <string name="unica_hiding_settings_title">Настройки за скриване</string>
-    <string name="unica_hma_summary">Предотвратете откриването на други инсталирани приложения от приложения.</string>
-    <string name="unica_hma_title">Скриване на инсталирани приложения</string>
     <string name="unica_hide_dev_title">Скриване на статуса на разработчика</string>
     <string name="unica_keybox_clear_title">Изтриване keybox данните</string>
     <string name="unica_keybox_load_title">Импортиране на XML keybox файл</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">За по-плавно движение по време на игри. Използва повече батерия.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">Spoof приложения</string>
+    <string name="unica_spoof_model_title">Spoof модел</string>
+    <string name="unica_spoof_codename_title">Spoof кодово име</string>
+    <string name="unica_selected_applications_title">Избрани приложения</string>
+    <string name="unica_spoof_apps_footer">За да приложите промените, затворете и отворете отново избраните приложения или докоснете менюто с три точки в „Избрани приложения“ и докоснете „Приложи Spoof промени“.</string>
+    <string name="unica_apply_spoof_changes">Приложи Spoof промени</string>
 </resources>

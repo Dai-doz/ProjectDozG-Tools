@@ -91,6 +91,24 @@
           "new": "    return-object p0\n\n    :cond_1\n    invoke-virtual {p0}, Landroid/content/ContentResolver;->getPackageName()Ljava/lang/String;\n\n    move-result-object v0\n\n    invoke-static {p0, v0, p1}, Lio/mesalabs/unica/HideDeveloperStatusUtils;->shouldHideDevStatus(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z\n\n    move-result v0\n\n    if-eqz v0, :cond_2\n\n    const-string p0, \"0\"\n\n    return-object p0\n\n    :cond_2\n    sget-object v0, Landroid/provider/Settings$Global;->sNameValueCache:Landroid/provider/Settings$NameValueCache;\n\n    invoke-virtual {v0, p0, p1, p2}, Landroid/provider/Settings$NameValueCache;->getStringForUser(Landroid/content/ContentResolver;Ljava/lang/String;I)Ljava/lang/String;\n"
         }
       ]
+    },
+    {
+      "path": "smali_classes6/io/mesalabs/unica/SamsungPropsHooks.smali",
+      "source": "SpoofApps",
+      "hunks": [
+        {
+          "old": ".method public static blacklist init(Landroid/content/Context;)V\n    .locals 6\n\n    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;",
+          "new": ".method public static blacklist init(Landroid/content/Context;)V\n    .locals 7\n\n    move-object v6, p0\n\n    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;"
+        },
+        {
+          "old": "    :cond_9\n    :goto_3\n    return-void\n.end method",
+          "new": "    :cond_9\n    :goto_3\n    invoke-static {v6}, Lio/mesalabs/unica/SpoofAppsUtils;->init(Landroid/content/Context;)V\n\n    return-void\n.end method"
+        },
+        {
+          "old": "    :cond_0\n    const/4 v0, 0x0\n\n    :goto_0",
+          "new": "    :cond_0\n    invoke-static {p0}, Lio/mesalabs/unica/SpoofAppsUtils;->onSystemPropertiesGet(Ljava/lang/String;)Ljava/lang/String;\n\n    move-result-object v0\n\n    :goto_0"
+        }
+      ]
     }
   ],
   "new_classes": [
@@ -112,7 +130,12 @@
     {
       "path": "smali_classes6/io/mesalabs/unica/SamsungPropsHooks.smali",
       "sha256": "1a5209ce54f401f835d02e8514c665cc1066c943473458e403d21129de127319",
-      "final_sha256": "1a5209ce54f401f835d02e8514c665cc1066c943473458e403d21129de127319"
+      "final_sha256": "b45e251a7e24b9bfc41fd1d18251cc49aaef300be6492533d319313a29de50fe"
+    },
+    {
+      "path": "smali_classes6/io/mesalabs/unica/SpoofAppsUtils.smali",
+      "sha256": "e7e2f33f25bf4cc450267113581beec95269956404df857b6527b8adbf1c764d",
+      "final_sha256": "e7e2f33f25bf4cc450267113581beec95269956404df857b6527b8adbf1c764d"
     }
   ]
 }

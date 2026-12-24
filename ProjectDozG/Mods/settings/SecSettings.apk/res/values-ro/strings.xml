@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">Deblocare mai multe FPS-uri in jocuri</string>
     <string name="unica_gphotos_title">Stocare nelimitată pe Google Photos</string>
     <string name="unica_hiding_settings_title">Setări de ascundere</string>
-    <string name="unica_hma_summary">Ascundeți aplicațiile instalate de alte aplicații.</string>
-    <string name="unica_hma_title">Ascundeți aplicațiile instalate</string>
     <string name="unica_hide_dev_title">Ascundeți status-ul de dezvoltator</string>
     <string name="unica_keybox_clear_title">Ștergeți datele keybox</string>
     <string name="unica_keybox_load_title">Importați un fișier XML de tip keybox</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">Pentru mișcări mai fluide în timpul jocurilor. Consumă mai multă baterie.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">Aplicații de falsificare</string>
+    <string name="unica_spoof_model_title">Model de falsificare</string>
+    <string name="unica_spoof_codename_title">Nume de cod de falsificare</string>
+    <string name="unica_selected_applications_title">Aplicații selectate</string>
+    <string name="unica_spoof_apps_footer">Pentru a aplica modificările, închideți și redeschideți aplicațiile selectate sau atingeți meniul cu trei puncte din Aplicații selectate și atingeți Aplică modificările de falsificare.</string>
+    <string name="unica_apply_spoof_changes">Aplică modificările de falsificare</string>
 </resources>

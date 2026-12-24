@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">Розблокувати високий FPS в іграх</string>
     <string name="unica_gphotos_title">Необмежене сховище в Google Photos</string>
     <string name="unica_hiding_settings_title">Налаштування приховування</string>
-    <string name="unica_hma_summary">Запобігти виявленню інстальованих програм іншими програмами.</string>
-    <string name="unica_hma_title">Приховати встановлені програми</string>
     <string name="unica_hide_dev_title">Приховати статус розробника</string>
     <string name="unica_keybox_clear_title">Видалити дані сертифіката</string>
     <string name="unica_keybox_load_title">Імпортувати файл XML сертифікату</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">Для плавнішого руху під час ігор. Витрачає більше заряду.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">Застосунки для підміни</string>
+    <string name="unica_spoof_model_title">Модель підміни</string>
+    <string name="unica_spoof_codename_title">Кодове ім’я підміни</string>
+    <string name="unica_selected_applications_title">Вибрані застосунки</string>
+    <string name="unica_spoof_apps_footer">Щоб застосувати зміни, закрийте та знову відкрийте вибрані застосунки або торкніться меню з трьома крапками у розділі «Вибрані застосунки» й торкніться «Застосувати зміни підміни».</string>
+    <string name="unica_apply_spoof_changes">Застосувати зміни підміни</string>
 </resources>

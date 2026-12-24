@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">Buka FPS lebih tinggi dalam gim</string>
     <string name="unica_gphotos_title">Penyimpanan tak terbatas di Google Foto</string>
     <string name="unica_hiding_settings_title">Pengaturan penyembunyian</string>
-    <string name="unica_hma_summary">Mencegah aplikasi mendeteksi aplikasi lain yang terpasang.</string>
-    <string name="unica_hma_title">Sembunyikan aplikasi terpasang</string>
     <string name="unica_hide_dev_title">Sembunyikan status pengembang</string>
     <string name="unica_keybox_clear_title">Hapus data keybox</string>
     <string name="unica_keybox_load_title">Impor berkas XML keybox</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">Untuk gerakan yang lebih mulus saat bermain game. Menggunakan lebih banyak baterai.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">Aplikasi spoof</string>
+    <string name="unica_spoof_model_title">Model spoof</string>
+    <string name="unica_spoof_codename_title">Nama kode spoof</string>
+    <string name="unica_selected_applications_title">Aplikasi terpilih</string>
+    <string name="unica_spoof_apps_footer">Untuk menerapkan perubahan, tutup dan buka kembali aplikasi yang dipilih, atau ketuk menu tiga titik di Aplikasi terpilih, lalu ketuk Terapkan perubahan spoof.</string>
+    <string name="unica_apply_spoof_changes">Terapkan perubahan spoof</string>
 </resources>

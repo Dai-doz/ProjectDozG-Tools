@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">Magasabb FPS feloldása a játékokban</string>
     <string name="unica_gphotos_title">Végtelen tárhely a Google Fotókban</string>
     <string name="unica_hiding_settings_title">Elrejtési beállítások</string>
-    <string name="unica_hma_summary">Akadályozza meg, hogy az alkalmazások más telepített alkalmazásokat észleljenek.</string>
-    <string name="unica_hma_title">Telepített alkalmazások elrejtése</string>
     <string name="unica_hide_dev_title">Fejlesztői állapot elrejtése</string>
     <string name="unica_keybox_clear_title">Keybox adat törlése</string>
     <string name="unica_keybox_load_title">Keybox XML fájl importálása</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">Simább mozgáshoz játék közben. Több akkumulátort használ.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">Spoof alkalmazások</string>
+    <string name="unica_spoof_model_title">Spoof modell</string>
+    <string name="unica_spoof_codename_title">Spoof kódnév</string>
+    <string name="unica_selected_applications_title">Kijelölt alkalmazások</string>
+    <string name="unica_spoof_apps_footer">A módosítások alkalmazásához zárja be és nyissa meg újra a kijelölt alkalmazásokat, vagy koppintson a hárompontos menüre a Kijelölt alkalmazásokban, majd koppintson a Spoof módosítások alkalmazása elemre.</string>
+    <string name="unica_apply_spoof_changes">Spoof módosítások alkalmazása</string>
 </resources>

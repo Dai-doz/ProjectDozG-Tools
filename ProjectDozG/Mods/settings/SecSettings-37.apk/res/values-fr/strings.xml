@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">Débloquez des FPS plus élevés dans les jeux</string>
     <string name="unica_gphotos_title">Stockage illimité sur Google Photos</string>
     <string name="unica_hiding_settings_title">Paramètres de masquage</string>
-    <string name="unica_hma_summary">"Empêcher les applications de détecter d'autres applications installées."</string>
-    <string name="unica_hma_title">Masquer les applications installées</string>
     <string name="unica_hide_dev_title">Masquer le statut de développeur</string>
     <string name="unica_keybox_clear_title">Supprimer les données du keybox</string>
     <string name="unica_keybox_load_title">Importer le fichier XML du keybox</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">Pour des mouvements plus fluides pendant les jeux. Consomme plus de batterie.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">"Applications d'usurpation"</string>
+    <string name="unica_spoof_model_title">"Modèle d'usurpation"</string>
+    <string name="unica_spoof_codename_title">"Nom de code d'usurpation"</string>
+    <string name="unica_selected_applications_title">Applications sélectionnées</string>
+    <string name="unica_spoof_apps_footer">"Pour appliquer les modifications, fermez et rouvrez les applications sélectionnées, ou appuyez sur le menu à trois points dans Applications sélectionnées et appuyez sur Appliquer les modifications d'usurpation."</string>
+    <string name="unica_apply_spoof_changes">"Appliquer les modifications d'usurpation"</string>
 </resources>

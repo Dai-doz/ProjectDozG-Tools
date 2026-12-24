@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">解鎖遊戲FPS</string>
     <string name="unica_gphotos_title">Google 相簿無限備份</string>
     <string name="unica_hiding_settings_title">隱藏設定</string>
-    <string name="unica_hma_summary">阻止應用程式偵測到其他已安裝的應用程式。</string>
-    <string name="unica_hma_title">隱藏已安裝的應用程式</string>
     <string name="unica_hide_dev_title">隱藏開發者狀態</string>
     <string name="unica_keybox_clear_title">刪除 keybox</string>
     <string name="unica_keybox_load_title">匯入 keybox XML 檔案</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">用於遊戲時更流暢的畫面。更耗電。</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">偽裝應用程式</string>
+    <string name="unica_spoof_model_title">偽裝型號</string>
+    <string name="unica_spoof_codename_title">偽裝代號</string>
+    <string name="unica_selected_applications_title">已選應用程式</string>
+    <string name="unica_spoof_apps_footer">若要套用變更，請關閉並重新開啟所選應用程式，或在已選應用程式中輕觸三點選單，然後輕觸套用偽裝變更。</string>
+    <string name="unica_apply_spoof_changes">套用偽裝變更</string>
 </resources>

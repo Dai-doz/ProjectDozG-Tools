@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">Desbloquear ajustes de FPS adicionales en juegos</string>
     <string name="unica_gphotos_title">Almacenamiento ilimitado en Google Fotos</string>
     <string name="unica_hiding_settings_title">Ajustes de ocultación</string>
-    <string name="unica_hma_summary">Prevenir apps de detectar otras apps instaladas.</string>
-    <string name="unica_hma_title">Ocultar apps instaladas</string>
     <string name="unica_hide_dev_title">Ocultar estado de desarrollador</string>
     <string name="unica_keybox_clear_title">Borrar datos de keybox</string>
     <string name="unica_keybox_load_title">Importar keybox de XML</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">Para un movimiento más fluido mientras juegas. Usa más batería.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">Apps de suplantación</string>
+    <string name="unica_spoof_model_title">Modelo de suplantación</string>
+    <string name="unica_spoof_codename_title">Nombre clave de suplantación</string>
+    <string name="unica_selected_applications_title">Aplicaciones seleccionadas</string>
+    <string name="unica_spoof_apps_footer">Para aplicar los cambios, cierra y vuelve a abrir las aplicaciones seleccionadas, o toca el menú de tres puntos en Aplicaciones seleccionadas y toca Aplicar cambios de suplantación.</string>
+    <string name="unica_apply_spoof_changes">Aplicar cambios de suplantación</string>
 </resources>

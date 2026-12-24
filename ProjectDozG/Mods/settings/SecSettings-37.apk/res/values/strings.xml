@@ -29,8 +29,6 @@
     <string name="unica_extra_settings_title">Extra settings</string>
     <string name="unica_games_spoof_title">Unlock higher FPS in games</string>
     <string name="unica_gphotos_title">Unlimited storage on Google Photos</string>
-    <string name="unica_hma_summary">Prevent apps from detecting other installed apps.</string>
-    <string name="unica_hma_title">Hide installed apps</string>
     <string name="unica_hide_dev_title">Hide developer status</string>
     <string name="unica_hiding_settings_title">Hiding settings</string>
     <string name="unica_keybox_clear_title">Delete keybox data</string>
@@ -112,4 +110,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">For smoother motion while gaming. Uses more battery.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">Spoof Apps</string>
+    <string name="unica_spoof_model_title">Spoof Model</string>
+    <string name="unica_spoof_codename_title">Spoof Codename</string>
+    <string name="unica_selected_applications_title">Selected Applications</string>
+    <string name="unica_spoof_apps_footer">To apply the changes, close and reopen the selected apps, or tap the 3-dot menu in Selected Application, and tap Apply Spoof Changes.</string>
+    <string name="unica_apply_spoof_changes">Apply Spoof Changes</string>
 </resources>

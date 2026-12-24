@@ -29,8 +29,6 @@
     <string name="unica_games_spoof_title">Mở khóa lựa chọn FPS cao trong trò chơi</string>
     <string name="unica_gphotos_title">Không giới hạn lưu trữ trên Google Photos</string>
     <string name="unica_hiding_settings_title">Cài đặt ẩn</string>
-    <string name="unica_hma_summary">Ngăn ứng dụng phát hiện các ứng dụng khác đã cài đặt.</string>
-    <string name="unica_hma_title">Ẩn các ứng dụng đã cài đặt</string>
     <string name="unica_hide_dev_title">Ẩn trạng thái nhà phát triển</string>
     <string name="unica_keybox_clear_title">Xoá dữ liệu keybox</string>
     <string name="unica_keybox_load_title">Trích xuất hộp khoá XML</string>
@@ -104,4 +102,10 @@
     <string name="unica_motion_smoothness_75_title">75 Hz</string>
     <string name="unica_motion_smoothness_90_summary">Dùng cho chuyển động mượt hơn khi chơi game. Tốn nhiều pin hơn.</string>
     <string name="unica_motion_smoothness_90_title">90 Hz</string>
+    <string name="unica_spoof_apps_title">Ứng dụng làm giả</string>
+    <string name="unica_spoof_model_title">Mô hình làm giả</string>
+    <string name="unica_spoof_codename_title">Tên mã làm giả</string>
+    <string name="unica_selected_applications_title">Ứng dụng đã chọn</string>
+    <string name="unica_spoof_apps_footer">Để áp dụng thay đổi, hãy đóng và mở lại các ứng dụng đã chọn, hoặc nhấn vào menu ba chấm trong Ứng dụng đã chọn rồi nhấn Áp dụng thay đổi làm giả.</string>
+    <string name="unica_apply_spoof_changes">Áp dụng thay đổi làm giả</string>
 </resources>
