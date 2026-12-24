@@ -164,13 +164,15 @@ REPLACE_SMALI_METHOD() {
 
 _RUN_APKTOOL_QT() {
     local APKTOOL_JAR="${QT_DIR}/external-bin/java/apktool.jar"
+    local APKTOOL_CMD="$1"
+    shift
     if [ -f "$APKTOOL_JAR" ]; then
-        java -jar "$APKTOOL_JAR" "$@"
+        java -jar "$APKTOOL_JAR" "$APKTOOL_CMD" -q "$@"
     elif [ -n "${CUSTOM_APKTOOL:-}" ]; then
         if [[ "$CUSTOM_APKTOOL" == *.jar ]]; then
-            java -jar "$CUSTOM_APKTOOL" "$@"
+            java -jar "$CUSTOM_APKTOOL" "$APKTOOL_CMD" -q "$@"
         else
-            "$CUSTOM_APKTOOL" "$@"
+            "$CUSTOM_APKTOOL" "$APKTOOL_CMD" -q "$@"
         fi
     else
         echo "! Error: apktool.jar not found at $APKTOOL_JAR"
@@ -376,7 +378,7 @@ DECOMPILE() {
     fi
 
 	rm -rf "$OUT"
-    java -jar "$APKTOOL" d --force --frame-path "$FRAMEWORK_DIR" --match-original "$FILE" -o "$OUT"
+    java -jar "$APKTOOL" d -q --force --frame-path "$FRAMEWORK_DIR" --match-original "$FILE" -o "$OUT"
 }
 
 
@@ -410,7 +412,7 @@ RECOMPILE() {
     local ext="${org_file_name##*.}"
     local built_file="$RECOMPILE_DIR/${name}.$ext"
 
-    java -jar "$APKTOOL" b "$DECOMPILED_DIR" --copy-original --frame-path "$FRAMEWORK_DIR" -o "$built_file"
+    java -jar "$APKTOOL" b -q "$DECOMPILED_DIR" --copy-original --frame-path "$FRAMEWORK_DIR" -o "$built_file"
     rm -rf "$DECOMPILED_DIR"
 
 	# Zipalign

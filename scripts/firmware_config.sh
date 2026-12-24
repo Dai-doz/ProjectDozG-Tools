@@ -20,7 +20,7 @@ INSTALL_FRAMEWORK() {
         return 0
     fi
 
-    java -jar "$APKTOOL" install-framework "$framework_apk"
+    java -jar "$APKTOOL" install-framework -q "$framework_apk"
 }
 
 APPLY_STOCK_CONFIG() {

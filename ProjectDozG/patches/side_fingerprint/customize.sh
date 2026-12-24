@@ -80,7 +80,7 @@ PATCH_SIDE_FINGERPRINT() {
     # Without an installed 1.apk, apktool extracts its built-in framework into
     # --frame-path. That mismatches stock resources and makes aapt2 reject
     # private framework references when SystemUI is rebuilt.
-    java -jar "$APKTOOL" if -p "$APKTOOL_FW_DIR" "$FRAMEWORK_RES" >/dev/null || {
+    java -jar "$APKTOOL" if -q -p "$APKTOOL_FW_DIR" "$FRAMEWORK_RES" >/dev/null || {
         echo "! Failed to install stock framework for side fingerprint mapping."
         return 1
     }
