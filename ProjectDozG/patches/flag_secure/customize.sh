@@ -2,6 +2,21 @@
 
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/scripts/lib/common.sh"
 
+IS_FLAG_SECURE_SUPPORTED() {
+    local EXTRACTED_FIRM_DIR="$1"
+    local SDK_FULL
+
+    SDK_FULL="$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.version.sdk_full")"
+    case "$SDK_FULL" in
+        36.1|37|37.*)
+            echo "- Flag secure bypass is handled by the Settings patch on SDK '${SDK_FULL}'. Skipping."
+            return 1
+            ;;
+    esac
+
+    return 0
+}
+
 PATCH_FLAG_SECURE() {
 	echo " "
 
@@ -10,6 +25,9 @@ PATCH_FLAG_SECURE() {
         return 1
     fi
     SHOW_MODULE_PROP patches flag_secure
+
+    local EXTRACTED_FIRM_DIR="$1"
+    IS_FLAG_SECURE_SUPPORTED "$EXTRACTED_FIRM_DIR" || return 0
 
 	# https://github.com/ShaDisNX255/NcX_Stock/commit/c2cc85818df4fe040b4f89ca8f9b78e939b211b4
     # https://forum.xda-developers.com/t/mods-samsung-not-android-mods-collection-exynos.3772017/post-86811691
@@ -51,7 +69,6 @@ PATCH_FLAG_SECURE() {
 
 	echo -e "Patching flag secure."
 
-    local EXTRACTED_FIRM_DIR="$1"
 	local WORK_DIR="$2"
 
 	if [ ! -d "$WORK_DIR" ]; then
