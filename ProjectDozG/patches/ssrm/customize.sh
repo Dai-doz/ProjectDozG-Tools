@@ -10,6 +10,16 @@ _PATCH_SSRM_WARNING() {
         return 0
     fi
 
+    local SDK_FULL
+    SDK_FULL="$(GET_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.version.sdk_full")"
+    case "$SDK_FULL" in
+        37|37.*) ;;
+        *)
+            echo "- SSRM warning patch only targets SDK 37.x (found: '${SDK_FULL:-unset}'). Using legacy SSRM method only."
+            return 0
+            ;;
+    esac
+
     local SDHMS_APK="${EXTRACTED_FIRM_DIR}/system/system/priv-app/SamsungDeviceHealthManagerService/SamsungDeviceHealthManagerService.apk"
     if [ ! -f "$SDHMS_APK" ]; then
         SDHMS_APK="$(find "${EXTRACTED_FIRM_DIR}/system" -type f -name 'SamsungDeviceHealthManagerService.apk' 2>/dev/null | sed -n '1p')"
