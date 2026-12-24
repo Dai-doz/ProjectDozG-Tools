@@ -46,10 +46,10 @@ APPLY_CUSTOM_FEATURES() {
         mkdir -p "${EXTRACTED_FIRM_DIR}/system/system/etc/security"
         mkdir -p "${EXTRACTED_FIRM_DIR}/system/system/etc/init/hw"
         cp -rfa "${QT_DIR}/OTA/system/." "${EXTRACTED_FIRM_DIR}/system/system/"
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "lineage.updater.uri" "https://raw.githubusercontent.com/Dai-doz/Suantum-Qex/UG-Suantum-Qex/platform/${STOCK_DEVICE}/${STOCK_DEVICE}.json"
+        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "lineage.updater.uri" "https://raw.githubusercontent.com/Dai-doz/Suantum-Qex/UG-Suantum-Qex/platform/${STOCK_DEVICE}/ota/${STOCK_DEVICE}.json"
         BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.lineage.device" "${STOCK_DEVICE}"
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.lineage.build.version" "3.5.3"
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.lineage.releasetype" "Official"
+        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.lineage.build.version" "Action-tools"
+        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.lineage.releasetype" "Unavailable"
 
         echo -e "- Check date and sign into LineageOS OTA Updater..."
         # Synchronize build date and UTC timestamp for OTA updater and system info
