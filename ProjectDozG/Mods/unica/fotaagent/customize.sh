@@ -54,8 +54,8 @@
 #   relative to the manifest URL. The package URL inside the descriptor can
 #   be on any host and may redirect. Packages over the GitHub release asset
 #   limit (under 2 GiB) are published in parts (see PartProxy).
-#   scripts/fota_release.py writes the descriptors, parts and manifest from
-#   the build zips and uploads them to a release.
+#   release.sh writes the descriptors, parts and manifest from the build zip
+#   and uploads them to the GitHub release.
 #
 # Update server requirements (download descriptor, OMA DD 1.0):
 #   - type application/octet-stream, and the package must be served with the
@@ -100,11 +100,22 @@ LOG_STEP_IN "- Applying the ROM updater to FotaAgent"
 RUN_UNICA_PYTHON "system" "system/priv-app/FotaAgent/FotaAgent.apk" "$MODPATH/patch_fotaagent.py"
 LOG_STEP_OUT
 
+OTA_CODENAME="${TARGET_CODENAME:-}"
+[ -n "$OTA_CODENAME" ] || OTA_CODENAME="$(GET_PROP "system" "ro.product.device")"
+[ -n "$OTA_CODENAME" ] || OTA_CODENAME="$(GET_PROP "system" "ro.product.vendor.device")"
+[ -n "$OTA_CODENAME" ] || OTA_CODENAME="$(GET_PROP "system" "ro.product.system.device")"
+[ -n "$OTA_CODENAME" ] || OTA_CODENAME="$(GET_PROP "product" "ro.product.device")"
+[ -n "$OTA_CODENAME" ] || OTA_CODENAME="$STOCK_DEVICE"
+
 # Where UpdateChecker looks for ROM updates. Override with
 # ROM_OTA_MANIFEST_URL; an empty value disables update checks.
-ROM_OTA_MANIFEST_URL="${ROM_OTA_MANIFEST_URL-https://github.com/At30c/ShitStockModOrSomething/releases/latest/download/ota-$TARGET_CODENAME.json}"
+ROM_OTA_MANIFEST_URL="${ROM_OTA_MANIFEST_URL-https://github.com/${GITHUB_REPOSITORY:-Dai-doz/ProjectDozG-Tools}/releases/latest/download/ota-${OTA_CODENAME}.json}"
 LOG "- Update manifest: ${ROM_OTA_MANIFEST_URL:-(disabled)}"
+SET_PROP "system" "ro.unica.device" "$OTA_CODENAME"
 SET_PROP "system" "ro.unica.ota.manifest" "$ROM_OTA_MANIFEST_URL"
-if ! grep -q "^ro.unica.ota.manifest " "$WORK_DIR/system/system/etc/selinux/plat_property_contexts"; then
-    echo "ro.unica.ota.manifest u:object_r:build_prop:s0 exact string" >> "$WORK_DIR/system/system/etc/selinux/plat_property_contexts"
-fi
+for OTA_PROP in ro.unica.device ro.unica.timestamp ro.unica.ota.manifest; do
+    if ! grep -q "^${OTA_PROP} " "$WORK_DIR/system/system/etc/selinux/plat_property_contexts"; then
+        echo "${OTA_PROP} u:object_r:build_prop:s0 exact string" >> "$WORK_DIR/system/system/etc/selinux/plat_property_contexts"
+    fi
+done
+unset OTA_PROP

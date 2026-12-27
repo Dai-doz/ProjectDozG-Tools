@@ -292,12 +292,18 @@ MAKE_FLASHABLE_ZIP() {
     local ZIP="$3"
     local ZIP_NAME="$(basename "$ZIP")"
 
+    local STAGE="${WORK_DIR:-${QT_DIR}/WORK}/zip_stage"
+    local SIGNED_ZIP="${ZIP}.signed.tmp"
+    local SIGNAPK_JAR="${QT_DIR}/external-bin/signapk/signapk.jar"
+    local SIGNAPK_BIN="${QT_DIR}/external-bin/signapk/signapk"
+    local CERT_PEM="${QT_DIR}/security/aosp_testkey.x509.pem"
+    local KEY_PK8="${QT_DIR}/security/aosp_testkey.pk8"
+
     if [ ! -d "$INSTALLER_DIR/META-INF" ]; then
         echo "- ERROR: no installer found at $INSTALLER_DIR (expected $INSTALLER_DIR/META-INF/...)"
         return 1
     fi
 
-    local STAGE="${WORK_DIR:-${QT_DIR}/WORK}/zip_stage"
     rm -rf "$STAGE"
     mkdir -p "$STAGE"
 
@@ -312,6 +318,37 @@ MAKE_FLASHABLE_ZIP() {
     (cd "$STAGE" && 7z a -tzip -mx=5 "$ZIP" ./*) || { echo "- Failed to create zip"; return 1; }
 
     rm -rf "$STAGE"
+
+    if [ "$ENABLE_OTA" != "True" ] && [ "$ENABLE_OTA" != "true" ]; then
+        return 0
+    fi
+
+    if [ ! -f "$CERT_PEM" ] || [ ! -f "$KEY_PK8" ]; then
+        echo "- ERROR: OTA signing keys not found (${CERT_PEM} / ${KEY_PK8})"
+        rm -f "$ZIP"
+        return 1
+    fi
+
+    echo "- Signing flashable zip: $ZIP_NAME"
+    if [ -f "$SIGNAPK_BIN" ]; then
+        chmod +x "$SIGNAPK_BIN" 2>/dev/null
+        "$SIGNAPK_BIN" -w "$CERT_PEM" "$KEY_PK8" "$ZIP" "$SIGNED_ZIP" || {
+            echo "- Failed to sign zip"
+            rm -f "$SIGNED_ZIP"
+            return 1
+        }
+    elif [ -f "$SIGNAPK_JAR" ]; then
+        java -jar "$SIGNAPK_JAR" -w "$CERT_PEM" "$KEY_PK8" "$ZIP" "$SIGNED_ZIP" || {
+            echo "- Failed to sign zip"
+            rm -f "$SIGNED_ZIP"
+            return 1
+        }
+    else
+        echo "- ERROR: signapk not found at $SIGNAPK_BIN or $SIGNAPK_JAR"
+        rm -f "$ZIP"
+        return 1
+    fi
+    mv -f "$SIGNED_ZIP" "$ZIP"
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then

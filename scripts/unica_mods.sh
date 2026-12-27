@@ -95,13 +95,11 @@ APPLY_UNICA_MODS() {
 
     local REQUESTED="$*"
     [ -n "$REQUESTED" ] || REQUESTED="${UNICA_MODS:-}"
-    if [ -z "$REQUESTED" ]; then
-        echo "- No UN1CA mods requested."
-        return 0
-    fi
 
     local -a MODS=()
-    read -r -a MODS <<< "${REQUESTED//,/ }"
+    if [ -n "$REQUESTED" ]; then
+        read -r -a MODS <<< "${REQUESTED//,/ }"
+    fi
 
     local -a SELECTED=()
     local MOD
@@ -112,14 +110,27 @@ APPLY_UNICA_MODS() {
                 break
                 ;;
             none|NONE)
-                echo "- No UN1CA mods requested."
-                return 0
+                SELECTED=()
+                break
                 ;;
             *)
                 SELECTED+=("$MOD")
                 ;;
         esac
     done
+
+    if [ "$(_UNICA_FEATURE_BOOL "${ENABLE_OTA:-false}")" = "true" ]; then
+        local HAS_FOTA=false
+        for MOD in "${SELECTED[@]}"; do
+            [ "$MOD" = "fotaagent" ] && HAS_FOTA=true
+        done
+        $HAS_FOTA || SELECTED+=("fotaagent")
+    fi
+
+    if [ "${#SELECTED[@]}" -eq 0 ]; then
+        echo "- No UN1CA mods requested."
+        return 0
+    fi
 
     local MOD_WORK="${WORK_DIR:-$QT_DIR/WORK}/unica_mods"
 

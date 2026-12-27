@@ -34,38 +34,20 @@ APPLY_CUSTOM_FEATURES() {
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.surface_flinger.protected_contents" "true"
 	BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "ro.product.locale" "en-US"
 
-    if [ -d "${QT_DIR}/OTA/system" ]; then
-        echo -e "Patch FOTA update switch to LOS init "
-        echo -e "Authors: tui2019 / Dai-doz / LineageOS contributors"
-        echo -e "Processing..."
-        echo -e "- Integrating LineageOS OTA Updater and Keystore..."
-        mkdir -p "${EXTRACTED_FIRM_DIR}/system/system/priv-app/Updater"
-        mkdir -p "${EXTRACTED_FIRM_DIR}/system/system/priv-app/com.wssyncmldm"
-        mkdir -p "${EXTRACTED_FIRM_DIR}/system/system/etc/permissions"
-        mkdir -p "${EXTRACTED_FIRM_DIR}/system/system/etc/sysconfig"
-        mkdir -p "${EXTRACTED_FIRM_DIR}/system/system/etc/security"
-        mkdir -p "${EXTRACTED_FIRM_DIR}/system/system/etc/init/hw"
-        cp -rfa "${QT_DIR}/OTA/system/." "${EXTRACTED_FIRM_DIR}/system/system/"
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "lineage.updater.uri" "https://raw.githubusercontent.com/Dai-doz/Suantum-Qex/UG-Suantum-Qex/platform/${STOCK_DEVICE}/ota/${STOCK_DEVICE}.json"
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.lineage.device" "${STOCK_DEVICE}"
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.lineage.build.version" "Action-tools"
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.lineage.releasetype" "Unavailable"
-
-        echo -e "- Check date and sign into LineageOS OTA Updater..."
-        # Synchronize build date and UTC timestamp for OTA updater and system info
-        local BUILD_UTC="${BUILD_DATETIME_UTC:-$(date +%s)}"
-        local BUILD_DATE="$(date)"
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.date.utc" "$BUILD_UTC"
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.date" "$BUILD_DATE"
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.system.build.date.utc" "$BUILD_UTC"
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.system.build.date" "$BUILD_DATE"
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system_ext" "ro.system_ext.build.date.utc" "$BUILD_UTC" 2>/dev/null || true
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "system_ext" "ro.system_ext.build.date" "$BUILD_DATE" 2>/dev/null || true
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "ro.product.build.date.utc" "$BUILD_UTC" 2>/dev/null || true
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "ro.product.build.date" "$BUILD_DATE" 2>/dev/null || true
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "ro.build.date.utc" "$BUILD_UTC" 2>/dev/null || true
-        BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "ro.build.date" "$BUILD_DATE" 2>/dev/null || true
-    fi
+    echo -e "- Synchronizing build date."
+    local BUILD_UTC="${BUILD_DATETIME_UTC:-$(date +%s)}"
+    local BUILD_DATE="$(date)"
+    BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.date.utc" "$BUILD_UTC"
+    BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.build.date" "$BUILD_DATE"
+    BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.system.build.date.utc" "$BUILD_UTC"
+    BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.system.build.date" "$BUILD_DATE"
+    BUILD_PROP "$EXTRACTED_FIRM_DIR" "system" "ro.unica.timestamp" "$BUILD_UTC"
+    BUILD_PROP "$EXTRACTED_FIRM_DIR" "system_ext" "ro.system_ext.build.date.utc" "$BUILD_UTC" 2>/dev/null || true
+    BUILD_PROP "$EXTRACTED_FIRM_DIR" "system_ext" "ro.system_ext.build.date" "$BUILD_DATE" 2>/dev/null || true
+    BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "ro.product.build.date.utc" "$BUILD_UTC" 2>/dev/null || true
+    BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "ro.product.build.date" "$BUILD_DATE" 2>/dev/null || true
+    BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "ro.build.date.utc" "$BUILD_UTC" 2>/dev/null || true
+    BUILD_PROP "$EXTRACTED_FIRM_DIR" "product" "ro.build.date" "$BUILD_DATE" 2>/dev/null || true
 
     # Apply custom floating feature.
 	APPLY_CUSTOM_FLOATING_FEATURE "$EXTRACTED_FIRM_DIR"

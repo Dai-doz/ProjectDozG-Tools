@@ -37,6 +37,11 @@ ui_print "[                                                  ]"
 ui_print "[--------------------------------------------------]"
 ui_print " "
 
+# FotaAgent writes FOTA before rebooting; keep it failed until flashing succeeds.
+if [ -f /cache/fota/fota.status ]; then
+    echo "FAIL" > /cache/fota/fota.status
+fi
+
 # =================================================
 # 1. SUPER
 # =================================================
@@ -44,6 +49,9 @@ ui_print "[1/1] Flashing ProjectDozG..."
 update_zip -tmp /sdcard super.img $(find_block super)
 if [ $? -eq 0 ]; then
 	ui_print " Succeed "
+	if [ -f /cache/fota/fota.status ]; then
+		echo "DONE" > /cache/fota/fota.status
+	fi
 else
 	ui_print " Fail! "
 fi

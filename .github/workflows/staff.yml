@@ -55,6 +55,15 @@ on:
           - "False"
         default: "True"
 
+      ENABLE_OTA:
+        description: "Enable built-in ROM OTA updater (FotaAgent)"
+        required: true
+        type: choice
+        options:
+          - "True"
+          - "False"
+        default: "False"
+
 jobs:
   build:
     name: Start ProjectDozG Tools
@@ -84,6 +93,7 @@ jobs:
           echo "USE_UI_8_TETHERING_APEX=${{ inputs.USE_UI_8_TETHERING_APEX }}" | tee -a "$GITHUB_ENV"
           echo "UNICA_MODS=${{ inputs.UNICA_MODS }}" | tee -a "$GITHUB_ENV"
           echo "PATCH_SIDE_FINGERPRINT=${{ inputs.PATCH_SIDE_FINGERPRINT }}" | tee -a "$GITHUB_ENV"
+          echo "ENABLE_OTA=${{ inputs.ENABLE_OTA }}" | tee -a "$GITHUB_ENV"
 
           echo "OUTPUT_FILESYSTEM=erofs" | tee -a "$GITHUB_ENV"
 
@@ -353,4 +363,8 @@ jobs:
           export SDK_VERSION=$(GET_PROP "$FIRM_DIR" "system" "ro.system.build.version.sdk")
           export SECURITY_PATCH=$(GET_PROP "$FIRM_DIR" "system" "ro.build.version.security_patch")
           export CPU_ABILIST=$(GET_PROP "$FIRM_DIR" "system" "ro.system.product.cpu.abilist")
+          export ENABLE_OTA
+          export OTA_DEVICE=$(GET_PROP "$FIRM_DIR" "system" "ro.unica.device")
+          export OTA_TIMESTAMP=$(GET_PROP "$FIRM_DIR" "system" "ro.unica.timestamp")
+          export OTA_MANIFEST_URL=$(GET_PROP "$FIRM_DIR" "system" "ro.unica.ota.manifest")
           bash release.sh

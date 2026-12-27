@@ -55,6 +55,15 @@ on:
           - "False"
         default: "False"
 
+      ENABLE_OTA:
+        description: "Enable built-in ROM OTA updater (FotaAgent)"
+        required: true
+        type: choice
+        options:
+          - "True"
+          - "False"
+        default: "False"
+
 jobs:
   build:
     name: Start ProjectDozG Tools
@@ -84,6 +93,7 @@ jobs:
           echo "USE_UI_8_TETHERING_APEX=${{ inputs.USE_UI_8_TETHERING_APEX }}" | tee -a "$GITHUB_ENV"
           echo "UNICA_MODS=${{ inputs.UNICA_MODS }}" | tee -a "$GITHUB_ENV"
           echo "PATCH_SIDE_FINGERPRINT=${{ inputs.PATCH_SIDE_FINGERPRINT }}" | tee -a "$GITHUB_ENV"
+          echo "ENABLE_OTA=${{ inputs.ENABLE_OTA }}" | tee -a "$GITHUB_ENV"
 
           echo "OUTPUT_FILESYSTEM=erofs" | tee -a "$GITHUB_ENV"
 
@@ -291,9 +301,14 @@ jobs:
           B_V="$(grep -m1 '^ro.system.build.version.incremental=' "$FIRM_DIR/system/system/build.prop" | cut -d= -f2 | tr -d '\r')"
           BUILD_PROP "$FIRM_DIR" "system" "ro.build.display.id" "ProjectDozG Tool+ Paradigm                                                  ${B_ID} ${B_V}"
           BUILD_PROP "$FIRM_DIR" "product" "ro.build.display.id" "ProjectDozG Tool+ Paradigm                                                  ${B_ID} ${B_V}"
+          OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "system" "ro.product.device")"
+          [ -n "$OTA_DEVICE" ] || OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "system" "ro.product.vendor.device")"
+          [ -n "$OTA_DEVICE" ] || OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "system" "ro.product.system.device")"
+          [ -n "$OTA_DEVICE" ] || OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "product" "ro.product.device")"
+          [ -n "$OTA_DEVICE" ] || OTA_DEVICE="$STOCK_DEVICE"
           BUILD_PROP "$FIRM_DIR" "system" "ro.unica.version" "Action-tools"
           BUILD_PROP "$FIRM_DIR" "system" "ro.unica.codename" "Paradigm"
-          BUILD_PROP "$FIRM_DIR" "system" "ro.unica.device" ""
+          BUILD_PROP "$FIRM_DIR" "system" "ro.unica.device" "$OTA_DEVICE"
           BUILD_PROP "$FIRM_DIR" "system" "ro.product.device" "m3q"
           BUILD_PROP "$FIRM_DIR" "system" "persist.bluetooth.a2dp_offload.disabled" "true"
           BUILD_PROP "$FIRM_DIR" "system" "persist.sys.unica.vulkan" "false"
@@ -360,4 +375,8 @@ jobs:
           export SDK_VERSION=$(GET_PROP "$FIRM_DIR" "system" "ro.system.build.version.sdk")
           export SECURITY_PATCH=$(GET_PROP "$FIRM_DIR" "system" "ro.build.version.security_patch")
           export CPU_ABILIST=$(GET_PROP "$FIRM_DIR" "system" "ro.system.product.cpu.abilist")
+          export ENABLE_OTA
+          export OTA_DEVICE=$(GET_PROP "$FIRM_DIR" "system" "ro.unica.device")
+          export OTA_TIMESTAMP=$(GET_PROP "$FIRM_DIR" "system" "ro.unica.timestamp")
+          export OTA_MANIFEST_URL=$(GET_PROP "$FIRM_DIR" "system" "ro.unica.ota.manifest")
           bash release.sh

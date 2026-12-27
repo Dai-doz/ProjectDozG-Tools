@@ -1,7 +1,7 @@
 #!/bin/bash
 
 if [ "$#" -lt 4 ]; then
-    echo "Usage: $0 <STOCK_DEVICE> <TARGET_DEVICE> <USE_UI_8_TETHERING_APEX> <OUTPUT_FILESYSTEM>"
+    echo "Usage: $0 <STOCK_DEVICE> <TARGET_DEVICE> <USE_UI_8_TETHERING_APEX> <OUTPUT_FILESYSTEM> [ENABLE_OTA]"
     exit 1
 fi
 
@@ -10,6 +10,7 @@ export STOCK_DEVICE="$1"
 export TARGET_DEVICE="$2"
 export USE_UI_8_TETHERING_APEX="$3"
 export OUTPUT_FILESYSTEM="$4"
+export ENABLE_OTA="${5:-${ENABLE_OTA:-False}}"
 export UNICA_MODS="${UNICA_MODS:-none}"
 
 # Directories
@@ -65,9 +66,15 @@ BUILD_PROP "$FIRM_DIR" "product" "ro.build.display.id" "ProjectDozG Tool+ Paradi
 
 APPLY_UNICA_MODS "$FIRM_DIR" || exit 1
 
+OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "system" "ro.product.device")"
+[ -n "$OTA_DEVICE" ] || OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "system" "ro.product.vendor.device")"
+[ -n "$OTA_DEVICE" ] || OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "system" "ro.product.system.device")"
+[ -n "$OTA_DEVICE" ] || OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "product" "ro.product.device")"
+[ -n "$OTA_DEVICE" ] || OTA_DEVICE="$STOCK_DEVICE"
+
 BUILD_PROP "$FIRM_DIR" "system" "ro.unica.version" "Action-tools"
 BUILD_PROP "$FIRM_DIR" "system" "ro.unica.codename" "Paradigm"
-BUILD_PROP "$FIRM_DIR" "system" "ro.unica.device" ""
+BUILD_PROP "$FIRM_DIR" "system" "ro.unica.device" "$OTA_DEVICE"
 BUILD_PROP "$FIRM_DIR" "system" "ro.product.device" "m3q"
 BUILD_PROP "$FIRM_DIR" "system" "persist.bluetooth.a2dp_offload.disabled" "true"
 BUILD_PROP "$FIRM_DIR" "system" "persist.sys.unica.vulkan" "false"
