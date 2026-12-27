@@ -364,7 +364,7 @@ jobs:
           export SECURITY_PATCH=$(GET_PROP "$FIRM_DIR" "system" "ro.build.version.security_patch")
           export CPU_ABILIST=$(GET_PROP "$FIRM_DIR" "system" "ro.system.product.cpu.abilist")
           export ENABLE_OTA
-          export OTA_DEVICE=$(GET_PROP "$FIRM_DIR" "system" "ro.unica.device")
-          export OTA_TIMESTAMP=$(GET_PROP "$FIRM_DIR" "system" "ro.unica.timestamp")
-          export OTA_MANIFEST_URL=$(GET_PROP "$FIRM_DIR" "system" "ro.unica.ota.manifest")
+          export OTA_DEVICE=$(GET_PROP "$FIRM_DIR" "system" "ro.unica.device" || true)
+          export OTA_TIMESTAMP=$(GET_PROP "$FIRM_DIR" "system" "ro.unica.timestamp" || true)
+          export OTA_MANIFEST_URL=$(GET_PROP "$FIRM_DIR" "system" "ro.unica.ota.manifest" || true)
           bash release.sh

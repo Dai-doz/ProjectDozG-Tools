@@ -66,10 +66,10 @@ BUILD_PROP "$FIRM_DIR" "product" "ro.build.display.id" "ProjectDozG Tool+ Paradi
 
 APPLY_UNICA_MODS "$FIRM_DIR" || exit 1
 
-OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "system" "ro.product.device")"
-[ -n "$OTA_DEVICE" ] || OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "system" "ro.product.vendor.device")"
-[ -n "$OTA_DEVICE" ] || OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "system" "ro.product.system.device")"
-[ -n "$OTA_DEVICE" ] || OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "product" "ro.product.device")"
+OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "system" "ro.product.device" || true)"
+[ -n "$OTA_DEVICE" ] || OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "system" "ro.product.vendor.device" || true)"
+[ -n "$OTA_DEVICE" ] || OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "system" "ro.product.system.device" || true)"
+[ -n "$OTA_DEVICE" ] || OTA_DEVICE="$(GET_PROP "$FIRM_DIR" "product" "ro.product.device" || true)"
 [ -n "$OTA_DEVICE" ] || OTA_DEVICE="$STOCK_DEVICE"
 
 BUILD_PROP "$FIRM_DIR" "system" "ro.unica.version" "Action-tools"
