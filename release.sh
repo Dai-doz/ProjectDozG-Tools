@@ -96,56 +96,58 @@ else
   echo "GIT_TOKEN not found. Skipping release."
 fi
 
+OTA_PLATFORM_PATH=""
 if [ -n "$RELEASE_ID" ]; then
   if [ "$ENABLE_OTA" = "True" ] || [ "$ENABLE_OTA" = "true" ]; then
-    case "${OTA_MANIFEST_URL:-}" in
-      "https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/ota-"*.json)
-        [ -n "$OTA_DEVICE" ] || { echo "OTA_DEVICE is empty" >&2; exit 1; }
-        [ -n "$OTA_TIMESTAMP" ] || { echo "OTA_TIMESTAMP is empty" >&2; exit 1; }
+    if [ -z "${OTA_MANIFEST_URL:-}" ]; then
+      echo "OTA manifest URL is empty; skipping OTA upload."
+    elif [ -n "${OTA_DEVICE:-}" ] && [ "$OTA_MANIFEST_URL" = "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/platform/${OTA_DEVICE}/ota/${OTA_DEVICE}.json" ]; then
+      [ -n "$OTA_TIMESTAMP" ] || { echo "OTA_TIMESTAMP is empty" >&2; exit 1; }
+      OTA_PLATFORM_PATH="platform/${OTA_DEVICE}/ota/${OTA_DEVICE}.json"
 
-        OTA_SAFE_DEVICE="$(printf '%s' "$OTA_DEVICE" | tr -c 'A-Za-z0-9._-' '_')"
-        OTA_SAFE_VERSION="$(printf '%s' "${BUILD_VERSION:-build}" | tr -c 'A-Za-z0-9._-' '_')"
-        OTA_PREFIX="${OTA_SAFE_DEVICE}_${OTA_SAFE_VERSION}"
-        OTA_DIR="$(mktemp -d)"
-        OTA_DD_NAME="dd-${OTA_PREFIX}.xml"
-        OTA_MANIFEST_NAME="${OTA_MANIFEST_URL##*/}"
+      OTA_SAFE_DEVICE="$(printf '%s' "$OTA_DEVICE" | tr -c 'A-Za-z0-9._-' '_')"
+      OTA_SAFE_VERSION="$(printf '%s' "${BUILD_VERSION:-build}" | tr -c 'A-Za-z0-9._-' '_')"
+      OTA_PREFIX="${OTA_SAFE_DEVICE}_${OTA_SAFE_VERSION}"
+      OTA_DIR="$(mktemp -d)"
+      OTA_DD_NAME="dd-${OTA_PREFIX}.xml"
+      OTA_MANIFEST_PATH="$OTA_DIR/manifest.json"
 
-        echo "Preparing OTA assets..."
-        split -b 2000M -d -a 3 "$ZIP_PATH" "$OTA_DIR/part."
-        PART_INDEX=1
-        for PART in "$OTA_DIR/part."*; do
-          [ -f "$PART" ] || continue
-          mv "$PART" "$OTA_DIR/${OTA_PREFIX}.zip.$(printf '%03d' "$PART_INDEX")"
-          PART_INDEX=$((PART_INDEX + 1))
-        done
+      echo "Preparing OTA assets..."
+      split -b 2000M -d -a 3 "$ZIP_PATH" "$OTA_DIR/part."
+      PART_INDEX=1
+      for PART in "$OTA_DIR/part."*; do
+        [ -f "$PART" ] || continue
+        mv "$PART" "$OTA_DIR/${OTA_PREFIX}.zip.$(printf '%03d' "$PART_INDEX")"
+        PART_INDEX=$((PART_INDEX + 1))
+      done
 
-        : > "$OTA_DIR/parts.txt"
-        for PART in "$OTA_DIR/${OTA_PREFIX}.zip."*; do
-          [ -f "$PART" ] || continue
-          PART_NAME="$(basename "$PART")"
-          PART_SIZE="$(stat -c '%s' "$PART")"
-          echo "Uploading OTA part ${PART_NAME} (${PART_SIZE} bytes)..."
-          ASSET_ID=$(upload_release_asset "$PART" "$PART_NAME" "application/octet-stream")
-          if [ -z "$ASSET_ID" ]; then
-            echo "Failed to upload OTA part: $PART_NAME" >&2
-            exit 1
-          fi
-          printf '%s %s\n' "$PART_NAME" "$PART_SIZE" >> "$OTA_DIR/parts.txt"
-        done
-        OTA_FIRST_PART="$(head -n 1 "$OTA_DIR/parts.txt" | cut -d' ' -f1)"
+      : > "$OTA_DIR/parts.txt"
+      for PART in "$OTA_DIR/${OTA_PREFIX}.zip."*; do
+        [ -f "$PART" ] || continue
+        PART_NAME="$(basename "$PART")"
+        PART_SIZE="$(stat -c '%s' "$PART")"
+        echo "Uploading OTA part ${PART_NAME} (${PART_SIZE} bytes)..."
+        ASSET_ID=$(upload_release_asset "$PART" "$PART_NAME" "application/octet-stream")
+        if [ -z "$ASSET_ID" ]; then
+          echo "Failed to upload OTA part: $PART_NAME" >&2
+          exit 1
+        fi
+        printf '%s %s\n' "$PART_NAME" "$PART_SIZE" >> "$OTA_DIR/parts.txt"
+      done
+      OTA_FIRST_PART="$(head -n 1 "$OTA_DIR/parts.txt" | cut -d' ' -f1)"
 
-        OTA_DEVICE="$OTA_DEVICE" \
-        OTA_VERSION="${BUILD_VERSION:-}" \
-        OTA_TIMESTAMP="$OTA_TIMESTAMP" \
-        OTA_ZIP_BYTES="$FILE_BYTES" \
-        OTA_MD5="$MD5_SUM" \
-        OTA_DD_NAME="$OTA_DD_NAME" \
-        OTA_RELEASE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG_NAME}" \
-        OTA_FIRST_PART="$OTA_FIRST_PART" \
-        OTA_PARTS_FILE="$OTA_DIR/parts.txt" \
-        OTA_DD_PATH="$OTA_DIR/$OTA_DD_NAME" \
-        OTA_MANIFEST_PATH="$OTA_DIR/$OTA_MANIFEST_NAME" \
-        python3 - <<'PY'
+      OTA_DEVICE="$OTA_DEVICE" \
+      OTA_VERSION="${BUILD_VERSION:-}" \
+      OTA_TIMESTAMP="$OTA_TIMESTAMP" \
+      OTA_ZIP_BYTES="$FILE_BYTES" \
+      OTA_MD5="$MD5_SUM" \
+      OTA_DD_NAME="$OTA_DD_NAME" \
+      OTA_RELEASE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG_NAME}" \
+      OTA_FIRST_PART="$OTA_FIRST_PART" \
+      OTA_PARTS_FILE="$OTA_DIR/parts.txt" \
+      OTA_DD_PATH="$OTA_DIR/$OTA_DD_NAME" \
+      OTA_MANIFEST_PATH="$OTA_MANIFEST_PATH" \
+      python3 - <<'PY'
 import json
 import os
 from xml.sax.saxutils import escape
@@ -190,27 +192,15 @@ with open(os.environ["OTA_MANIFEST_PATH"], "w", encoding="utf-8") as f:
     f.write("\n")
 PY
 
-        echo "Uploading OTA descriptor ${OTA_DD_NAME}..."
-        ASSET_ID=$(upload_release_asset "$OTA_DIR/$OTA_DD_NAME" "$OTA_DD_NAME" "application/octet-stream")
-        if [ -z "$ASSET_ID" ]; then
-          echo "Failed to upload OTA descriptor" >&2
-          exit 1
-        fi
-
-        echo "Uploading OTA manifest ${OTA_MANIFEST_NAME}..."
-        ASSET_ID=$(upload_release_asset "$OTA_DIR/$OTA_MANIFEST_NAME" "$OTA_MANIFEST_NAME" "application/octet-stream")
-        if [ -z "$ASSET_ID" ]; then
-          echo "Failed to upload OTA manifest" >&2
-          exit 1
-        fi
-        ;;
-      "")
-        echo "OTA manifest URL is empty; skipping OTA upload."
-        ;;
-      *)
-        echo "OTA manifest URL is external; skipping OTA upload."
-        ;;
-    esac
+      echo "Uploading OTA descriptor ${OTA_DD_NAME}..."
+      ASSET_ID=$(upload_release_asset "$OTA_DIR/$OTA_DD_NAME" "$OTA_DD_NAME" "application/octet-stream")
+      if [ -z "$ASSET_ID" ]; then
+        echo "Failed to upload OTA descriptor" >&2
+        exit 1
+      fi
+    else
+      echo "OTA manifest URL is external; skipping OTA upload."
+    fi
   fi
 
   echo "Publishing GitHub release..."
@@ -219,4 +209,55 @@ PY
     -H "Authorization: token $GIT_TOKEN" \
     -H "Content-Type: application/json" \
     -d '{"draft": false}' > /dev/null
+
+  if [ -n "$OTA_PLATFORM_PATH" ]; then
+    echo "Updating OTA manifest ${OTA_PLATFORM_PATH}..."
+    OTA_CONTENT_URL="https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/${OTA_PLATFORM_PATH}"
+    HTTP_CODE=$(curl -sS -o "$OTA_DIR/contents.json" -w '%{http_code}' \
+      -H "Authorization: token $GIT_TOKEN" \
+      "${OTA_CONTENT_URL}?ref=main")
+    CURRENT_SHA=""
+    if [ "$HTTP_CODE" = "200" ]; then
+      CURRENT_SHA="$(jq -r '.sha // empty' "$OTA_DIR/contents.json")"
+    elif [ "$HTTP_CODE" != "404" ]; then
+      echo "Failed to read ${OTA_PLATFORM_PATH} (HTTP ${HTTP_CODE})" >&2
+      cat "$OTA_DIR/contents.json" >&2
+      exit 1
+    fi
+
+    OTA_MANIFEST_PATH="$OTA_MANIFEST_PATH" \
+    OTA_SHA="$CURRENT_SHA" \
+    OTA_MESSAGE="ota: update ${OTA_DEVICE} manifest for ${BUILD_VERSION:-$TAG_NAME}" \
+    python3 - "$OTA_DIR/update.json" <<'PY'
+import base64
+import json
+import os
+import sys
+
+with open(os.environ["OTA_MANIFEST_PATH"], "rb") as f:
+    content = base64.b64encode(f.read()).decode("ascii")
+payload = {
+    "message": os.environ["OTA_MESSAGE"],
+    "content": content,
+    "branch": "main",
+}
+sha = os.environ.get("OTA_SHA", "")
+if sha:
+    payload["sha"] = sha
+with open(sys.argv[1], "w", encoding="utf-8") as f:
+    json.dump(payload, f)
+PY
+
+    HTTP_CODE=$(curl -sS -o "$OTA_DIR/update-response.json" -w '%{http_code}' -X PUT \
+      "$OTA_CONTENT_URL" \
+      -H "Authorization: token $GIT_TOKEN" \
+      -H "Content-Type: application/json" \
+      --data-binary @"$OTA_DIR/update.json")
+    if [ "$HTTP_CODE" != "200" ] && [ "$HTTP_CODE" != "201" ]; then
+      echo "Failed to update ${OTA_PLATFORM_PATH} (HTTP ${HTTP_CODE})" >&2
+      cat "$OTA_DIR/update-response.json" >&2
+      exit 1
+    fi
+    echo "Updated ${OTA_PLATFORM_PATH}."
+  fi
 fi

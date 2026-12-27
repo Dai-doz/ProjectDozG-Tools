@@ -54,8 +54,8 @@
 #   relative to the manifest URL. The package URL inside the descriptor can
 #   be on any host and may redirect. Packages over the GitHub release asset
 #   limit (under 2 GiB) are published in parts (see PartProxy).
-#   release.sh writes the descriptors, parts and manifest from the build zip
-#   and uploads them to the GitHub release.
+#   release.sh uploads the descriptors and parts to the GitHub release and
+#   updates the built-in platform OTA JSON manifest.
 #
 # Update server requirements (download descriptor, OMA DD 1.0):
 #   - type application/octet-stream, and the package must be served with the
@@ -100,16 +100,21 @@ LOG_STEP_IN "- Applying the ROM updater to FotaAgent"
 RUN_UNICA_PYTHON "system" "system/priv-app/FotaAgent/FotaAgent.apk" "$MODPATH/patch_fotaagent.py"
 LOG_STEP_OUT
 
-OTA_CODENAME="${TARGET_CODENAME:-}"
-[ -n "$OTA_CODENAME" ] || OTA_CODENAME="$(GET_PROP "system" "ro.product.device")"
+OTA_CODENAME="${STOCK_DEVICE:-}"
+if declare -F GET_DEVICE_CODENAME >/dev/null 2>&1; then
+    OTA_CODENAME="$(GET_DEVICE_CODENAME "$OTA_CODENAME")"
+fi
+if [ -z "$OTA_CODENAME" ] || [ "$OTA_CODENAME" = "None" ]; then
+    OTA_CODENAME="$(GET_PROP "system" "ro.product.device")"
+fi
 [ -n "$OTA_CODENAME" ] || OTA_CODENAME="$(GET_PROP "system" "ro.product.vendor.device")"
 [ -n "$OTA_CODENAME" ] || OTA_CODENAME="$(GET_PROP "system" "ro.product.system.device")"
 [ -n "$OTA_CODENAME" ] || OTA_CODENAME="$(GET_PROP "product" "ro.product.device")"
-[ -n "$OTA_CODENAME" ] || OTA_CODENAME="$STOCK_DEVICE"
 
-# Where UpdateChecker looks for ROM updates. Override with
-# ROM_OTA_MANIFEST_URL; an empty value disables update checks.
-ROM_OTA_MANIFEST_URL="${ROM_OTA_MANIFEST_URL-https://github.com/${GITHUB_REPOSITORY:-Dai-doz/ProjectDozG-Tools}/releases/latest/download/ota-${OTA_CODENAME}.json}"
+# Where UpdateChecker looks for ROM updates. The manifest lives in the
+# built-in platform OTA JSON. Override with ROM_OTA_MANIFEST_URL; an empty
+# value disables update checks.
+ROM_OTA_MANIFEST_URL="${ROM_OTA_MANIFEST_URL-https://raw.githubusercontent.com/${GITHUB_REPOSITORY:-Dai-doz/ProjectDozG-Tools}/main/platform/${OTA_CODENAME}/ota/${OTA_CODENAME}.json}"
 LOG "- Update manifest: ${ROM_OTA_MANIFEST_URL:-(disabled)}"
 SET_PROP "system" "ro.unica.device" "$OTA_CODENAME"
 SET_PROP "system" "ro.unica.ota.manifest" "$ROM_OTA_MANIFEST_URL"
