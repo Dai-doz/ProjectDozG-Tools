@@ -49,7 +49,35 @@ ui_print "[1/1] Flashing ProjectDozG..."
 update_zip -tmp /sdcard super.img $(find_block super)
 if [ $? -eq 0 ]; then
 	ui_print " Succeed "
-	if [ -f /cache/fota/fota.status ]; then
+	FLASH_OK=true
+
+	# boot.img and dtbo.img are flashed only when the zip contains them.
+	MODEL=""
+	if [ "$(zip_list_file "$installzip" kernel_model.txt | wc -l)" = 1 ]; then
+		package_extract_file kernel_model.txt /tmp/kernel_model.txt
+		MODEL="$(cat /tmp/kernel_model.txt)"
+	fi
+	for IMG in boot dtbo; do
+		if [ "$(zip_list_file "$installzip" $IMG.img | wc -l)" != 1 ]; then
+			ui_print " No $IMG.img, skipping "
+			continue
+		fi
+		if [ -n "$MODEL" ]; then
+			case "$(getprop ro.boot.bootloader)" in
+				"$MODEL"*) ;;
+				*) ui_print " Not an SM-$MODEL, $IMG.img not flashed "; FLASH_OK=false; continue ;;
+			esac
+		fi
+		BLOCK="$(find_block $IMG)"
+		if [ -n "$BLOCK" ] && update_zip $IMG.img "$BLOCK"; then
+			ui_print " Flashed $IMG.img "
+		else
+			ui_print " Failed to flash $IMG.img "
+			FLASH_OK=false
+		fi
+	done
+
+	if $FLASH_OK && [ -f /cache/fota/fota.status ]; then
 		echo "DONE" > /cache/fota/fota.status
 	fi
 else
@@ -76,5 +104,5 @@ ui_print "#         ProjectDozG INSTALLATION COMPLETE         #"
 ui_print "#                                                   #"
 ui_print "#####################################################"
 ui_print " "
-ui_print ">>> Installation complete. Remember to flash correct kernel manually."
+ui_print ">>> Installation complete."
 ui_print " "

@@ -284,32 +284,27 @@ COPY_STOCK_KERNEL() {
 
     local DEVICE="$(GET_DEVICE_CODENAME "$1")"
     local OUT="$2"
-    local SOURCE=""
-    local DEST=""
+    local SOURCE_DIR="${DEVICES_DIR}/${DEVICE}/patches/kernel"
+    local FILE FOUND=""
 
-    case "$DEVICE" in
-        a12s)
-            SOURCE="${DEVICES_DIR}/a12s/patches/kernel/kernel.zip"
-            DEST="kernel.zip"
-            ;;
-        a22)
-            SOURCE="${DEVICES_DIR}/a22/patches/kernel/boot.img"
-            DEST="boot.img"
-            ;;
-        *)
-            echo "- No separate stock kernel package for profile '$DEVICE'. Skipping."
-            return 0
-            ;;
-    esac
+    # Copy whatever this device has. The installer flashes boot.img and dtbo.img.
+    for FILE in boot.img dtbo.img kernel.zip; do
+        [ -s "${SOURCE_DIR}/${FILE}" ] || continue
+        mkdir -p "$OUT"
+        cp -f "${SOURCE_DIR}/${FILE}" "$OUT/$FILE" || return 1
+        echo "Added $DEVICE kernel file: $FILE"
+        FOUND=1
+    done
 
-    if [ ! -s "$SOURCE" ]; then
-        echo "- Required stock kernel file not found: $SOURCE"
-        return 1
+    if [ -z "$FOUND" ]; then
+        echo "- No kernel files for profile '$DEVICE'. Skipping."
+        return 0
     fi
 
-    mkdir -p "$OUT"
-    cp -f "$SOURCE" "$OUT/$DEST"
-    echo "Added $DEVICE kernel file: $DEST"
+    # Lets the installer refuse to flash these on another model (SM-A225F -> A225).
+    if [[ "$1" =~ ^SM-([A-Z][0-9]{3}) ]]; then
+        echo "${BASH_REMATCH[1]}" > "$OUT/kernel_model.txt"
+    fi
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
