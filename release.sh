@@ -61,7 +61,7 @@ upload_release_asset() {
     "https://uploads.github.com/repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets?name=${NAME}" \
     -H "Authorization: token $GIT_TOKEN" \
     -H "Content-Type: ${CONTENT_TYPE}" \
-    --data-binary "@${FILE}" | jq -r '.id // empty'
+    -T "${FILE}" | jq -r '.id // empty'
 }
 
 cleanup() {
