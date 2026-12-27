@@ -30,6 +30,7 @@ source "${QT_DIR}/ProjectDozG/Mods/samsung_apps/customize.sh"
 source "${QT_DIR}/ProjectDozG/Mods/custom_features/customize.sh"
 source "${QT_DIR}/ProjectDozG/Mods/floating_features/customize.sh"
 source "${QT_DIR}/ProjectDozG/Mods/live_blur/customize.sh"
+source "${QT_DIR}/ProjectDozG/Mods/full_aod/customize.sh"
 source "${QT_DIR}/ProjectDozG/Mods/tethering_apex/customize.sh"
 
 # Core
