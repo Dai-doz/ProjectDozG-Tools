@@ -193,6 +193,47 @@ if [ -n "$RELEASE_ID" ]; then
       done
       OTA_FIRST_PART="$(head -n 1 "$OTA_DIR/parts.txt" | cut -d' ' -f1)"
 
+      OTA_COMMITS_FILE="$OTA_DIR/commits.json"
+      OTA_PREV_MANIFEST="$OTA_DIR/previous-manifest.json"
+      OTA_PREV_TAG=""
+      if curl -fsS -H "Authorization: token $GIT_TOKEN" \
+        -H "Accept: application/vnd.github.raw+json" \
+        "https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/${OTA_PLATFORM_PATH}?ref=ota" \
+        -o "$OTA_PREV_MANIFEST" 2>/dev/null; then
+        OTA_PREV_TAG="$(python3 - "$OTA_PREV_MANIFEST" <<'PY'
+import json
+import sys
+
+try:
+    with open(sys.argv[1], encoding="utf-8") as f:
+        builds = json.load(f).get("builds", [])
+except Exception:
+    builds = []
+for build in builds:
+    dd = build.get("dd", "") if isinstance(build, dict) else ""
+    marker = "/releases/download/"
+    if marker in dd:
+        print(dd.split(marker, 1)[1].split("/", 1)[0])
+        break
+PY
+)"
+      fi
+      OTA_HEAD_SHA="${GITHUB_SHA:-$(git rev-parse HEAD 2>/dev/null || true)}"
+      if [ -n "$OTA_HEAD_SHA" ]; then
+        if [ -n "$OTA_PREV_TAG" ]; then
+          curl -fsS -H "Authorization: token $GIT_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/compare/${OTA_PREV_TAG}...${OTA_HEAD_SHA}" \
+            -o "$OTA_COMMITS_FILE" 2>/dev/null || rm -f "$OTA_COMMITS_FILE"
+        fi
+        if [ ! -s "$OTA_COMMITS_FILE" ]; then
+          curl -fsS -H "Authorization: token $GIT_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/commits?sha=${OTA_HEAD_SHA}&per_page=10" \
+            -o "$OTA_COMMITS_FILE" 2>/dev/null || rm -f "$OTA_COMMITS_FILE"
+        fi
+      fi
+
       OTA_DEVICE="$OTA_DEVICE" \
       OTA_VERSION="${BUILD_VERSION:-}" \
       OTA_TIMESTAMP="$OTA_TIMESTAMP" \
@@ -202,6 +243,7 @@ if [ -n "$RELEASE_ID" ]; then
       OTA_RELEASE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG_NAME}" \
       OTA_FIRST_PART="$OTA_FIRST_PART" \
       OTA_PARTS_FILE="$OTA_DIR/parts.txt" \
+      OTA_COMMITS_FILE="$OTA_COMMITS_FILE" \
       OTA_DD_PATH="$OTA_DIR/$OTA_DD_NAME" \
       OTA_MANIFEST_PATH="$OTA_MANIFEST_PATH" \
       python3 - <<'PY'
@@ -218,6 +260,42 @@ with open(os.environ["OTA_PARTS_FILE"]) as f:
 
 version = os.environ["OTA_VERSION"]
 dd_name = os.environ["OTA_DD_NAME"]
+
+messages = []
+commits_path = os.environ.get("OTA_COMMITS_FILE", "")
+if commits_path and os.path.exists(commits_path):
+    try:
+        with open(commits_path, encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, dict):
+            messages = [c.get("commit", {}).get("message", "")
+                        for c in data.get("commits", []) if isinstance(c, dict)]
+            messages.reverse()
+        elif isinstance(data, list):
+            messages = [c.get("commit", {}).get("message", "")
+                        for c in data if isinstance(c, dict)]
+    except Exception:
+        messages = []
+
+entries = []
+for message in messages:
+    lines = message.replace("\r\n", "\n").replace("\r", "\n").strip().splitlines()
+    if not lines:
+        continue
+    subject = lines[0].strip()
+    body = " ".join(line.strip() for line in lines[1:] if line.strip())
+    entry = f"• <b>{escape(subject)}</b>"
+    if body:
+        entry += f"<br>{escape(body)}"
+    entries.append((subject, entry))
+
+if entries:
+    summary = entries[0][0]
+    description = f"<b>ProjectDozG {escape(version)}</b><br>" + "<br>".join(e for _, e in entries)
+else:
+    summary = f"ProjectDozG {version}"
+    description = f"<b>ProjectDozG {version}</b>"
+
 dd = f'''<?xml version="1.0" encoding="UTF-8"?>
 <media xmlns="http://www.openmobilealliance.org/xmlns/dd">
   <DDVersion>1.0</DDVersion>
@@ -227,8 +305,8 @@ dd = f'''<?xml version="1.0" encoding="UTF-8"?>
   <size>{os.environ["OTA_ZIP_BYTES"]}</size>
   <objectURI>{escape(release_url)}/{escape(os.environ["OTA_FIRST_PART"])}</objectURI>
   <installParam>MD5={os.environ["OTA_MD5"]};mrType=MINOR</installParam>
-  <description><![CDATA[<b>ProjectDozG {escape(version)}</b>]]></description>
-  <summaryDescription>ProjectDozG {escape(version)}</summaryDescription>
+  <description><![CDATA[{description}]]></description>
+  <summaryDescription>{escape(summary)}</summaryDescription>
   <descriptionType>html</descriptionType>
 </media>
 '''
