@@ -1,11 +1,11 @@
-name: ProjectDozG Tools
+name: 1. Build for one device
 
 on:
   workflow_dispatch:
     inputs:
       
       STOCK_DEVICE:
-        description: "Select Stock Device"
+        description: "Your phone (a12s = Exynos, a22 = MediaTek, crownlte = not ready)"
         required: true
         type: choice
         options:
@@ -16,21 +16,21 @@ on:
         default: "a12s"
 
       TARGET_DEVICE:
-        description: "TARGET_DEVICE_MODEL."
+        description: "Base firmware model (a22: SM-A346E, a12s: SM-A176B)"
         required: true
         default: "SM-A176B"
 
       TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK:
-        description: "Input target device CSC code or direct download link."
+        description: "Base firmware region (CSC, e.g. XXV) or direct download link"
         required: true
         default: "XXV"
 
       TARGET_FW_VERSION:
-        description: "Specific Samsung firmware version (PDA/CSC/MODEM) OR (AP/CSC/CP)"
+        description: "Base firmware version AP/CSC/CP (empty = latest)"
         required: false
 
       DEBLOAT_LEVEL:
-        description: "Debloat level"
+        description: "Remove preinstalled apps (none = keep all, max = remove most)"
         required: true
         type: choice
         options:
@@ -41,13 +41,13 @@ on:
         default: "max"
 
       UNICA_MODS:
-        description: "UN1CA mods: none, all, or comma-separated names"
+        description: "Extra mods: none, all, or names separated by commas"
         required: false
         type: string
         default: "none"
 
       PATCH_SIDE_FINGERPRINT:
-        description: "Remove display FOD and enable side fingerprint (SDK 37.0 only)"
+        description: "Use side fingerprint instead of in-display (Android 17 only)"
         required: true
         type: choice
         options:
@@ -56,7 +56,7 @@ on:
         default: "False"
 
       ENABLE_OTA:
-        description: "Enable built-in ROM OTA updater (FotaAgent)"
+        description: "Add the OTA Updater and publish an update for it"
         required: true
         type: choice
         options:

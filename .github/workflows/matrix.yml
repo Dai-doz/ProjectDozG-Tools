@@ -1,30 +1,43 @@
-name: ProjectDozG Tools (Matrix)
+name: 2. Build for several devices
 
 on:
   workflow_dispatch:
     inputs:
-      
       STOCK_DEVICES:
-        description: "Stock devices, comma separated"
+        description: "Your phones, separated by commas (a12s, a22)"
         required: true
         default: "a12s,a22"
 
-      TARGET_DEVICE:
-        description: "TARGET_DEVICE_MODEL."
+      MSSI_TARGET_DEVICE:
+        description: "MediaTek (a22): base firmware model"
         required: true
-        default: "SM-A176B"
+        default: "SM-A346E"
 
-      TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK:
-        description: "Input target device CSC code or direct download link."
+      MSSI_CSC_OR_LINK:
+        description: "MediaTek (a22): base region (CSC) or download link"
         required: true
         default: "XXV"
 
-      TARGET_FW_VERSION:
-        description: "Specific Samsung firmware version (PDA/CSC/MODEM) OR (AP/CSC/CP)"
+      MSSI_FW_VERSION:
+        description: "MediaTek (a22): base version AP/CSC/CP (empty = latest)"
+        required: false
+
+      ESSI_TARGET_DEVICE:
+        description: "Exynos (a12s): base firmware model"
+        required: true
+        default: "SM-A176B"
+
+      ESSI_CSC_OR_LINK:
+        description: "Exynos (a12s): base region (CSC) or download link"
+        required: true
+        default: "XXV"
+
+      ESSI_FW_VERSION:
+        description: "Exynos (a12s): base version AP/CSC/CP (empty = latest)"
         required: false
 
       DEBLOAT_LEVEL:
-        description: "Debloat level"
+        description: "Remove preinstalled apps (none = keep all, max = remove most)"
         required: true
         type: choice
         options:
@@ -35,13 +48,13 @@ on:
         default: "max"
 
       UNICA_MODS:
-        description: "UN1CA mods: none, all, or comma-separated names"
+        description: "Extra mods: none, all, or names separated by commas"
         required: false
         type: string
         default: "none"
 
       PATCH_SIDE_FINGERPRINT:
-        description: "Remove display FOD and enable side fingerprint (SDK 37.0 only)"
+        description: "Use side fingerprint instead of in-display (Android 17 only)"
         required: true
         type: choice
         options:
@@ -50,7 +63,7 @@ on:
         default: "False"
 
       ENABLE_OTA:
-        description: "Enable built-in ROM OTA updater (FotaAgent)"
+        description: "Add the OTA Updater and publish an update for it"
         required: true
         type: choice
         options:
@@ -63,29 +76,49 @@ jobs:
     name: Select devices
     runs-on: ubuntu-24.04
     outputs:
-      stock: ${{ steps.pick.outputs.stock }}
+      include: ${{ steps.pick.outputs.include }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: platform
       - id: pick
         env:
           DEVICES: ${{ inputs.STOCK_DEVICES }}
+          MSSI_TARGET: ${{ inputs.MSSI_TARGET_DEVICE }}
+          MSSI_CSC: ${{ inputs.MSSI_CSC_OR_LINK }}
+          MSSI_FW: ${{ inputs.MSSI_FW_VERSION }}
+          ESSI_TARGET: ${{ inputs.ESSI_TARGET_DEVICE }}
+          ESSI_CSC: ${{ inputs.ESSI_CSC_OR_LINK }}
+          ESSI_FW: ${{ inputs.ESSI_FW_VERSION }}
         run: |
-          LIST="$(printf '%s' "$DEVICES" | jq -Rc 'split(",") | map(gsub("\\s";"")) | map(select(length > 0)) | unique')"
+          LIST="[]"
+          for STOCK in $(printf '%s' "$DEVICES" | tr ',' '\n' | tr -d ' \t' | sort -u); do
+            CHIPSET="$(sed -n 's/^STOCK_DEVICE_CHIPSET=//p' "platform/${STOCK}/config" 2>/dev/null | tr -d '\r"' || true)"
+            case "$CHIPSET" in
+              mssi) TARGET="$MSSI_TARGET"; CSC="$MSSI_CSC"; FW="$MSSI_FW" ;;
+              essi) TARGET="$ESSI_TARGET"; CSC="$ESSI_CSC"; FW="$ESSI_FW" ;;
+              *) echo "::error::Unknown device or no chipset in its config: ${STOCK}"; exit 1 ;;
+            esac
+            echo "${STOCK} (${CHIPSET}) uses base ${TARGET}"
+            LIST="$(jq -c --arg stock "$STOCK" --arg target "$TARGET" --arg csc "$CSC" --arg fw "$FW" \
+              '. + [{stock: $stock, target: $target, csc: $csc, fw: $fw}]' <<< "$LIST")"
+          done
           [ "$LIST" != "[]" ] || { echo "::error::No devices given"; exit 1; }
-          echo "stock=$LIST" >> "$GITHUB_OUTPUT"
+          echo "include=$LIST" >> "$GITHUB_OUTPUT"
 
   build:
-    name: ${{ matrix.stock }}
+    name: ${{ matrix.stock }} from ${{ matrix.target }}
     needs: devices
     strategy:
       fail-fast: false
       matrix:
-        stock: ${{ fromJSON(needs.devices.outputs.stock) }}
+        include: ${{ fromJSON(needs.devices.outputs.include) }}
     uses: ./.github/workflows/ProjectDozG.yml
     with:
       STOCK_DEVICE: ${{ matrix.stock }}
-      TARGET_DEVICE: ${{ inputs.TARGET_DEVICE }}
-      TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK: ${{ inputs.TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK }}
-      TARGET_FW_VERSION: ${{ inputs.TARGET_FW_VERSION }}
+      TARGET_DEVICE: ${{ matrix.target }}
+      TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK: ${{ matrix.csc }}
+      TARGET_FW_VERSION: ${{ matrix.fw }}
       DEBLOAT_LEVEL: ${{ inputs.DEBLOAT_LEVEL }}
       UNICA_MODS: ${{ inputs.UNICA_MODS }}
       PATCH_SIDE_FINGERPRINT: ${{ inputs.PATCH_SIDE_FINGERPRINT }}
