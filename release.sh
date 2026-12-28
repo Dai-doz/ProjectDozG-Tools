@@ -249,14 +249,22 @@ PY
     # Manifest commits go to their own branch to keep main's history clean.
     OTA_API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
     if ! curl -fsS -o /dev/null -H "Authorization: token $GIT_TOKEN" "${OTA_API}/git/ref/heads/ota" 2>/dev/null; then
-      echo "Creating ota branch from main..."
-      MAIN_SHA="$(curl -fsS -H "Authorization: token $GIT_TOKEN" "${OTA_API}/git/ref/heads/main" | jq -r '.object.sha // empty')"
-      [ -n "$MAIN_SHA" ] || { echo "Failed to read main branch" >&2; exit 1; }
+      echo "Creating ota branch..."
+      # No parent commit and no source files: the branch holds manifests only.
+      TREE_SHA="$(jq -n --arg path "$OTA_PLATFORM_PATH" --rawfile content "$OTA_MANIFEST_PATH" \
+        '{tree: [{path: $path, mode: "100644", type: "blob", content: $content}]}' \
+        | curl -fsS -X POST "${OTA_API}/git/trees" -H "Authorization: token $GIT_TOKEN" --data-binary @- \
+        | jq -r '.sha // empty')"
+      [ -n "$TREE_SHA" ] || { echo "Failed to create ota tree" >&2; exit 1; }
+      COMMIT_SHA="$(jq -n --arg tree "$TREE_SHA" '{message: "ota: create manifest branch", tree: $tree, parents: []}' \
+        | curl -fsS -X POST "${OTA_API}/git/commits" -H "Authorization: token $GIT_TOKEN" --data-binary @- \
+        | jq -r '.sha // empty')"
+      [ -n "$COMMIT_SHA" ] || { echo "Failed to create ota commit" >&2; exit 1; }
       # A parallel matrix build may create it first, so check again on failure.
       curl -fsS -o /dev/null -X POST "${OTA_API}/git/refs" \
         -H "Authorization: token $GIT_TOKEN" \
         -H "Content-Type: application/json" \
-        -d "{\"ref\": \"refs/heads/ota\", \"sha\": \"${MAIN_SHA}\"}" \
+        -d "{\"ref\": \"refs/heads/ota\", \"sha\": \"${COMMIT_SHA}\"}" \
         || curl -fsS -o /dev/null -H "Authorization: token $GIT_TOKEN" "${OTA_API}/git/ref/heads/ota" \
         || { echo "Failed to create ota branch" >&2; exit 1; }
     fi
