@@ -1,21 +1,31 @@
 #!/bin/bash
 
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/scripts/lib/common.sh"
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)/scripts/device_utils.sh"
 
-# Optional S series blur binaries. Off unless donor/ENABLE exists.
-# Put files under donor/ using the same paths as the firmware, for example
-# donor/system/bin/surfaceflinger and donor/system/lib64/libandroid_runtime.so
+# Optional flagship blur binaries, picked by the stock device's chipset:
+#   mssi -> donor/SM-X730, essi -> donor/SM-S942B
+# Off unless that folder has a file named ENABLE. Files use firmware paths,
+# for example donor/SM-X730/system/bin/surfaceflinger
 APPLY_DONOR_BLUR() {
     local ROOT="$1/system"
-    local DONOR
-    DONOR="${BLUR_DONOR_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/donor}"
+    local BASE CONFIG CHIPSET MODEL DONOR
+    BASE="${BLUR_DONOR_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/donor}"
+    CONFIG="${DEVICES_DIR}/$(GET_DEVICE_CODENAME "$STOCK_DEVICE")/config"
+    CHIPSET="$(sed -n 's/^STOCK_DEVICE_CHIPSET=//p' "$CONFIG" 2>/dev/null | tr -d '\r"')"
+    case "$CHIPSET" in
+        mssi) MODEL="SM-X730" ;;
+        essi) MODEL="SM-S942B" ;;
+        *) return 0 ;;
+    esac
+    DONOR="$BASE/$MODEL"
 
     [ -f "$DONOR/ENABLE" ] || return 0
     command -v readelf >/dev/null || { echo "- readelf not found, donor blur skipped."; return 0; }
 
     local FILES=() FILE REL LIB MISSING=""
     while IFS= read -r FILE; do FILES+=("$FILE"); done \
-        < <(cd "$DONOR" && find . -type f ! -name ENABLE ! -name '*.md' | sed 's|^\./||' | sort)
+        < <(cd "$DONOR" && find . -type f ! -name ENABLE ! -name '*.md' ! -name .gitkeep | sed 's|^\./||' | sort)
     if [ "${#FILES[@]}" -eq 0 ]; then
         echo "- No donor files, donor blur skipped."
         return 0
