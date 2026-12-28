@@ -1,4 +1,4 @@
-name: 2. Build for several devices
+name: Build for several devices
 
 on:
   workflow_dispatch:
