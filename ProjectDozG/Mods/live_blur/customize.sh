@@ -32,9 +32,16 @@ APPLY_DONOR_BLUR() {
     fi
 
     # Every library a donor file asks for must be in the firmware or the donor.
+    # A library the replaced stock file already asks for loads fine even when it
+    # is not in these folders (libicu.so comes from an APEX).
     for REL in "${FILES[@]}"; do
+        local STOCK_NEEDED=" "
+        if [ -f "$ROOT/$REL" ]; then
+            STOCK_NEEDED=" $(readelf -d "$ROOT/$REL" 2>/dev/null | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p' | tr '\n' ' ') "
+        fi
         for LIB in $(readelf -d "$DONOR/$REL" 2>/dev/null | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'); do
             case "$LIB" in libc.so|libm.so|libdl.so) continue ;; esac
+            case "$STOCK_NEEDED" in *" $LIB "*) continue ;; esac
             local DIR FOUND=""
             for DIR in "$ROOT/system/lib64" "$ROOT/system_ext/lib64" "$1/system_ext/lib64" \
                        "$DONOR/system/lib64" "$DONOR/system_ext/lib64"; do
