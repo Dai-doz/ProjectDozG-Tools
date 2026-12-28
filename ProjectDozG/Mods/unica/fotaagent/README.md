@@ -78,11 +78,11 @@ URL padrão, definida no `customize.sh` e substituível por
 `ROM_OTA_MANIFEST_URL` (vazio desliga as verificações):
 
 ```
-https://raw.githubusercontent.com/Dai-doz/ProjectDozG-Tools/main/platform/<device>/ota/<device>.json
+https://raw.githubusercontent.com/Dai-doz/ProjectDozG-Tools/ota/platform/<device>/ota/<device>.json
 ```
 
 O manifesto fica no JSON de OTA do perfil em `platform/<device>/ota/`; o
-`release.sh` atualiza esse arquivo em `main` a cada release, depois de publicar
+`release.sh` atualiza esse arquivo na branch `ota` a cada release, depois de publicar
 os descritores e as partes na release.
 
 ```json

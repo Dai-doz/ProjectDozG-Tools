@@ -114,7 +114,7 @@ fi
 # Where UpdateChecker looks for ROM updates. The manifest lives in the
 # built-in platform OTA JSON. Override with ROM_OTA_MANIFEST_URL; an empty
 # value disables update checks.
-ROM_OTA_MANIFEST_URL="${ROM_OTA_MANIFEST_URL-https://raw.githubusercontent.com/${GITHUB_REPOSITORY:-Dai-doz/ProjectDozG-Tools}/main/platform/${OTA_CODENAME}/ota/${OTA_CODENAME}.json}"
+ROM_OTA_MANIFEST_URL="${ROM_OTA_MANIFEST_URL-https://raw.githubusercontent.com/${GITHUB_REPOSITORY:-Dai-doz/ProjectDozG-Tools}/ota/platform/${OTA_CODENAME}/ota/${OTA_CODENAME}.json}"
 LOG "- Update manifest: ${ROM_OTA_MANIFEST_URL:-(disabled)}"
 SET_PROP "system" "ro.unica.device" "$OTA_CODENAME"
 SET_PROP "system" "ro.unica.ota.manifest" "$ROM_OTA_MANIFEST_URL"

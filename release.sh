@@ -101,7 +101,7 @@ if [ -n "$RELEASE_ID" ]; then
   if [ "$ENABLE_OTA" = "True" ] || [ "$ENABLE_OTA" = "true" ]; then
     if [ -z "${OTA_MANIFEST_URL:-}" ]; then
       echo "OTA manifest URL is empty; skipping OTA upload."
-    elif [ -n "${OTA_DEVICE:-}" ] && [ "$OTA_MANIFEST_URL" = "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/platform/${OTA_DEVICE}/ota/${OTA_DEVICE}.json" ]; then
+    elif [ -n "${OTA_DEVICE:-}" ] && [ "$OTA_MANIFEST_URL" = "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/ota/platform/${OTA_DEVICE}/ota/${OTA_DEVICE}.json" ]; then
       [ -n "$OTA_TIMESTAMP" ] || { echo "OTA_TIMESTAMP is empty" >&2; exit 1; }
       OTA_PLATFORM_PATH="platform/${OTA_DEVICE}/ota/${OTA_DEVICE}.json"
 
@@ -211,12 +211,27 @@ PY
     -d '{"draft": false}' > /dev/null
 
   if [ -n "$OTA_PLATFORM_PATH" ]; then
+    # Manifest commits go to their own branch to keep main's history clean.
+    OTA_API="https://api.github.com/repos/${GITHUB_REPOSITORY}"
+    if ! curl -fsS -o /dev/null -H "Authorization: token $GIT_TOKEN" "${OTA_API}/git/ref/heads/ota" 2>/dev/null; then
+      echo "Creating ota branch from main..."
+      MAIN_SHA="$(curl -fsS -H "Authorization: token $GIT_TOKEN" "${OTA_API}/git/ref/heads/main" | jq -r '.object.sha // empty')"
+      [ -n "$MAIN_SHA" ] || { echo "Failed to read main branch" >&2; exit 1; }
+      # A parallel matrix build may create it first, so check again on failure.
+      curl -fsS -o /dev/null -X POST "${OTA_API}/git/refs" \
+        -H "Authorization: token $GIT_TOKEN" \
+        -H "Content-Type: application/json" \
+        -d "{\"ref\": \"refs/heads/ota\", \"sha\": \"${MAIN_SHA}\"}" \
+        || curl -fsS -o /dev/null -H "Authorization: token $GIT_TOKEN" "${OTA_API}/git/ref/heads/ota" \
+        || { echo "Failed to create ota branch" >&2; exit 1; }
+    fi
+
     echo "Updating OTA manifest ${OTA_PLATFORM_PATH}..."
     OTA_CONTENT_URL="https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/${OTA_PLATFORM_PATH}"
     for ATTEMPT in 1 2 3 4 5; do
     HTTP_CODE=$(curl -sS -o "$OTA_DIR/contents.json" -w '%{http_code}' \
       -H "Authorization: token $GIT_TOKEN" \
-      "${OTA_CONTENT_URL}?ref=main")
+      "${OTA_CONTENT_URL}?ref=ota")
     CURRENT_SHA=""
     if [ "$HTTP_CODE" = "200" ]; then
       CURRENT_SHA="$(jq -r '.sha // empty' "$OTA_DIR/contents.json")"
@@ -240,7 +255,7 @@ with open(os.environ["OTA_MANIFEST_PATH"], "rb") as f:
 payload = {
     "message": os.environ["OTA_MESSAGE"],
     "content": content,
-    "branch": "main",
+    "branch": "ota",
 }
 sha = os.environ.get("OTA_SHA", "")
 if sha:
@@ -254,9 +269,9 @@ PY
       -H "Authorization: token $GIT_TOKEN" \
       -H "Content-Type: application/json" \
       --data-binary @"$OTA_DIR/update.json")
-    # 409 means another build committed to main first. Read again and retry.
+    # 409 means another build committed to ota first. Read again and retry.
     if [ "$HTTP_CODE" = "409" ] && [ "$ATTEMPT" -lt 5 ]; then
-      echo "main changed, retrying manifest update (${ATTEMPT}/5)..."
+      echo "ota changed, retrying manifest update (${ATTEMPT}/5)..."
       sleep $((ATTEMPT * 3))
       continue
     fi
