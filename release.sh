@@ -64,6 +64,41 @@ upload_release_asset() {
     -T "${FILE}" | jq -r '.id // empty'
 }
 
+# Keeps the newest KEEP_RELEASES releases of this port and deletes older ones
+# with their tags. 0 keeps everything. Releases that a manifest still points to
+# are never deleted.
+cleanup_old_releases() {
+  local keep="${KEEP_RELEASES:-2}" api="https://api.github.com/repos/${GITHUB_REPOSITORY}"
+  local device="${OTA_DEVICE:-$STOCK_DEVICE}" branch response code used="" list id tag
+  [ "$keep" -gt 0 ] || return 0
+
+  for branch in main ota; do
+    response=$(curl -sS -w '\n%{http_code}' \
+      -H "Authorization: token $GIT_TOKEN" \
+      -H "Accept: application/vnd.github.raw+json" \
+      "${api}/contents/platform/${device}/ota/${device}.json?ref=${branch}") || return 1
+    code="${response##*$'\n'}"
+    case "$code" in
+      200) used+=" $(printf '%s' "$response" | grep -o 'releases/download/[^/"]*' | cut -d/ -f3 | sort -u | tr '\n' ' ')" ;;
+      404) ;;
+      *) return 1 ;;
+    esac
+  done
+
+  list=$(curl -fsS -H "Authorization: token $GIT_TOKEN" "${api}/releases?per_page=100") || return 1
+  list=$(printf '%s' "$list" | jq -r --arg name "$RELEASE_NAME" --argjson keep "$keep" \
+    '[.[] | select(.name == $name and .draft == false)]
+     | sort_by(.published_at) | reverse | .[$keep:][] | "\(.id) \(.tag_name)"') || return 1
+
+  while read -r id tag; do
+    [ -n "$id" ] && [ "$id" != "$RELEASE_ID" ] || continue
+    case " $used " in *" $tag "*) continue ;; esac
+    echo "Deleting old release ${tag}..."
+    curl -fsS -X DELETE -H "Authorization: token $GIT_TOKEN" "${api}/releases/${id}" || return 1
+    curl -fsS -X DELETE -H "Authorization: token $GIT_TOKEN" "${api}/git/refs/tags/${tag}" || return 1
+  done <<< "$list"
+}
+
 cleanup() {
   if [ -n "${OTA_DIR:-}" ]; then
     rm -rf "$OTA_DIR"
@@ -284,4 +319,6 @@ PY
     done
     echo "Updated ${OTA_PLATFORM_PATH}."
   fi
+
+  cleanup_old_releases || echo "Warning: could not remove old releases." >&2
 fi
