@@ -4,36 +4,36 @@ on:
   workflow_dispatch:
     inputs:
       STOCK_DEVICES:
-        description: "Your phones, separated by commas (a12s, a22)"
+        description: "Phones to build for (device codenames, separated by commas)"
         required: true
         default: "a12s,a22"
 
       MSSI_TARGET_DEVICE:
-        description: "MediaTek (a22): base firmware model"
+        description: "MediaTek phones: base firmware model"
         required: true
         default: "SM-A346E"
 
       MSSI_CSC_OR_LINK:
-        description: "MediaTek (a22): base region (CSC) or download link"
+        description: "MediaTek phones: base region (CSC) or download link"
         required: true
         default: "XXV"
 
       MSSI_FW_VERSION:
-        description: "MediaTek (a22): base version AP/CSC/CP (empty = latest)"
+        description: "MediaTek phones: base version AP/CSC/CP (empty = latest)"
         required: false
 
       ESSI_TARGET_DEVICE:
-        description: "Exynos (a12s): base firmware model"
+        description: "Exynos phones: base firmware model"
         required: true
         default: "SM-A176B"
 
       ESSI_CSC_OR_LINK:
-        description: "Exynos (a12s): base region (CSC) or download link"
+        description: "Exynos phones: base region (CSC) or download link"
         required: true
         default: "XXV"
 
       ESSI_FW_VERSION:
-        description: "Exynos (a12s): base version AP/CSC/CP (empty = latest)"
+        description: "Exynos phones: base version AP/CSC/CP (empty = latest)"
         required: false
 
       DEBLOAT_LEVEL:

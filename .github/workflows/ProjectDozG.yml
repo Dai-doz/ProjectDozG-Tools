@@ -5,7 +5,7 @@ on:
     inputs:
       
       STOCK_DEVICE:
-        description: "Your phone (a12s = Exynos, a22 = MediaTek, crownlte = not ready)"
+        description: "Phone to build for"
         required: true
         type: choice
         options:
@@ -16,7 +16,7 @@ on:
         default: "a12s"
 
       TARGET_DEVICE:
-        description: "Base firmware model (a22: SM-A346E, a12s: SM-A176B)"
+        description: "Base firmware model (same chipset type as your phone: MediaTek or Exynos)"
         required: true
         default: "SM-A176B"
 
