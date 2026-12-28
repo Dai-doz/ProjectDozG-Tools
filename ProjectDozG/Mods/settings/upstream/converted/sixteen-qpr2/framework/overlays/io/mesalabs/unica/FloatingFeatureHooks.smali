@@ -76,21 +76,15 @@
 
     sput-object v2, Lio/mesalabs/unica/FloatingFeatureHooks;->INTEGER_FEATURES:Ljava/util/HashMap;
 
-    const-string v3, "ro.board.platform"
-
-    invoke-static {v3}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v3
-
-    const-string v4, "mt"
-
-    invoke-virtual {v3, v4}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v3
+    const-string v3, "ro.surface_flinger.supports_background_blur"
 
     const/4 v4, 0x0
 
-    if-nez v3, :cond_0
+    invoke-static {v3, v4}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_0
 
     const-string v3, "persist.sys.unica.nativeblur"
 

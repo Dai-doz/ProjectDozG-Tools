@@ -28,15 +28,11 @@
     :try_end_0
     .catch Ljava/lang/ClassNotFoundException; {:try_start_0 .. :try_end_0} :catch_0
 
-    const-string p0, "ro.board.platform"
+    const-string p0, "ro.surface_flinger.supports_background_blur"
 
-    invoke-static {p0}, Landroid/os/SemSystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+    const/4 v0, 0x0
 
-    move-result-object p0
-
-    const-string v0, "mt"
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+    invoke-static {p0, v0}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
 
     move-result p0
 
@@ -189,31 +185,10 @@
     iput-object v0, p0, Lio/mesalabs/unica/settings/ui/LiveBlurPreferenceController;->mRebootDialog:Landroidx/appcompat/app/AlertDialog;
 
     :cond_0
-    invoke-static {}, Lcom/samsung/android/feature/SemFloatingFeature;->getInstance()Lcom/samsung/android/feature/SemFloatingFeature;
-
-    move-result-object v0
-
-    const-string v1, "SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_3D_SURFACE_TRANSITION_FLAG"
-
-    invoke-virtual {v0, v1}, Lcom/samsung/android/feature/SemFloatingFeature;->getBoolean(Ljava/lang/String;)Z
-
-    move-result v0
-
-    if-eqz p1, :cond_1
-
-    if-eqz v0, :cond_2
-
-    :cond_1
-    if-nez p1, :cond_3
-
-    if-eqz v0, :cond_3
-
-    :cond_2
     iget-object p0, p0, Lio/mesalabs/unica/settings/ui/LiveBlurPreferenceController;->mRebootDialog:Landroidx/appcompat/app/AlertDialog;
 
     invoke-virtual {p0}, Landroid/app/Dialog;->show()V
 
-    :cond_3
     const/4 p0, 0x1
 
     return p0
