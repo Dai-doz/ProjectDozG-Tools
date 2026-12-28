@@ -241,6 +241,7 @@ PY
       OTA_MD5="$MD5_SUM" \
       OTA_DD_NAME="$OTA_DD_NAME" \
       OTA_RELEASE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG_NAME}" \
+      OTA_RELEASE_PAGE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG_NAME}" \
       OTA_FIRST_PART="$OTA_FIRST_PART" \
       OTA_PARTS_FILE="$OTA_DIR/parts.txt" \
       OTA_COMMITS_FILE="$OTA_COMMITS_FILE" \
@@ -249,9 +250,11 @@ PY
       python3 - <<'PY'
 import json
 import os
+import re
 from xml.sax.saxutils import escape
 
 release_url = os.environ["OTA_RELEASE_URL"]
+release_page_url = os.environ["OTA_RELEASE_PAGE_URL"]
 parts = []
 with open(os.environ["OTA_PARTS_FILE"]) as f:
     for line in f:
@@ -278,23 +281,41 @@ if commits_path and os.path.exists(commits_path):
         messages = []
 
 entries = []
+
+def humanize(text):
+    text = " ".join(text.split())
+    text = re.sub(r"^[A-Za-z0-9_./-]+:\s*", "", text)
+    if text:
+        text = text[0].upper() + text[1:]
+    return text
+
 for message in messages:
     lines = message.replace("\r\n", "\n").replace("\r", "\n").strip().splitlines()
     if not lines:
         continue
-    subject = lines[0].strip()
-    body = " ".join(line.strip() for line in lines[1:] if line.strip())
-    entry = f"• <b>{escape(subject)}</b>"
-    if body:
-        entry += f"<br>{escape(body)}"
-    entries.append((subject, entry))
+    subject = humanize(lines[0])
+    body_lines = [
+        line.strip() for line in lines[1:]
+        if line.strip() and not re.match(
+            r"^(co-authored-by|signed-off-by|reviewed-by|change-id):",
+            line.strip(), re.IGNORECASE)
+    ]
+    body = humanize(" ".join(body_lines))
+    note = body or subject
+    if not note or note.lower().startswith("merge "):
+        continue
+    entries.append(note)
 
 if entries:
-    summary = entries[0][0]
-    description = f"<b>ProjectDozG {escape(version)}</b><br>" + "<br>".join(e for _, e in entries)
+    summary = entries[0]
+    bullets = "<br>".join(f"• {escape(note)}" for note in entries)
 else:
     summary = f"ProjectDozG {version}"
-    description = f"<b>ProjectDozG {version}</b>"
+    bullets = f"• ProjectDozG {escape(version)}"
+description = (
+    f"{bullets}<br><br>"
+    f"Learn more: {escape(release_page_url)}"
+)
 
 dd = f'''<?xml version="1.0" encoding="UTF-8"?>
 <media xmlns="http://www.openmobilealliance.org/xmlns/dd">
