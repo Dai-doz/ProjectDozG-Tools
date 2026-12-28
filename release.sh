@@ -7,7 +7,7 @@ set -e
 # Optional OTA env vars: ENABLE_OTA, OTA_DEVICE, OTA_TIMESTAMP, OTA_MANIFEST_URL
 # GitHub automatically provides: GITHUB_REPOSITORY
 
-TAG_NAME="${TARGET_DEVICE}-$(date +%s)"
+TAG_NAME="${TARGET_DEVICE}-${STOCK_DEVICE}-$(date +%s)"
 RELEASE_NAME="${TARGET_DEVICE} Port For ${STOCK_DEVICE}"
 
 echo "Uploading to GoFile..."
@@ -213,6 +213,7 @@ PY
   if [ -n "$OTA_PLATFORM_PATH" ]; then
     echo "Updating OTA manifest ${OTA_PLATFORM_PATH}..."
     OTA_CONTENT_URL="https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/${OTA_PLATFORM_PATH}"
+    for ATTEMPT in 1 2 3 4 5; do
     HTTP_CODE=$(curl -sS -o "$OTA_DIR/contents.json" -w '%{http_code}' \
       -H "Authorization: token $GIT_TOKEN" \
       "${OTA_CONTENT_URL}?ref=main")
@@ -253,11 +254,19 @@ PY
       -H "Authorization: token $GIT_TOKEN" \
       -H "Content-Type: application/json" \
       --data-binary @"$OTA_DIR/update.json")
+    # 409 means another build committed to main first. Read again and retry.
+    if [ "$HTTP_CODE" = "409" ] && [ "$ATTEMPT" -lt 5 ]; then
+      echo "main changed, retrying manifest update (${ATTEMPT}/5)..."
+      sleep $((ATTEMPT * 3))
+      continue
+    fi
     if [ "$HTTP_CODE" != "200" ] && [ "$HTTP_CODE" != "201" ]; then
       echo "Failed to update ${OTA_PLATFORM_PATH} (HTTP ${HTTP_CODE})" >&2
       cat "$OTA_DIR/update-response.json" >&2
       exit 1
     fi
+      break
+    done
     echo "Updated ${OTA_PLATFORM_PATH}."
   fi
 fi

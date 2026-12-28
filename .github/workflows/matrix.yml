@@ -1,0 +1,93 @@
+name: ProjectDozG Tools (Matrix)
+
+on:
+  workflow_dispatch:
+    inputs:
+      
+      STOCK_DEVICES:
+        description: "Stock devices, comma separated"
+        required: true
+        default: "a12s,a22"
+
+      TARGET_DEVICE:
+        description: "TARGET_DEVICE_MODEL."
+        required: true
+        default: "SM-A176B"
+
+      TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK:
+        description: "Input target device CSC code or direct download link."
+        required: true
+        default: "XXV"
+
+      TARGET_FW_VERSION:
+        description: "Specific Samsung firmware version (PDA/CSC/MODEM) OR (AP/CSC/CP)"
+        required: false
+
+      DEBLOAT_LEVEL:
+        description: "Debloat level"
+        required: true
+        type: choice
+        options:
+          - none
+          - normal
+          - deep
+          - max
+        default: "max"
+
+      UNICA_MODS:
+        description: "UN1CA mods: none, all, or comma-separated names"
+        required: false
+        type: string
+        default: "none"
+
+      PATCH_SIDE_FINGERPRINT:
+        description: "Remove display FOD and enable side fingerprint (SDK 37.0 only)"
+        required: true
+        type: choice
+        options:
+          - "True"
+          - "False"
+        default: "False"
+
+      ENABLE_OTA:
+        description: "Enable built-in ROM OTA updater (FotaAgent)"
+        required: true
+        type: choice
+        options:
+          - "True"
+          - "False"
+        default: "False"
+
+jobs:
+  devices:
+    name: Select devices
+    runs-on: ubuntu-24.04
+    outputs:
+      stock: ${{ steps.pick.outputs.stock }}
+    steps:
+      - id: pick
+        env:
+          DEVICES: ${{ inputs.STOCK_DEVICES }}
+        run: |
+          LIST="$(printf '%s' "$DEVICES" | jq -Rc 'split(",") | map(gsub("\\s";"")) | map(select(length > 0)) | unique')"
+          [ "$LIST" != "[]" ] || { echo "::error::No devices given"; exit 1; }
+          echo "stock=$LIST" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: ${{ matrix.stock }}
+    needs: devices
+    strategy:
+      fail-fast: false
+      matrix:
+        stock: ${{ fromJSON(needs.devices.outputs.stock) }}
+    uses: ./.github/workflows/ProjectDozG.yml
+    with:
+      STOCK_DEVICE: ${{ matrix.stock }}
+      TARGET_DEVICE: ${{ inputs.TARGET_DEVICE }}
+      TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK: ${{ inputs.TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK }}
+      TARGET_FW_VERSION: ${{ inputs.TARGET_FW_VERSION }}
+      DEBLOAT_LEVEL: ${{ inputs.DEBLOAT_LEVEL }}
+      UNICA_MODS: ${{ inputs.UNICA_MODS }}
+      PATCH_SIDE_FINGERPRINT: ${{ inputs.PATCH_SIDE_FINGERPRINT }}
+      ENABLE_OTA: ${{ inputs.ENABLE_OTA }}
+    secrets: inherit

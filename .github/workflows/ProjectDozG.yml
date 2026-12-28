@@ -64,6 +64,33 @@ on:
           - "False"
         default: "False"
 
+  workflow_call:
+    inputs:
+      STOCK_DEVICE:
+        type: string
+        required: false
+      TARGET_DEVICE:
+        type: string
+        required: false
+      TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK:
+        type: string
+        required: false
+      TARGET_FW_VERSION:
+        type: string
+        required: false
+      DEBLOAT_LEVEL:
+        type: string
+        required: false
+      UNICA_MODS:
+        type: string
+        required: false
+      PATCH_SIDE_FINGERPRINT:
+        type: string
+        required: false
+      ENABLE_OTA:
+        type: string
+        required: false
+
 jobs:
   build:
     name: Start ProjectDozG Tools
