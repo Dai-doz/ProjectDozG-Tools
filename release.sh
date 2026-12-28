@@ -55,13 +55,35 @@ fi
 # Convert to JSON-safe string
 JSON_BODY=$(printf '%s' "$RELEASE_BODY" | python3 -c 'import json,sys; print(json.dumps(sys.stdin.read()))')
 
+# Prints the asset id, or nothing if every attempt failed. GitHub sometimes
+# answers large uploads with 502/504, so try again a few times.
 upload_release_asset() {
   local FILE="$1" NAME="$2" CONTENT_TYPE="$3"
-  curl -fsS -X POST \
-    "https://uploads.github.com/repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets?name=${NAME}" \
-    -H "Authorization: token $GIT_TOKEN" \
-    -H "Content-Type: ${CONTENT_TYPE}" \
-    -T "${FILE}" | jq -r '.id // empty'
+  local ASSETS="https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets"
+  local ATTEMPT RESPONSE ID OLD
+  for ATTEMPT in 1 2 3 4 5; do
+    if RESPONSE=$(curl -fsS -X POST \
+      "https://uploads.github.com/repos/${GITHUB_REPOSITORY}/releases/${RELEASE_ID}/assets?name=${NAME}" \
+      -H "Authorization: token $GIT_TOKEN" \
+      -H "Content-Type: ${CONTENT_TYPE}" \
+      -T "${FILE}"); then
+      ID=$(printf '%s' "$RESPONSE" | jq -r '.id // empty')
+      if [ -n "$ID" ]; then
+        echo "$ID"
+        return 0
+      fi
+    fi
+    [ "$ATTEMPT" -lt 5 ] || break
+    echo "Upload of ${NAME} failed, retrying (${ATTEMPT}/5)..." >&2
+    sleep $((ATTEMPT * 20))
+    # A failed upload can leave a partial asset that blocks the same name.
+    OLD=$(curl -fsS -H "Authorization: token $GIT_TOKEN" "${ASSETS}?per_page=100" \
+      | jq -r --arg name "$NAME" '.[] | select(.name == $name) | .id') || OLD=""
+    if [ -n "$OLD" ]; then
+      curl -fsS -X DELETE -H "Authorization: token $GIT_TOKEN" \
+        "https://api.github.com/repos/${GITHUB_REPOSITORY}/releases/assets/${OLD}" || true
+    fi
+  done
 }
 
 # Keeps the newest KEEP_RELEASES releases of this port and deletes older ones
