@@ -1,0 +1,4 @@
+id=fix_dex_navbar_crash
+name=Fix SystemUI crash on DeX / Wireless DeX / cast
+author=Dai-doz
+description=NavigationBarControllerImpl.onDisplayAddSystemDecorations() unconditionally throws a null NullPointerException for a non-taskbar external display (DeX, Wireless DeX, screen cast). Patches it to return instead, which stops the SystemUI crash loop these cause.
