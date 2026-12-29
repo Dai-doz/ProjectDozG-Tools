@@ -278,7 +278,7 @@
 
     move-result p1
 
-    if-eq p1, v7, :cond_1
+    if-ge p1, v7, :cond_1
 
     new-instance p0, Ljava/lang/StringBuilder;
 
@@ -540,14 +540,6 @@
     goto/16 :goto_0
 
     :cond_7
-    if-nez v4, :cond_8
-
-    const-string p0, "Missing <NumberOfKeyboxes> in keybox XML"
-
-    invoke-static {v0, p0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
-    return-void
-
     :cond_8
     invoke-virtual {p0}, Lio/mesalabs/unica/KeyProviderManager$DefaultKeyboxProvider;->hasKeybox()Z
 
@@ -649,7 +641,7 @@
 .end method
 
 .method public blacklist hasKeybox()Z
-    .locals 3
+    .locals 4
 
     iget-object v0, p0, Lio/mesalabs/unica/KeyProviderManager$DefaultKeyboxProvider;->keyboxData:Ljava/util/Map;
 
@@ -659,23 +651,10 @@
 
     move-result v0
 
-    const/4 v1, 0x0
+    const/4 v1, 0x1
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_0
 
-    iget-object v0, p0, Lio/mesalabs/unica/KeyProviderManager$DefaultKeyboxProvider;->keyboxData:Ljava/util/Map;
-
-    const-string v2, "RSA.PRIV"
-
-    invoke-interface {v0, v2}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    goto :goto_0
-
-    :cond_0
     iget-object v0, p0, Lio/mesalabs/unica/KeyProviderManager$DefaultKeyboxProvider;->keyboxData:Ljava/util/Map;
 
     const-string v2, "EC.CERT_1"
@@ -684,7 +663,22 @@
 
     move-result v0
 
-    if-eqz v0, :cond_2
+    if-eqz v0, :cond_0
+
+    return v1
+
+    :cond_0
+    iget-object v0, p0, Lio/mesalabs/unica/KeyProviderManager$DefaultKeyboxProvider;->keyboxData:Ljava/util/Map;
+
+    const-string v2, "RSA.PRIV"
+
+    invoke-interface {v0, v2}, Ljava/util/Map;->containsKey(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_1
 
     iget-object p0, p0, Lio/mesalabs/unica/KeyProviderManager$DefaultKeyboxProvider;->keyboxData:Ljava/util/Map;
 
@@ -694,16 +688,10 @@
 
     move-result p0
 
-    if-nez p0, :cond_1
+    if-eqz p0, :cond_1
 
-    goto :goto_0
+    return v1
 
     :cond_1
-    const/4 p0, 0x1
-
-    return p0
-
-    :cond_2
-    :goto_0
-    return v1
+    return v2
 .end method

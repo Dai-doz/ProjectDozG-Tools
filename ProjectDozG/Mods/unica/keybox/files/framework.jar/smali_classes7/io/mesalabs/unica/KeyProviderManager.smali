@@ -55,11 +55,15 @@
 
     invoke-direct {v0, v1}, Lio/mesalabs/unica/KeyProviderManager$DefaultKeyboxProvider;-><init>(Lio/mesalabs/unica/KeyProviderManager-IA;)V
 
+    invoke-interface {v0}, Lio/mesalabs/unica/IKeyboxProvider;->hasKeybox()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
     sput-object v0, Lio/mesalabs/unica/KeyProviderManager;->sInstance:Lio/mesalabs/unica/IKeyboxProvider;
 
     :cond_0
-    sget-object v0, Lio/mesalabs/unica/KeyProviderManager;->sInstance:Lio/mesalabs/unica/IKeyboxProvider;
-
     return-object v0
 .end method
 

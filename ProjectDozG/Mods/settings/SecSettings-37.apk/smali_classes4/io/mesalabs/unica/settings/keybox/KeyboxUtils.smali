@@ -101,7 +101,23 @@
     return v0
 .end method
 
-.method static synthetic lambda$setKeyboxPrefSummary$0(ILandroidx/preference/Preference;Landroid/content/Context;)V
+.method static synthetic lambda$setKeyboxPrefSummary$0(Landroid/content/Context;Landroid/os/Handler;Landroidx/preference/Preference;)V
+    .locals 2
+
+    invoke-static {p0}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils;->verifyKeybox(Landroid/content/Context;)I
+
+    move-result v0
+
+    new-instance v1, Lio/mesalabs/unica/settings/keybox/KeyboxUtils$$ExternalSyntheticLambda0;
+
+    invoke-direct {v1, v0, p2, p0}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils$$ExternalSyntheticLambda0;-><init>(ILandroidx/preference/Preference;Landroid/content/Context;)V
+
+    invoke-virtual {p1, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method
+
+.method static synthetic lambda$setKeyboxPrefSummary$1(ILandroidx/preference/Preference;Landroid/content/Context;)V
     .locals 5
 
     const-string v0, "unica_keybox_status_loaded"
@@ -160,22 +176,6 @@
     move-result p0
 
     invoke-virtual {p1, p0}, Landroidx/preference/Preference;->seslSetSummaryColor(I)V
-
-    return-void
-.end method
-
-.method static synthetic lambda$setKeyboxPrefSummary$1(Landroid/content/Context;Landroid/os/Handler;Landroidx/preference/Preference;)V
-    .locals 2
-
-    invoke-static {p0}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils;->verifyKeybox(Landroid/content/Context;)I
-
-    move-result v0
-
-    new-instance v1, Lio/mesalabs/unica/settings/keybox/KeyboxUtils$$ExternalSyntheticLambda1;
-
-    invoke-direct {v1, v0, p2, p0}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils$$ExternalSyntheticLambda1;-><init>(ILandroidx/preference/Preference;Landroid/content/Context;)V
-
-    invoke-virtual {p1, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
     return-void
 .end method
@@ -431,9 +431,9 @@
 
     move-result-object v0
 
-    new-instance v1, Lio/mesalabs/unica/settings/keybox/KeyboxUtils$$ExternalSyntheticLambda0;
+    new-instance v1, Lio/mesalabs/unica/settings/keybox/KeyboxUtils$$ExternalSyntheticLambda1;
 
-    invoke-direct {v1, p0, v0, p1}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils$$ExternalSyntheticLambda0;-><init>(Landroid/content/Context;Landroid/os/Handler;Landroidx/preference/Preference;)V
+    invoke-direct {v1, p0, v0, p1}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils$$ExternalSyntheticLambda1;-><init>(Landroid/content/Context;Landroid/os/Handler;Landroidx/preference/Preference;)V
 
     invoke-static {v1}, Lcom/android/settingslib/utils/ThreadUtils;->postOnBackgroundThread(Ljava/lang/Runnable;)Lcom/google/common/util/concurrent/ListenableFuture;
 
@@ -655,7 +655,7 @@
 
     const/4 v8, 0x0
 
-    const/4 v11, -0x1
+    const/4 v11, 0x0
 
     goto/16 :goto_3
 
@@ -681,11 +681,23 @@
 
     move-result-object v5
 
+    if-eqz v5, :cond_1
+
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v9
+
+    if-nez v9, :cond_1
+
     invoke-virtual {v6, v5}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
     move-result v5
 
     if-nez v5, :cond_1
+
+    const/4 v5, 0x3
+
+    invoke-static {v1, v5}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils;->showToast(Landroid/content/Context;I)V
 
     return v16
 
@@ -740,9 +752,18 @@
 
     move-result v6
 
+    if-nez v6, :cond_ec
+
+    const-string v6, "ec"
+
+    invoke-virtual {v6, v5}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v6
+
     if-eqz v6, :cond_3
 
-    move-object v10, v5
+    :cond_ec
+    move-object v10, v13
 
     move/from16 v13, v21
 
@@ -797,11 +818,23 @@
 
     move-result-object v5
 
+    if-eqz v5, :cond_5
+
+    invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v9
+
+    if-nez v9, :cond_5
+
     invoke-virtual {v6, v5}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
     move-result v5
 
     if-nez v5, :cond_5
+
+    const/4 v5, 0x3
+
+    invoke-static {v1, v5}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils;->showToast(Landroid/content/Context;I)V
 
     return v16
 
@@ -903,32 +936,45 @@
 
     move/from16 v21, v13
 
-    if-ne v11, v5, :cond_10
+    const/4 v5, -0x1
 
-    if-eqz v20, :cond_10
+    if-lt v11, v5, :cond_f
 
-    if-eqz v21, :cond_10
+    if-eqz v11, :cond_f
 
-    if-eqz v14, :cond_10
+    move/from16 v5, v20
 
-    if-nez v15, :cond_b
+    move/from16 v6, v21
 
-    goto :goto_8
+    if-ne v5, v6, :cond_f
 
-    :cond_b
+    if-ne v14, v15, :cond_f
+
+    if-nez v5, :cond_has_ec
+
+    if-eqz v14, :cond_f
+
+    :cond_has_ec
+    if-eqz v5, :cond_check_rsa
+
     invoke-virtual {v0}, Ljava/util/ArrayList;->isEmpty()Z
 
-    move-result v5
+    move-result v6
 
-    if-nez v5, :cond_f
+    if-eqz v6, :cond_check_rsa
+
+    goto :goto_6
+
+    :cond_check_rsa
+    if-eqz v14, :cond_c
 
     invoke-virtual {v4}, Ljava/util/ArrayList;->isEmpty()Z
 
-    move-result v5
+    move-result v6
 
-    if-eqz v5, :cond_c
+    if-eqz v6, :cond_c
 
-    goto :goto_7
+    goto :goto_6
 
     :cond_c
     const-string v5, "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAr7bHgiuxpwHsK7Qui8xUFmOr75gvMsd/dTEDDJdSSxtf6An7xyqpRR90PL2abxM1dEqlXnf2tqw1Ne4Xwl5jlRfdnJLmN0pTy/4lj4/7tv0Sk3iiKkypnEUtR6WfMgH0QZfKHM1+di+y9TFRtv6y//0rb+T+W8a9nsNL/ggjnar86461qO0rOs2cXjp3kOG1FEJ5MVmFmBGtnrKpa73XpXyTqRxB/M0n1n/W9nGqC4FSYa04T6N5RIZGBN2z2MT5IKGbFlbC8UrW0DxW7AYImQQcHtGl/m00QLVWutHQoVJYnFPlXTcHYvASLu+RhhsbDmxMgJJ0mcDpvsC4PjvB+TxywElgS70vE0XmLD+OJtvsBslHZvPBKCOdT0MS+tgSOIfga+z1Z1g7+DVagf7quvmag8jfPioyKvxnK/EgsTUVi2ghzq8wm27ud/mIM7AY2qEORR8Go3TVB4HzWQgpZrt3i5MIlCaY504LzSRiigHCzAPlHws+W0rB5N+er5/2pJKnfBSDiCiFAVtCLOZ7gLiMm0jhO2B6tUXHI/+MRPjy02i59lINMRRev56GKtcd9qO/0kUJWdZTdA2XoS82ixPvZtXQpUpuL12ab+9EaDK8Z4RHJYYfCT3Q5vNAXaiWQ+8PTWm2QgBR/bkwSWc+NpUFgNPN9PvQi8WEg5UmAGMCAwEAAQ=="
@@ -946,6 +992,8 @@
     move-result-object v7
 
     :try_start_5
+    if-eqz v20, :cond_rsa_only
+
     invoke-virtual {v0}, Ljava/util/ArrayList;->getLast()Ljava/lang/Object;
 
     move-result-object v0
@@ -964,6 +1012,19 @@
 
     move-result-object v0
 
+    goto :goto_ec_done
+
+    :cond_rsa_only
+    const/4 v0, 0x0
+
+    :goto_ec_done
+    if-nez v14, :cond_b
+
+    move-object v4, v0
+
+    goto :goto_8
+
+    :cond_b
     invoke-virtual {v4}, Ljava/util/ArrayList;->getLast()Ljava/lang/Object;
 
     move-result-object v4
@@ -982,6 +1043,12 @@
 
     move-result-object v4
 
+    if-nez v0, :cond_both
+
+    move-object v0, v4
+
+    :cond_both
+    :goto_8
     invoke-static {v0, v5}, Ljava/util/Arrays;->equals([B[B)Z
 
     move-result v6
@@ -1031,21 +1098,21 @@
 
     invoke-static {v1, v5}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils;->showToast(Landroid/content/Context;I)V
 
-    :goto_6
+    :goto_5
     const/16 v16, 0x0
 
     return v16
 
-    :cond_f
-    :goto_7
+    :cond_e
+    :goto_6
     const/4 v5, 0x3
 
     invoke-static {v1, v5}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils;->showToast(Landroid/content/Context;I)V
 
     return v16
 
-    :cond_10
-    :goto_8
+    :cond_f
+    :goto_7
     const/4 v5, 0x3
 
     invoke-static {v1, v5}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils;->showToast(Landroid/content/Context;I)V
@@ -1061,7 +1128,9 @@
 
     invoke-static {v1, v2}, Lio/mesalabs/unica/settings/keybox/KeyboxUtils;->showToast(Landroid/content/Context;I)V
 
-    goto :goto_6
+    goto :goto_5
+
+    nop
 
     :sswitch_data_0
     .sparse-switch
@@ -1151,15 +1220,19 @@
 
     if-eqz p0, :cond_1
 
-    invoke-interface {v4}, Lorg/xmlpull/v1/XmlPullParser;->next()I
-
-    invoke-interface {v4}, Lorg/xmlpull/v1/XmlPullParser;->getText()Ljava/lang/String;
+    invoke-interface {v4}, Lorg/xmlpull/v1/XmlPullParser;->nextText()Ljava/lang/String;
 
     move-result-object p0
 
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v5
+
+    if-nez v5, :cond_1
 
     invoke-virtual {v3, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
     :try_end_0
@@ -1339,6 +1412,18 @@
 
     move-result-object v4
 
+    :try_start_valid
+    invoke-virtual {v4}, Ljava/security/cert/X509Certificate;->checkValidity()V
+    :try_end_valid
+    .catch Ljava/security/cert/CertificateExpiredException; {:try_start_valid .. :try_end_valid} :catch_expired
+    .catch Ljava/security/cert/CertificateNotYetValidException; {:try_start_valid .. :try_end_valid} :catch_expired
+
+    goto :goto_valid
+
+    :catch_expired
+    return v5
+
+    :goto_valid
     invoke-virtual {v4}, Ljava/security/cert/X509Certificate;->getSerialNumber()Ljava/math/BigInteger;
 
     move-result-object v4

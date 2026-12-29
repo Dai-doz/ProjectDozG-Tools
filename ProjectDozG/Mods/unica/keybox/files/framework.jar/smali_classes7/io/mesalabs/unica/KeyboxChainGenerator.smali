@@ -1334,14 +1334,15 @@
 
     move-result v0
 
-    if-eqz v0, :cond_10
+    const-string v11, "RSA"
 
-    new-instance v0, Lcom/android/internal/org/bouncycastle/operator/jcajce/JcaContentSignerBuilder;
+    const-string v12, "EC"
 
-    const-string v1, "SHA256withRSA"
+    if-nez v0, :cond_10
 
-    invoke-direct {v0, v1}, Lcom/android/internal/org/bouncycastle/operator/jcajce/JcaContentSignerBuilder;-><init>(Ljava/lang/String;)V
+    move-object v11, v12
 
+    :cond_10
     if-nez v2, :cond_e
 
     invoke-virtual/range {p0 .. p0}, Ljava/security/KeyPair;->getPrivate()Ljava/security/PrivateKey;
@@ -1368,60 +1369,72 @@
     goto :goto_5
 
     :cond_f
-    invoke-static {v7}, Lio/mesalabs/unica/KeyboxUtils;->fetchPrivateKeyFromKeybox(Ljava/lang/String;)Ljava/security/PrivateKey;
+    invoke-static {}, Lio/mesalabs/unica/KeyProviderManager;->getProvider()Lio/mesalabs/unica/IKeyboxProvider;
+
+    move-result-object v13
+
+    const-string v14, "RSA"
+
+    invoke-virtual {v14, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v14
+
+    if-eqz v14, :cond_f1
+
+    invoke-interface {v13}, Lio/mesalabs/unica/IKeyboxProvider;->getRsaPrivateKey()Ljava/lang/String;
+
+    move-result-object v13
+
+    if-nez v13, :cond_f2
+
+    move-object v11, v12
+
+    goto :goto_4b
+
+    :cond_f1
+    invoke-interface {v13}, Lio/mesalabs/unica/IKeyboxProvider;->getEcPrivateKey()Ljava/lang/String;
+
+    move-result-object v13
+
+    if-nez v13, :cond_f2
+
+    const-string v11, "RSA"
+
+    :cond_f2
+    :goto_4b
+    invoke-static {v11}, Lio/mesalabs/unica/KeyboxUtils;->fetchPrivateKeyFromKeybox(Ljava/lang/String;)Ljava/security/PrivateKey;
 
     move-result-object v1
 
     :goto_5
-    invoke-virtual {v0, v1}, Lcom/android/internal/org/bouncycastle/operator/jcajce/JcaContentSignerBuilder;->build(Ljava/security/PrivateKey;)Lcom/android/internal/org/bouncycastle/operator/ContentSigner;
+    invoke-interface {v1}, Ljava/security/PrivateKey;->getAlgorithm()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v12
 
-    goto :goto_7
+    const-string v13, "RSA"
 
-    :cond_10
-    new-instance v0, Lcom/android/internal/org/bouncycastle/operator/jcajce/JcaContentSignerBuilder;
+    invoke-virtual {v13, v12}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
-    const-string v1, "SHA256withECDSA"
+    move-result v12
 
-    invoke-direct {v0, v1}, Lcom/android/internal/org/bouncycastle/operator/jcajce/JcaContentSignerBuilder;-><init>(Ljava/lang/String;)V
+    if-eqz v12, :cond_11
 
-    if-nez v2, :cond_11
-
-    invoke-virtual/range {p0 .. p0}, Ljava/security/KeyPair;->getPrivate()Ljava/security/PrivateKey;
-
-    move-result-object v1
+    const-string v12, "SHA256withRSA"
 
     goto :goto_6
 
     :cond_11
-    if-eqz v3, :cond_12
-
-    invoke-static/range {p1 .. p1}, Lio/mesalabs/unica/KeyboxUtils;->fetchKeyData(Landroid/system/keystore2/KeyDescriptor;)Landroid/util/Pair;
-
-    move-result-object v1
-
-    iget-object v1, v1, Landroid/util/Pair;->first:Ljava/lang/Object;
-
-    check-cast v1, Ljava/security/KeyPair;
-
-    invoke-virtual {v1}, Ljava/security/KeyPair;->getPrivate()Ljava/security/PrivateKey;
-
-    move-result-object v1
-
-    goto :goto_6
-
-    :cond_12
-    invoke-static {v8}, Lio/mesalabs/unica/KeyboxUtils;->fetchPrivateKeyFromKeybox(Ljava/lang/String;)Ljava/security/PrivateKey;
-
-    move-result-object v1
+    const-string v12, "SHA256withECDSA"
 
     :goto_6
+    new-instance v0, Lcom/android/internal/org/bouncycastle/operator/jcajce/JcaContentSignerBuilder;
+
+    invoke-direct {v0, v12}, Lcom/android/internal/org/bouncycastle/operator/jcajce/JcaContentSignerBuilder;-><init>(Ljava/lang/String;)V
+
     invoke-virtual {v0, v1}, Lcom/android/internal/org/bouncycastle/operator/jcajce/JcaContentSignerBuilder;->build(Ljava/security/PrivateKey;)Lcom/android/internal/org/bouncycastle/operator/ContentSigner;
 
     move-result-object v0
 
-    :goto_7
     invoke-virtual {v10, v0}, Lcom/android/internal/org/bouncycastle/cert/X509v3CertificateBuilder;->build(Lcom/android/internal/org/bouncycastle/operator/ContentSigner;)Lcom/android/internal/org/bouncycastle/cert/X509CertificateHolder;
 
     move-result-object v0
@@ -1440,15 +1453,7 @@
 
     if-nez v3, :cond_13
 
-    invoke-virtual {v0}, Ljava/security/cert/Certificate;->getPublicKey()Ljava/security/PublicKey;
-
-    move-result-object v0
-
-    invoke-interface {v0}, Ljava/security/PublicKey;->getAlgorithm()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {v0}, Lio/mesalabs/unica/KeyboxUtils;->fetchCertificateChainFromKeybox(Ljava/lang/String;)Ljava/util/List;
+    invoke-static {v11}, Lio/mesalabs/unica/KeyboxUtils;->fetchCertificateChainFromKeybox(Ljava/lang/String;)Ljava/util/List;
 
     move-result-object v0
 

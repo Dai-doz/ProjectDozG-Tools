@@ -101,6 +101,10 @@
         }
     .end annotation
 
+    invoke-static {p0}, Lio/mesalabs/unica/KeyboxUtils;->resolveAlgorithm(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
     invoke-static {}, Lio/mesalabs/unica/KeyProviderManager;->getProvider()Lio/mesalabs/unica/IKeyboxProvider;
 
     move-result-object v0
@@ -159,6 +163,10 @@
             Ljava/lang/Exception;
         }
     .end annotation
+
+    invoke-static {p0}, Lio/mesalabs/unica/KeyboxUtils;->resolveAlgorithm(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     invoke-static {}, Lio/mesalabs/unica/KeyProviderManager;->getProvider()Lio/mesalabs/unica/IKeyboxProvider;
 
@@ -268,6 +276,10 @@
             Ljava/lang/Exception;
         }
     .end annotation
+
+    invoke-static {p0}, Lio/mesalabs/unica/KeyboxUtils;->resolveAlgorithm(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     invoke-static {}, Lio/mesalabs/unica/KeyProviderManager;->getProvider()Lio/mesalabs/unica/IKeyboxProvider;
 
@@ -2110,6 +2122,44 @@
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     throw p0
+.end method
+
+.method private static blacklist resolveAlgorithm(Ljava/lang/String;)Ljava/lang/String;
+    .locals 3
+
+    invoke-static {}, Lio/mesalabs/unica/KeyProviderManager;->getProvider()Lio/mesalabs/unica/IKeyboxProvider;
+
+    move-result-object v0
+
+    const-string v1, "EC"
+
+    invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    invoke-interface {v0}, Lio/mesalabs/unica/IKeyboxProvider;->getEcPrivateKey()Ljava/lang/String;
+
+    move-result-object v0
+
+    if-nez v0, :cond_1
+
+    const-string v1, "RSA"
+
+    return-object v1
+
+    :cond_0
+    invoke-interface {v0}, Lio/mesalabs/unica/IKeyboxProvider;->getRsaPrivateKey()Ljava/lang/String;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    return-object p0
+
+    :cond_1
+    return-object v1
 .end method
 
 .method static blacklist simulateHardwareDelay(IZ)V
