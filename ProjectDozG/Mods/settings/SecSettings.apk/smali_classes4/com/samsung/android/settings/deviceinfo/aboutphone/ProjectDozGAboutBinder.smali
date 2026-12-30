@@ -146,6 +146,10 @@
 
     invoke-static {p0, v0, v3}, Lcom/samsung/android/settings/deviceinfo/aboutphone/ProjectDozGAboutBinder;->startTask(Landroid/view/View;Landroid/content/Context;I)V
 
+    const/4 v3, 0x3
+
+    invoke-static {p0, v0, v3}, Lcom/samsung/android/settings/deviceinfo/aboutphone/ProjectDozGAboutBinder;->startTask(Landroid/view/View;Landroid/content/Context;I)V
+
     :ret
     return-void
 .end method

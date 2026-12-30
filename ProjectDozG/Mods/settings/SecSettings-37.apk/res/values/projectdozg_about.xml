@@ -4,6 +4,13 @@
     <string name="projectdozg_about_rom_label">ROM name</string>
     <string name="unica_about_style_title">ColorOS style About page</string>
     <string name="unica_about_style_summary">Use the ColorOS-style About phone layout with device cards and a festive background. Turn off to return to the stock One UI About page.</string>
+    <string name="unica_about_background_title">About page background</string>
+    <string name="unica_about_background_summary">Choose a custom image for the ColorOS-style About page</string>
+    <string name="unica_about_background_summary_custom">Custom image selected. Tap to change.</string>
+    <string name="unica_about_background_reset_title">Reset About page background</string>
+    <string name="unica_about_background_toast_loaded">Background image updated.</string>
+    <string name="unica_about_background_toast_error">Could not load image. Choose a valid image file.</string>
+    <string name="unica_about_background_toast_cleared">Background image reset.</string>
     <color name="projectdozg_about_hero_fallback">#ffbf2025</color>
     <color name="projectdozg_about_hero_text">#ffffffff</color>
     <color name="projectdozg_about_hero_subtitle">#ffffe9d2</color>
