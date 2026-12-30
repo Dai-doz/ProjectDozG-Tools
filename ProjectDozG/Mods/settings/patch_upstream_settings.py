@@ -265,6 +265,172 @@ def patch_fingerprint_gestures(root: Path) -> None:
     replace_method_return(rune, "supportFingerPrint(Landroid/content/Context;)Z", 1)
 
 
+ABOUT_PACKAGE = "com/samsung/android/settings/deviceinfo/aboutphone"
+ABOUT_PACKAGE_DOT = "com.samsung.android.settings.deviceinfo.aboutphone"
+ABOUT_UTILS = f"L{ABOUT_PACKAGE}/ProjectDozGAboutUtils;"
+ABOUT_BINDER = f"L{ABOUT_PACKAGE}/ProjectDozGAboutBinder;"
+ABOUT_HEADER = f"L{ABOUT_PACKAGE}/DeviceInfoHeader;"
+
+
+def patch_about_coloros(root: Path) -> None:
+    controller = find_smali(root, "DeviceInfoHeaderPreferenceController.smali")
+    if controller is None:
+        log("Skipping About style, DeviceInfoHeaderPreferenceController missing")
+        return
+    text = controller.read_text(encoding="utf-8")
+    bounds = method_bounds(text, "displayPreference(Landroidx/preference/PreferenceScreen;)V")
+    if bounds is None:
+        log("Skipping About style, displayPreference missing")
+        return
+    start, end = bounds
+    block = text[start:end]
+    original = block
+
+    if "resolveHeaderLayout" not in block:
+        inflate_pattern = re.compile(
+            r"(?m)^(?P<indent>    )const (?P<layout>v\d+), 0x7f0e[0-9a-f]+\n\n"
+            r"(?P=indent)const/4 (?P<temp>v\d+), 0x0\n\n"
+            r"(?P=indent)invoke-virtual \{(?P<inflater>v\d+), (?P=layout), (?P=temp)\}, "
+            r"Landroid/view/LayoutInflater;->inflate\(ILandroid/view/ViewGroup;\)"
+            r"Landroid/view/View;"
+        )
+        match = inflate_pattern.search(block)
+        if match is None:
+            log("Skipping About header, inflate anchor not found")
+        else:
+            indent = match.group("indent")
+            replacement = (
+                f"{indent}invoke-virtual {{{match.group('inflater')}}}, "
+                "Landroid/view/LayoutInflater;->getContext()Landroid/content/Context;\n\n"
+                f"{indent}move-result-object {match.group('temp')}\n\n"
+                f"{indent}invoke-static {{{match.group('temp')}}}, {ABOUT_UTILS}->"
+                "resolveHeaderLayout(Landroid/content/Context;)I\n\n"
+                f"{indent}move-result {match.group('layout')}\n\n"
+                f"{indent}const/4 {match.group('temp')}, 0x0\n\n"
+                f"{indent}invoke-virtual {{{match.group('inflater')}, {match.group('layout')}, "
+                f"{match.group('temp')}}}, "
+                "Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;)"
+                "Landroid/view/View;"
+            )
+            block = block[: match.start()] + replacement + block[match.end() :]
+
+    if "ProjectDozGAboutBinder;->bindIfEnabled" not in block:
+        anchor = re.compile(
+            r"(?m)^(    iget-object (?P<view>v\d+), (?P<header>v\d+), "
+            r"Lcom/samsung/android/settings/deviceinfo/aboutphone/DeviceInfoHeader;->"
+            r"mHeaderView:Landroid/view/View;\n\n)"
+            r"(?=    new-instance \w+, Lcom/android/settingslib/widget/LayoutPreference;)"
+        )
+        match = anchor.search(block)
+        if match is None:
+            log("Skipping About binder, header view anchor not found")
+        else:
+            hook = (
+                f"    invoke-static {{{match.group('view')}}}, {ABOUT_BINDER}->"
+                "bindIfEnabled(Landroid/view/View;)V\n\n"
+            )
+            block = block[: match.end()] + hook + block[match.end() :]
+
+    if block != original:
+        text = text[:start] + block + text[end:]
+
+    init_chart = (
+        f"invoke-virtual {{v2}}, {ABOUT_HEADER}->initInfoChart()V"
+    )
+    init_chart_static = (
+        f"invoke-static {{v2}}, {ABOUT_UTILS}->"
+        "initStockInfoChartIfNeeded(Lcom/samsung/android/settings/deviceinfo/aboutphone/"
+        "DeviceInfoHeader;)V"
+    )
+    if init_chart in text:
+        text = text.replace(init_chart, init_chart_static, 1)
+
+    init_image = (
+        f"invoke-virtual {{v2}}, {ABOUT_HEADER}->initDeviceImage()V"
+    )
+    init_image_static = (
+        f"invoke-static {{v2}}, {ABOUT_UTILS}->"
+        "initStockDeviceImageIfNeeded(Lcom/samsung/android/settings/deviceinfo/aboutphone/"
+        "DeviceInfoHeader;)V"
+    )
+    if init_image in text:
+        text = text.replace(init_image, init_image_static, 1)
+
+    name_bounds = method_bounds(text, "setDeviceName(Ljava/lang/String;)V")
+    if name_bounds is not None:
+        name_start, name_end = name_bounds
+        name_block = text[name_start:name_end]
+        if "projectdozg_name_fallback_ok" not in name_block:
+            locals_match = re.search(r"(?m)^([ \t]*)\.locals ([0-9]+)$", name_block)
+            if locals_match is not None:
+                indent = locals_match.group(1)
+                local_count = max(int(locals_match.group(2)), 2)
+                if local_count != int(locals_match.group(2)):
+                    name_block = (
+                        name_block[: locals_match.start(2)]
+                        + str(local_count)
+                        + name_block[locals_match.end(2) :]
+                    )
+                    locals_match = re.search(r"(?m)^([ \t]*)\.locals ([0-9]+)$", name_block)
+                    assert locals_match is not None
+                fallback = (
+                    f"\n\n{indent}invoke-static {{p1}}, "
+                    "Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z\n\n"
+                    f"{indent}move-result v1\n\n"
+                    f"{indent}if-eqz v1, :projectdozg_name_fallback_ok\n\n"
+                    f"{indent}invoke-static {{}}, {ABOUT_UTILS}->isColorOsStyleEnabled()Z\n\n"
+                    f"{indent}move-result v1\n\n"
+                    f"{indent}if-eqz v1, :projectdozg_name_fallback_ok\n\n"
+                    f"{indent}sget-object p1, Landroid/os/Build;->MODEL:Ljava/lang/String;\n\n"
+                    f"{indent}:projectdozg_name_fallback_ok"
+                )
+                name_block = (
+                    name_block[: locals_match.end()] + fallback + name_block[locals_match.end() :]
+                )
+                text = text[:name_start] + name_block + text[name_end:]
+
+    controller.write_text(text, encoding="utf-8")
+
+    fragment = find_smali(root, "SecMyDeviceInfoFragment.smali")
+    if fragment is None:
+        log("Skipping About style, SecMyDeviceInfoFragment missing")
+        return
+    text = fragment.read_text(encoding="utf-8")
+
+    bounds = method_bounds(text, "getPreferenceScreenResId()I")
+    if bounds is not None:
+        start, end = bounds
+        header = text[start:end].splitlines()[0]
+        replacement = (
+            f"{header}\n"
+            "    .locals 1\n\n"
+            "    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->"
+            "getContext()Landroid/content/Context;\n\n"
+            "    move-result-object v0\n\n"
+            f"    invoke-static {{v0}}, {ABOUT_UTILS}->"
+            "resolveAboutPreferenceScreenResId(Landroid/content/Context;)I\n\n"
+            "    move-result v0\n\n"
+            "    return v0\n"
+            ".end method"
+        )
+        if text[start:end].strip() != replacement.strip():
+            text = text[:start] + replacement + text[end:]
+
+    fragment_init = (
+        f"invoke-virtual {{p0}}, {ABOUT_HEADER}->initInfoChart()V"
+    )
+    fragment_init_static = (
+        f"invoke-static {{p0}}, {ABOUT_UTILS}->"
+        "initStockInfoChartIfNeeded(Lcom/samsung/android/settings/deviceinfo/aboutphone/"
+        "DeviceInfoHeader;)V"
+    )
+    if fragment_init in text:
+        text = text.replace(fragment_init, fragment_init_static, 1)
+
+    fragment.write_text(text, encoding="utf-8")
+    log("Hooked ColorOS About style with stock fallback")
+
+
 def patch_settings(root: Path, firmware: Path) -> None:
     oneui = find_smali(root, "OneUIVersionPreferenceController.smali")
     replace_method_return(oneui, "isDeviceWithMicroVersion()Z", 1)
@@ -275,6 +441,7 @@ def patch_settings(root: Path, firmware: Path) -> None:
     patch_motion_smoothness(root)
     patch_fingerprint_gestures(root)
     patch_ota_reference(root, firmware)
+    patch_about_coloros(root)
 
 
 def patch_intelligence(root: Path) -> None:

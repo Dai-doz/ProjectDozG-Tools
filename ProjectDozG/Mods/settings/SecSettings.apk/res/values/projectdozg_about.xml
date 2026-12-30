@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="projectdozg_about_processor_label">Processor</string>
+    <string name="projectdozg_about_rom_label">ROM name</string>
+    <string name="unica_about_style_title">ColorOS style About page</string>
+    <string name="unica_about_style_summary">Use the ColorOS-style About phone layout with device cards and a festive background. Turn off to return to the stock One UI About page.</string>
+    <color name="projectdozg_about_hero_fallback">#ffbf2025</color>
+    <color name="projectdozg_about_hero_text">#ffffffff</color>
+    <color name="projectdozg_about_hero_subtitle">#ffffe9d2</color>
+</resources>

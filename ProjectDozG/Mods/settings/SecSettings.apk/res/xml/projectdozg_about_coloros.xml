@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/sec_about_settings" android:key="my_device_info_pref_screen" settings:hierarchicalParentFragment="com.android.settings.homepage.TopLevelSettings" settings:keywords="@string/keywords_about_settings" settings:topLevelPreferenceKey="top_level_about_phone"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference android:order="0" settings:height="0.0dip" settings:roundStroke="top_left|top_right" />
+    <Preference android:title="@string/sec_intelligence_service_button_more" android:key="projectdozg_about_more" android:order="100" android:fragment="com.samsung.android.settings.deviceinfo.aboutphone.ProjectDozGAboutMoreFragment" />
+</PreferenceScreen>
