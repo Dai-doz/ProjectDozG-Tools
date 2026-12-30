@@ -158,6 +158,19 @@ APPLY_STOCK_CONFIG() {
 	rm -rf ${EXTRACTED_FIRM_DIR}/product/overlay/SystemUI*auto_generated_rro_product.apk
 	rm -rf ${EXTRACTED_FIRM_DIR}/product/overlay/TeleService*auto_generated_rro_product.apk
 
+	# Some paths a Stock/ file is about to be placed at may already be a
+	# dangling symlink on the donor firmware (e.g. a binary symlinked into
+	# an APEX that isn't extracted here). cp refuses to write through those
+	# as a safety check, so clear any that are in the way first.
+	if [ -d "${DEVICES_DIR}/$DEVICE_CODENAME/Stock" ]; then
+		while IFS= read -r -d '' REL; do
+			local STOCK_DEST="${EXTRACTED_FIRM_DIR}/${REL#./}"
+			if [ -L "$STOCK_DEST" ] && [ ! -e "$STOCK_DEST" ]; then
+				rm -f "$STOCK_DEST"
+			fi
+		done < <(cd "${DEVICES_DIR}/$DEVICE_CODENAME/Stock" && find . -type f -print0)
+	fi
+
 	cp -a "${DEVICES_DIR}/$DEVICE_CODENAME/Stock/." "${EXTRACTED_FIRM_DIR}/"
 
     if [ -d "${DEVICES_DIR}/${DEVICE_CODENAME}/extra" ]; then
