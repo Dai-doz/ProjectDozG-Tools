@@ -127,6 +127,16 @@ APPLY_UNICA_MODS() {
         $HAS_FOTA || SELECTED+=("fotaagent")
     fi
 
+    # Always apply the DeX/Wireless DeX/cast SystemUI crash fix. It's a
+    # correctness fix for a real crash, not an optional feature, so it
+    # shouldn't need to be requested via UNICA_MODS (same reasoning as
+    # fotaagent above, just not tied to a feature flag).
+    local HAS_DEX_FIX=false
+    for MOD in "${SELECTED[@]}"; do
+        [ "$MOD" = "fix_dex_navbar_crash" ] && HAS_DEX_FIX=true
+    done
+    $HAS_DEX_FIX || SELECTED+=("fix_dex_navbar_crash")
+
     if [ "${#SELECTED[@]}" -eq 0 ]; then
         echo "- No UN1CA mods requested."
         return 0
