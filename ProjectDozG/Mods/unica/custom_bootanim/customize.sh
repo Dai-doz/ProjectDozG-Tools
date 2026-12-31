@@ -4,9 +4,9 @@ SHA256="65c67b4d3b1934784be049794570005776b830cce361c71304fc51d137578938"
 TMP="$(mktemp -d)"
 
 LOG "- Downloading the ProjectUI9 boot animation runtime"
-curl -fL -s --retry 3 -o "$TMP/projectui.zip" "$URL" || { LOGE "Download failed: $URL"; return 1; }
-echo "$SHA256  $TMP/projectui.zip" | sha256sum -c --status || { LOGE "Checksum mismatch"; return 1; }
-unzip -q "$TMP/projectui.zip" "runtime/*" "lib/bootanim.sh" -d "$TMP" || return 1
+curl -fL -s --retry 3 -o "$TMP/projectdozg.zip" "$URL" || { LOGE "Download failed: $URL"; return 1; }
+echo "$SHA256  $TMP/projectdozg.zip" | sha256sum -c --status || { LOGE "Checksum mismatch"; return 1; }
+unzip -q "$TMP/projectdozg.zip" "runtime/*" "lib/bootanim.sh" -d "$TMP" || return 1
 
 ADD_BOOTANIM_FILE() { # source, destination under /system, mode, label
     mkdir -p "$(dirname "$WORK_DIR/system/system/$2")"

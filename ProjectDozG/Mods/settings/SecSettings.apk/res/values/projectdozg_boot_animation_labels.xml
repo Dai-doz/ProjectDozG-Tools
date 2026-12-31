@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="projectdozg_boot_animation_choose_main">Choose opening</string>
+    <string name="projectdozg_boot_animation_choose_loop">Choose loop</string>
+    <string name="projectdozg_boot_animation_toast">Will be applied on the next boot</string>
+    <string name="projectdozg_boot_animation_fps_title">Frame rate</string>
+    <string name="projectdozg_boot_animation_fps_hint">Enter frames per second (1-120)</string>
+    <string name="projectdozg_boot_animation_fps_default">30</string>
+    <string name="projectdozg_boot_animation_convert">Convert</string>
+    <string name="projectdozg_boot_animation_loading">Loading...</string>
+    <string name="projectdozg_boot_animation_processing">Processing...</string>
+    <string name="projectdozg_boot_animation_preview_unavailable">Preview unavailable</string>
+    <string name="projectdozg_boot_animation_error_unsupported">Unsupported or unreadable file</string>
+    <string name="projectdozg_boot_animation_error_fps">Enter a whole number from 1 to 120</string>
+    <string name="projectdozg_boot_animation_error_convert">Could not create bootanimation</string>
+    <string name="projectdozg_boot_animation_error_restore">Could not restore bootanimation</string>
+    <string name="projectdozg_boot_animation_error_watcher">Boot animation service unavailable</string>
+    <string name="projectdozg_boot_animation_title">Custom bootanimation</string>
+    <string name="projectdozg_boot_animation_restore">Restore</string>
+</resources>

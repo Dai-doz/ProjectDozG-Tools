@@ -1,4 +1,4 @@
-.class public final Lcom/projectui/unlock/UnlockItemState;
+.class public final Lcom/projectdozg/unlock/UnlockItemState;
 .super Ljava/lang/Object;
 .source "UnlockItemState.java"
 
@@ -39,7 +39,7 @@
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     .line 22
-    iput-object p1, p0, Lcom/projectui/unlock/UnlockItemState;->view:Landroid/view/View;
+    iput-object p1, p0, Lcom/projectdozg/unlock/UnlockItemState;->view:Landroid/view/View;
 
     .line 23
     return-void
@@ -51,7 +51,7 @@
     .registers 10
 
     .line 26
-    iget-object v0, p0, Lcom/projectui/unlock/UnlockItemState;->view:Landroid/view/View;
+    iget-object v0, p0, Lcom/projectdozg/unlock/UnlockItemState;->view:Landroid/view/View;
 
     .line 27
     if-nez v0, :cond_5
@@ -61,10 +61,10 @@
 
     .line 30
     :cond_5
-    iget v1, p0, Lcom/projectui/unlock/UnlockItemState;->x:F
+    iget v1, p0, Lcom/projectdozg/unlock/UnlockItemState;->x:F
 
     .line 31
-    iget-boolean v2, p0, Lcom/projectui/unlock/UnlockItemState;->dock:Z
+    iget-boolean v2, p0, Lcom/projectdozg/unlock/UnlockItemState;->dock:Z
 
     const/4 v3, 0x0
 
@@ -75,7 +75,7 @@
     .line 32
     sub-float p2, v4, v1
 
-    iget v2, p0, Lcom/projectui/unlock/UnlockItemState;->dy:F
+    iget v2, p0, Lcom/projectdozg/unlock/UnlockItemState;->dy:F
 
     mul-float/2addr p2, v2
 
@@ -98,9 +98,9 @@
     add-float/2addr p2, v4
 
     .line 37
-    iget v2, p0, Lcom/projectui/unlock/UnlockItemState;->ax:F
+    iget v2, p0, Lcom/projectdozg/unlock/UnlockItemState;->ax:F
 
-    iget v5, p0, Lcom/projectui/unlock/UnlockItemState;->ay:F
+    iget v5, p0, Lcom/projectdozg/unlock/UnlockItemState;->ay:F
 
     invoke-virtual {p1, p2, p2, v2, v5}, Landroid/graphics/Matrix;->setScale(FFFF)V
 
@@ -146,7 +146,7 @@
     .registers 3
 
     .line 50
-    iget-object v0, p0, Lcom/projectui/unlock/UnlockItemState;->view:Landroid/view/View;
+    iget-object v0, p0, Lcom/projectdozg/unlock/UnlockItemState;->view:Landroid/view/View;
 
     .line 51
     if-nez v0, :cond_5

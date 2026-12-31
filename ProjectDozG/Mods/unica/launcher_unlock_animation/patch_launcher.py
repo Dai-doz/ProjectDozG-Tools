@@ -22,28 +22,28 @@ UNLOCK = "e(Landroid/view/View;JJ)V"
 PLAY = "playUnlockAnimation(ZJJ)V"
 
 GUARD = """
-    if-eqz p0, :projectui_attached
+    if-eqz p0, :projectdozg_attached
 
     invoke-virtual {p0}, Landroid/view/View;->isAttachedToWindow()Z
 
     move-result v0
 
-    if-eqz v0, :projectui_attached
+    if-eqz v0, :projectdozg_attached
 
     return-void
 
-    :projectui_attached
+    :projectdozg_attached
 """
 
 HOOK = """
     const/4 v0, 0x0
 
     :try_start_hook
-    invoke-static {p1, p4, p5}, Lcom/projectui/unlock/UnlockAnimationController;->handleUnlock(Landroid/view/View;J)Z
+    invoke-static {p1, p4, p5}, Lcom/projectdozg/unlock/UnlockAnimationController;->handleUnlock(Landroid/view/View;J)Z
 
     move-result v0
 
-    if-eqz v0, :projectui_root_ready
+    if-eqz v0, :projectdozg_root_ready
 
     invoke-virtual {p1}, Landroid/view/View;->getContext()Landroid/content/Context;
 
@@ -55,9 +55,9 @@ HOOK = """
 
     move-object p1, v2
 
-    :projectui_root_ready
+    :projectdozg_root_ready
     :try_end_hook
-    goto :projectui_after_hook
+    goto :projectdozg_after_hook
 
     :catchall_hook
     move-exception v3
@@ -65,15 +65,15 @@ HOOK = """
     const/4 v0, 0x0
 
     :try_start_reset
-    invoke-static {}, Lcom/projectui/unlock/UnlockAnimationController;->resetCurrent()V
+    invoke-static {}, Lcom/projectdozg/unlock/UnlockAnimationController;->resetCurrent()V
     :try_end_reset
     .catchall {:try_start_reset .. :try_end_reset} :catchall_reset
-    goto :projectui_after_hook
+    goto :projectdozg_after_hook
 
     :catchall_reset
     move-exception v3
 
-    :projectui_after_hook
+    :projectdozg_after_hook
 """
 
 CATCHES = """    .catchall {:try_start_hook .. :try_end_hook} :catchall_hook
@@ -131,9 +131,9 @@ def main():
     # Compute every edit before writing, so a failure leaves the APK untouched.
     wrapper = wrappers[0].read_text(encoding="utf-8")
     for signature in BEGIN_SIGNATURES:
-        wrapper = edit_method(wrapper, signature, ":projectui_attached", 1, GUARD)
+        wrapper = edit_method(wrapper, signature, ":projectdozg_attached", 1, GUARD)
     callback = edit_method(callbacks[0].read_text(encoding="utf-8"), UNLOCK,
-                           "Lcom/projectui/unlock/", 6, HOOK, CATCHES)
+                           "Lcom/projectdozg/unlock/", 6, HOOK, CATCHES)
 
     smali_root = root / callbacks[0].relative_to(root).parts[0]
     sources = sorted(FILES.glob("smali*/**/*.smali"))

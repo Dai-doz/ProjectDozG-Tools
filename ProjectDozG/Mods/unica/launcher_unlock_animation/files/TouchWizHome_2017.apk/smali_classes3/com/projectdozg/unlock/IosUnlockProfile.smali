@@ -1,4 +1,4 @@
-.class public final Lcom/projectui/unlock/IosUnlockProfile;
+.class public final Lcom/projectdozg/unlock/IosUnlockProfile;
 .super Ljava/lang/Object;
 .source "IosUnlockProfile.java"
 
@@ -54,11 +54,11 @@
     return-void
 .end method
 
-.method private static collect(Lcom/projectui/unlock/UnlockAnimationController;Landroid/view/View;)V
+.method private static collect(Lcom/projectdozg/unlock/UnlockAnimationController;Landroid/view/View;)V
     .registers 11
 
     .line 199
-    iget-object p0, p0, Lcom/projectui/unlock/UnlockAnimationController;->items:Ljava/util/List;
+    iget-object p0, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->items:Ljava/util/List;
 
     .line 200
     invoke-interface {p0}, Ljava/util/List;->clear()V
@@ -90,7 +90,7 @@
     if-lez v0, :cond_28
 
     .line 207
-    invoke-static {p1, p1, v0, v3}, Lcom/projectui/unlock/IosUnlockProfile;->findDockUnits(Landroid/view/View;Landroid/view/View;ILjava/util/Set;)V
+    invoke-static {p1, p1, v0, v3}, Lcom/projectdozg/unlock/IosUnlockProfile;->findDockUnits(Landroid/view/View;Landroid/view/View;ILjava/util/Set;)V
 
     .line 208
     invoke-interface {v3}, Ljava/util/Set;->isEmpty()Z
@@ -100,11 +100,11 @@
     if-eqz v4, :cond_25
 
     .line 209
-    invoke-static {p1, p1, v0, v1, v3}, Lcom/projectui/unlock/IosUnlockProfile;->findDockByPosition(Landroid/view/View;Landroid/view/View;IILjava/util/Set;)V
+    invoke-static {p1, p1, v0, v1, v3}, Lcom/projectdozg/unlock/IosUnlockProfile;->findDockByPosition(Landroid/view/View;Landroid/view/View;IILjava/util/Set;)V
 
     .line 211
     :cond_25
-    invoke-static {v3}, Lcom/projectui/unlock/IosUnlockProfile;->pruneNested(Ljava/util/Set;)V
+    invoke-static {v3}, Lcom/projectdozg/unlock/IosUnlockProfile;->pruneNested(Ljava/util/Set;)V
 
     .line 213
     :cond_28
@@ -118,7 +118,7 @@
     invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
 
     .line 215
-    invoke-static {p1, v0, v1, v3}, Lcom/projectui/unlock/IosUnlockProfile;->findCells(Landroid/view/View;Ljava/util/List;Ljava/util/List;Ljava/util/Set;)V
+    invoke-static {p1, v0, v1, v3}, Lcom/projectdozg/unlock/IosUnlockProfile;->findCells(Landroid/view/View;Ljava/util/List;Ljava/util/List;Ljava/util/Set;)V
 
     .line 216
     invoke-interface {v1}, Ljava/util/List;->size()I
@@ -148,9 +148,9 @@
     if-eqz v7, :cond_52
 
     .line 220
-    new-instance v7, Lcom/projectui/unlock/UnlockItemState;
+    new-instance v7, Lcom/projectdozg/unlock/UnlockItemState;
 
-    invoke-direct {v7, v6}, Lcom/projectui/unlock/UnlockItemState;-><init>(Landroid/view/View;)V
+    invoke-direct {v7, v6}, Lcom/projectdozg/unlock/UnlockItemState;-><init>(Landroid/view/View;)V
 
     invoke-interface {p0, v7}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
@@ -191,12 +191,12 @@
     if-eqz v3, :cond_76
 
     .line 227
-    new-instance v3, Lcom/projectui/unlock/UnlockItemState;
+    new-instance v3, Lcom/projectdozg/unlock/UnlockItemState;
 
-    invoke-direct {v3, v1}, Lcom/projectui/unlock/UnlockItemState;-><init>(Landroid/view/View;)V
+    invoke-direct {v3, v1}, Lcom/projectdozg/unlock/UnlockItemState;-><init>(Landroid/view/View;)V
 
     .line 228
-    iput-boolean v2, v3, Lcom/projectui/unlock/UnlockItemState;->dock:Z
+    iput-boolean v2, v3, Lcom/projectdozg/unlock/UnlockItemState;->dock:Z
 
     .line 229
     invoke-interface {p0, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z
@@ -274,9 +274,9 @@
     if-eqz v8, :cond_b5
 
     .line 241
-    new-instance v8, Lcom/projectui/unlock/UnlockItemState;
+    new-instance v8, Lcom/projectdozg/unlock/UnlockItemState;
 
-    invoke-direct {v8, v7}, Lcom/projectui/unlock/UnlockItemState;-><init>(Landroid/view/View;)V
+    invoke-direct {v8, v7}, Lcom/projectdozg/unlock/UnlockItemState;-><init>(Landroid/view/View;)V
 
     invoke-interface {p0, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
 
@@ -482,20 +482,20 @@
     return p1
 .end method
 
-.method public static doFrame(Lcom/projectui/unlock/UnlockAnimationController;JF)Z
+.method public static doFrame(Lcom/projectdozg/unlock/UnlockAnimationController;JF)Z
     .registers 22
 
     .line 108
     move-object/from16 v0, p0
 
     .line 109
-    iget-object v1, v0, Lcom/projectui/unlock/UnlockAnimationController;->matrix:Landroid/graphics/Matrix;
+    iget-object v1, v0, Lcom/projectdozg/unlock/UnlockAnimationController;->matrix:Landroid/graphics/Matrix;
 
     .line 110
-    iget-wide v2, v0, Lcom/projectui/unlock/UnlockAnimationController;->startNs:J
+    iget-wide v2, v0, Lcom/projectdozg/unlock/UnlockAnimationController;->startNs:J
 
     .line 111
-    iget-object v0, v0, Lcom/projectui/unlock/UnlockAnimationController;->items:Ljava/util/List;
+    iget-object v0, v0, Lcom/projectdozg/unlock/UnlockAnimationController;->items:Ljava/util/List;
 
     .line 112
     invoke-interface {v0}, Ljava/util/List;->size()I
@@ -515,10 +515,10 @@
 
     move-result-object v8
 
-    check-cast v8, Lcom/projectui/unlock/UnlockItemState;
+    check-cast v8, Lcom/projectdozg/unlock/UnlockItemState;
 
     .line 115
-    iget-boolean v9, v8, Lcom/projectui/unlock/UnlockItemState;->dock:Z
+    iget-boolean v9, v8, Lcom/projectdozg/unlock/UnlockItemState;->dock:Z
 
     const/high16 v10, 0x3f800000    # 1.0f
 
@@ -529,7 +529,7 @@
     .line 116
     sub-long v12, p1, v2
 
-    iget-wide v14, v8, Lcom/projectui/unlock/UnlockItemState;->delayNs:J
+    iget-wide v14, v8, Lcom/projectdozg/unlock/UnlockItemState;->delayNs:J
 
     cmp-long v9, v12, v14
 
@@ -564,41 +564,41 @@
     if-ge v13, v9, :cond_57
 
     .line 120
-    iget v14, v8, Lcom/projectui/unlock/UnlockItemState;->k:F
+    iget v14, v8, Lcom/projectdozg/unlock/UnlockItemState;->k:F
 
-    iget v15, v8, Lcom/projectui/unlock/UnlockItemState;->x:F
+    iget v15, v8, Lcom/projectdozg/unlock/UnlockItemState;->x:F
 
     sub-float v15, v10, v15
 
     mul-float/2addr v14, v15
 
-    iget v15, v8, Lcom/projectui/unlock/UnlockItemState;->c:F
+    iget v15, v8, Lcom/projectdozg/unlock/UnlockItemState;->c:F
 
-    iget v5, v8, Lcom/projectui/unlock/UnlockItemState;->v:F
+    iget v5, v8, Lcom/projectdozg/unlock/UnlockItemState;->v:F
 
     mul-float/2addr v15, v5
 
     sub-float/2addr v14, v15
 
     .line 121
-    iget v5, v8, Lcom/projectui/unlock/UnlockItemState;->v:F
+    iget v5, v8, Lcom/projectdozg/unlock/UnlockItemState;->v:F
 
     mul-float/2addr v14, v12
 
     add-float/2addr v5, v14
 
-    iput v5, v8, Lcom/projectui/unlock/UnlockItemState;->v:F
+    iput v5, v8, Lcom/projectdozg/unlock/UnlockItemState;->v:F
 
     .line 122
-    iget v5, v8, Lcom/projectui/unlock/UnlockItemState;->x:F
+    iget v5, v8, Lcom/projectdozg/unlock/UnlockItemState;->x:F
 
-    iget v14, v8, Lcom/projectui/unlock/UnlockItemState;->v:F
+    iget v14, v8, Lcom/projectdozg/unlock/UnlockItemState;->v:F
 
     mul-float/2addr v14, v12
 
     add-float/2addr v5, v14
 
-    iput v5, v8, Lcom/projectui/unlock/UnlockItemState;->x:F
+    iput v5, v8, Lcom/projectdozg/unlock/UnlockItemState;->x:F
 
     .line 119
     add-int/lit8 v13, v13, 0x1
@@ -607,7 +607,7 @@
 
     .line 125
     :cond_57
-    iget v5, v8, Lcom/projectui/unlock/UnlockItemState;->x:F
+    iget v5, v8, Lcom/projectdozg/unlock/UnlockItemState;->x:F
 
     sub-float/2addr v10, v5
 
@@ -621,7 +621,7 @@
 
     if-gtz v5, :cond_72
 
-    iget v5, v8, Lcom/projectui/unlock/UnlockItemState;->v:F
+    iget v5, v8, Lcom/projectdozg/unlock/UnlockItemState;->v:F
 
     invoke-static {v5}, Ljava/lang/Math;->abs(F)F
 
@@ -643,7 +643,7 @@
     :cond_74
     sub-long v12, p1, v2
 
-    iget-wide v14, v8, Lcom/projectui/unlock/UnlockItemState;->delayNs:J
+    iget-wide v14, v8, Lcom/projectdozg/unlock/UnlockItemState;->delayNs:J
 
     sub-long/2addr v12, v14
 
@@ -653,26 +653,26 @@
 
     move-result-wide v12
 
-    iput-wide v12, v8, Lcom/projectui/unlock/UnlockItemState;->tNs:J
+    iput-wide v12, v8, Lcom/projectdozg/unlock/UnlockItemState;->tNs:J
 
     .line 130
-    iget-wide v12, v8, Lcom/projectui/unlock/UnlockItemState;->tNs:J
+    iget-wide v12, v8, Lcom/projectdozg/unlock/UnlockItemState;->tNs:J
 
     .line 131
-    iget v5, v8, Lcom/projectui/unlock/UnlockItemState;->om:F
+    iget v5, v8, Lcom/projectdozg/unlock/UnlockItemState;->om:F
 
-    iget v9, v8, Lcom/projectui/unlock/UnlockItemState;->ts:F
+    iget v9, v8, Lcom/projectdozg/unlock/UnlockItemState;->ts:F
 
-    invoke-static {v12, v13, v5, v9}, Lcom/projectui/unlock/IosUnlockProfile;->curve(JFF)F
+    invoke-static {v12, v13, v5, v9}, Lcom/projectdozg/unlock/IosUnlockProfile;->curve(JFF)F
 
     move-result v5
 
-    iput v5, v8, Lcom/projectui/unlock/UnlockItemState;->x:F
+    iput v5, v8, Lcom/projectdozg/unlock/UnlockItemState;->x:F
 
     .line 132
     const v5, 0x4d189680    # 1.6E8f
 
-    iget v9, v8, Lcom/projectui/unlock/UnlockItemState;->ts:F
+    iget v9, v8, Lcom/projectdozg/unlock/UnlockItemState;->ts:F
 
     mul-float/2addr v9, v5
 
@@ -693,12 +693,12 @@
 
     .line 135
     :cond_9f
-    iput v10, v8, Lcom/projectui/unlock/UnlockItemState;->x:F
+    iput v10, v8, Lcom/projectdozg/unlock/UnlockItemState;->x:F
 
     .line 138
     :cond_a1
     :goto_a1
-    iget-boolean v5, v8, Lcom/projectui/unlock/UnlockItemState;->dock:Z
+    iget-boolean v5, v8, Lcom/projectdozg/unlock/UnlockItemState;->dock:Z
 
     if-eqz v5, :cond_a8
 
@@ -712,7 +712,7 @@
     :goto_aa
     const/high16 v9, 0x40400000    # 3.0f
 
-    invoke-virtual {v8, v1, v9, v5}, Lcom/projectui/unlock/UnlockItemState;->apply(Landroid/graphics/Matrix;FF)V
+    invoke-virtual {v8, v1, v9, v5}, Lcom/projectdozg/unlock/UnlockItemState;->apply(Landroid/graphics/Matrix;FF)V
 
     .line 113
     add-int/lit8 v6, v6, 0x1
@@ -804,7 +804,7 @@
 
     move-result-object v2
 
-    invoke-static {v2, p1, p2, p3}, Lcom/projectui/unlock/IosUnlockProfile;->findCells(Landroid/view/View;Ljava/util/List;Ljava/util/List;Ljava/util/Set;)V
+    invoke-static {v2, p1, p2, p3}, Lcom/projectdozg/unlock/IosUnlockProfile;->findCells(Landroid/view/View;Ljava/util/List;Ljava/util/List;Ljava/util/Set;)V
 
     .line 263
     add-int/lit8 v1, v1, 0x1
@@ -922,7 +922,7 @@
     if-lez p3, :cond_44
 
     .line 333
-    invoke-static {p0, p1, p2}, Lcom/projectui/unlock/IosUnlockProfile;->resolveDockUnit(Landroid/view/View;Landroid/view/View;I)Landroid/view/View;
+    invoke-static {p0, p1, p2}, Lcom/projectdozg/unlock/IosUnlockProfile;->resolveDockUnit(Landroid/view/View;Landroid/view/View;I)Landroid/view/View;
 
     move-result-object p0
 
@@ -959,7 +959,7 @@
 
     move-result-object v2
 
-    invoke-static {v2, p1, p2, p3, p4}, Lcom/projectui/unlock/IosUnlockProfile;->findDockByPosition(Landroid/view/View;Landroid/view/View;IILjava/util/Set;)V
+    invoke-static {v2, p1, p2, p3, p4}, Lcom/projectdozg/unlock/IosUnlockProfile;->findDockByPosition(Landroid/view/View;Landroid/view/View;IILjava/util/Set;)V
 
     .line 340
     add-int/lit8 v1, v1, 0x1
@@ -1023,14 +1023,14 @@
     if-gtz v0, :cond_2c
 
     .line 310
-    invoke-static {p0}, Lcom/projectui/unlock/IosUnlockProfile;->looksLikeDock(Landroid/view/View;)Z
+    invoke-static {p0}, Lcom/projectdozg/unlock/IosUnlockProfile;->looksLikeDock(Landroid/view/View;)Z
 
     move-result v0
 
     if-eqz v0, :cond_2c
 
     .line 311
-    invoke-static {p0, p1, p2}, Lcom/projectui/unlock/IosUnlockProfile;->resolveDockUnit(Landroid/view/View;Landroid/view/View;I)Landroid/view/View;
+    invoke-static {p0, p1, p2}, Lcom/projectdozg/unlock/IosUnlockProfile;->resolveDockUnit(Landroid/view/View;Landroid/view/View;I)Landroid/view/View;
 
     move-result-object p0
 
@@ -1066,7 +1066,7 @@
 
     move-result-object v2
 
-    invoke-static {v2, p1, p2, p3}, Lcom/projectui/unlock/IosUnlockProfile;->findDockUnits(Landroid/view/View;Landroid/view/View;ILjava/util/Set;)V
+    invoke-static {v2, p1, p2, p3}, Lcom/projectdozg/unlock/IosUnlockProfile;->findDockUnits(Landroid/view/View;Landroid/view/View;ILjava/util/Set;)V
 
     .line 317
     add-int/lit8 v1, v1, 0x1
@@ -1203,7 +1203,7 @@
     .registers 3
 
     .line 286
-    invoke-static {p0}, Lcom/projectui/unlock/IosUnlockProfile;->idName(Landroid/view/View;)Ljava/lang/String;
+    invoke-static {p0}, Lcom/projectdozg/unlock/IosUnlockProfile;->idName(Landroid/view/View;)Ljava/lang/String;
 
     move-result-object v0
 
@@ -1229,13 +1229,13 @@
     move-result-object p0
 
     .line 288
-    invoke-static {v0}, Lcom/projectui/unlock/IosUnlockProfile;->hasDockWord(Ljava/lang/String;)Z
+    invoke-static {v0}, Lcom/projectdozg/unlock/IosUnlockProfile;->hasDockWord(Ljava/lang/String;)Z
 
     move-result v0
 
     if-nez v0, :cond_26
 
-    invoke-static {p0}, Lcom/projectui/unlock/IosUnlockProfile;->hasDockWord(Ljava/lang/String;)Z
+    invoke-static {p0}, Lcom/projectdozg/unlock/IosUnlockProfile;->hasDockWord(Ljava/lang/String;)Z
 
     move-result p0
 
@@ -1309,7 +1309,7 @@
     .line 365
     if-eq v4, v1, :cond_2e
 
-    invoke-static {v4, v1}, Lcom/projectui/unlock/IosUnlockProfile;->isAncestor(Landroid/view/View;Landroid/view/View;)Z
+    invoke-static {v4, v1}, Lcom/projectdozg/unlock/IosUnlockProfile;->isAncestor(Landroid/view/View;Landroid/view/View;)Z
 
     move-result v4
 
@@ -1588,16 +1588,16 @@
     return p0
 .end method
 
-.method public static start(Lcom/projectui/unlock/UnlockAnimationController;Landroid/view/View;J)Z
+.method public static start(Lcom/projectdozg/unlock/UnlockAnimationController;Landroid/view/View;J)Z
     .registers 24
 
     .line 45
     move-object/from16 v0, p0
 
-    invoke-static/range {p0 .. p1}, Lcom/projectui/unlock/IosUnlockProfile;->collect(Lcom/projectui/unlock/UnlockAnimationController;Landroid/view/View;)V
+    invoke-static/range {p0 .. p1}, Lcom/projectdozg/unlock/IosUnlockProfile;->collect(Lcom/projectdozg/unlock/UnlockAnimationController;Landroid/view/View;)V
 
     .line 46
-    iget-object v1, v0, Lcom/projectui/unlock/UnlockAnimationController;->items:Ljava/util/List;
+    iget-object v1, v0, Lcom/projectdozg/unlock/UnlockAnimationController;->items:Ljava/util/List;
 
     invoke-interface {v1}, Ljava/util/List;->isEmpty()Z
 
@@ -1684,7 +1684,7 @@
     nop
 
     .line 63
-    iget-object v13, v0, Lcom/projectui/unlock/UnlockAnimationController;->items:Ljava/util/List;
+    iget-object v13, v0, Lcom/projectdozg/unlock/UnlockAnimationController;->items:Ljava/util/List;
 
     invoke-interface {v13}, Ljava/util/List;->size()I
 
@@ -1703,23 +1703,23 @@
     .line 65
     move/from16 p1, v7
 
-    iget-object v7, v0, Lcom/projectui/unlock/UnlockAnimationController;->items:Ljava/util/List;
+    iget-object v7, v0, Lcom/projectdozg/unlock/UnlockAnimationController;->items:Ljava/util/List;
 
     invoke-interface {v7, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v7
 
-    check-cast v7, Lcom/projectui/unlock/UnlockItemState;
+    check-cast v7, Lcom/projectdozg/unlock/UnlockItemState;
 
     .line 66
     move/from16 p3, v8
 
-    iget-boolean v8, v7, Lcom/projectui/unlock/UnlockItemState;->dock:Z
+    iget-boolean v8, v7, Lcom/projectdozg/unlock/UnlockItemState;->dock:Z
 
     if-nez v8, :cond_97
 
     .line 67
-    iget-object v8, v7, Lcom/projectui/unlock/UnlockItemState;->view:Landroid/view/View;
+    iget-object v8, v7, Lcom/projectdozg/unlock/UnlockItemState;->view:Landroid/view/View;
 
     invoke-virtual {v8, v4}, Landroid/view/View;->getLocationOnScreen([I)V
 
@@ -1730,7 +1730,7 @@
 
     move/from16 v16, v11
 
-    iget-object v11, v7, Lcom/projectui/unlock/UnlockItemState;->view:Landroid/view/View;
+    iget-object v11, v7, Lcom/projectdozg/unlock/UnlockItemState;->view:Landroid/view/View;
 
     invoke-virtual {v11}, Landroid/view/View;->getHeight()I
 
@@ -1762,7 +1762,7 @@
     .line 70
     aget v11, v4, p3
 
-    iget-object v7, v7, Lcom/projectui/unlock/UnlockItemState;->view:Landroid/view/View;
+    iget-object v7, v7, Lcom/projectdozg/unlock/UnlockItemState;->view:Landroid/view/View;
 
     invoke-virtual {v7}, Landroid/view/View;->getHeight()I
 
@@ -1831,12 +1831,12 @@
 
     .line 76
     :goto_b8
-    invoke-static {v12, v3}, Lcom/projectui/unlock/IosUnlockProfile;->rowPitch(Ljava/util/List;I)F
+    invoke-static {v12, v3}, Lcom/projectdozg/unlock/IosUnlockProfile;->rowPitch(Ljava/util/List;I)F
 
     move-result v7
 
     .line 77
-    iget-object v8, v0, Lcom/projectui/unlock/UnlockAnimationController;->matrix:Landroid/graphics/Matrix;
+    iget-object v8, v0, Lcom/projectdozg/unlock/UnlockAnimationController;->matrix:Landroid/graphics/Matrix;
 
     .line 78
     move/from16 v10, p2
@@ -1845,36 +1845,36 @@
     if-ge v10, v13, :cond_180
 
     .line 79
-    iget-object v11, v0, Lcom/projectui/unlock/UnlockAnimationController;->items:Ljava/util/List;
+    iget-object v11, v0, Lcom/projectdozg/unlock/UnlockAnimationController;->items:Ljava/util/List;
 
     invoke-interface {v11, v10}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
     move-result-object v11
 
-    check-cast v11, Lcom/projectui/unlock/UnlockItemState;
+    check-cast v11, Lcom/projectdozg/unlock/UnlockItemState;
 
     .line 80
-    iget-object v12, v11, Lcom/projectui/unlock/UnlockItemState;->view:Landroid/view/View;
+    iget-object v12, v11, Lcom/projectdozg/unlock/UnlockItemState;->view:Landroid/view/View;
 
     invoke-virtual {v12, v4}, Landroid/view/View;->getLocationOnScreen([I)V
 
     .line 81
     const/4 v12, 0x0
 
-    iput v12, v11, Lcom/projectui/unlock/UnlockItemState;->x:F
+    iput v12, v11, Lcom/projectdozg/unlock/UnlockItemState;->x:F
 
     .line 82
-    iput v12, v11, Lcom/projectui/unlock/UnlockItemState;->v:F
+    iput v12, v11, Lcom/projectdozg/unlock/UnlockItemState;->v:F
 
     .line 83
-    iget-boolean v12, v11, Lcom/projectui/unlock/UnlockItemState;->dock:Z
+    iget-boolean v12, v11, Lcom/projectdozg/unlock/UnlockItemState;->dock:Z
 
     const/high16 v14, 0x40400000    # 3.0f
 
     if-eqz v12, :cond_109
 
     .line 84
-    iget-object v12, v11, Lcom/projectui/unlock/UnlockItemState;->view:Landroid/view/View;
+    iget-object v12, v11, Lcom/projectdozg/unlock/UnlockItemState;->view:Landroid/view/View;
 
     invoke-virtual {v12}, Landroid/view/View;->getHeight()I
 
@@ -1896,29 +1896,29 @@
 
     mul-float/2addr v12, v14
 
-    iput v12, v11, Lcom/projectui/unlock/UnlockItemState;->dy:F
+    iput v12, v11, Lcom/projectdozg/unlock/UnlockItemState;->dy:F
 
     .line 86
     const-wide/16 v14, 0x0
 
-    iput-wide v14, v11, Lcom/projectui/unlock/UnlockItemState;->delayNs:J
+    iput-wide v14, v11, Lcom/projectdozg/unlock/UnlockItemState;->delayNs:J
 
     .line 87
     const v14, 0x42a98013
 
-    iput v14, v11, Lcom/projectui/unlock/UnlockItemState;->k:F
+    iput v14, v11, Lcom/projectdozg/unlock/UnlockItemState;->k:F
 
     .line 88
     const v14, 0x4168ba2f
 
-    iput v14, v11, Lcom/projectui/unlock/UnlockItemState;->c:F
+    iput v14, v11, Lcom/projectdozg/unlock/UnlockItemState;->c:F
 
     .line 89
     const/high16 v14, 0x40200000    # 2.5f
 
     const/high16 v12, 0x40400000    # 3.0f
 
-    invoke-virtual {v11, v8, v12, v14}, Lcom/projectui/unlock/UnlockItemState;->apply(Landroid/graphics/Matrix;FF)V
+    invoke-virtual {v11, v8, v12, v14}, Lcom/projectdozg/unlock/UnlockItemState;->apply(Landroid/graphics/Matrix;FF)V
 
     move v14, v1
 
@@ -1936,7 +1936,7 @@
 
     sub-float v14, v6, v14
 
-    iput v14, v11, Lcom/projectui/unlock/UnlockItemState;->ax:F
+    iput v14, v11, Lcom/projectdozg/unlock/UnlockItemState;->ax:F
 
     .line 92
     aget v14, v4, p3
@@ -1945,14 +1945,14 @@
 
     sub-float v14, v9, v14
 
-    iput v14, v11, Lcom/projectui/unlock/UnlockItemState;->ay:F
+    iput v14, v11, Lcom/projectdozg/unlock/UnlockItemState;->ay:F
 
     .line 93
     aget v14, v4, p2
 
     int-to-float v14, v14
 
-    iget-object v15, v11, Lcom/projectui/unlock/UnlockItemState;->view:Landroid/view/View;
+    iget-object v15, v11, Lcom/projectdozg/unlock/UnlockItemState;->view:Landroid/view/View;
 
     invoke-virtual {v15}, Landroid/view/View;->getWidth()I
 
@@ -1969,7 +1969,7 @@
 
     int-to-float v15, v15
 
-    iget-object v12, v11, Lcom/projectui/unlock/UnlockItemState;->view:Landroid/view/View;
+    iget-object v12, v11, Lcom/projectdozg/unlock/UnlockItemState;->view:Landroid/view/View;
 
     invoke-virtual {v12}, Landroid/view/View;->getHeight()I
 
@@ -2032,7 +2032,7 @@
 
     move-result-wide v0
 
-    iput-wide v0, v11, Lcom/projectui/unlock/UnlockItemState;->delayNs:J
+    iput-wide v0, v11, Lcom/projectdozg/unlock/UnlockItemState;->delayNs:J
 
     .line 99
     const/high16 v0, 0x41100000    # 9.0f
@@ -2045,7 +2045,7 @@
 
     add-float/2addr v0, v1
 
-    iput v0, v11, Lcom/projectui/unlock/UnlockItemState;->om:F
+    iput v0, v11, Lcom/projectdozg/unlock/UnlockItemState;->om:F
 
     .line 100
     const v0, 0x3ff33333    # 1.9f
@@ -2056,14 +2056,14 @@
 
     add-float/2addr v12, v1
 
-    iput v12, v11, Lcom/projectui/unlock/UnlockItemState;->ts:F
+    iput v12, v11, Lcom/projectdozg/unlock/UnlockItemState;->ts:F
 
     .line 101
     const/high16 v0, 0x40800000    # 4.0f
 
     const/high16 v12, 0x40400000    # 3.0f
 
-    invoke-virtual {v11, v8, v12, v0}, Lcom/projectui/unlock/UnlockItemState;->apply(Landroid/graphics/Matrix;FF)V
+    invoke-virtual {v11, v8, v12, v0}, Lcom/projectdozg/unlock/UnlockItemState;->apply(Landroid/graphics/Matrix;FF)V
 
     .line 78
     :goto_176

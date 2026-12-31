@@ -1,12 +1,12 @@
-.class public final Lcom/projectui/unlock/UnlockAnimationController;
+.class public final Lcom/projectdozg/unlock/UnlockAnimationController;
 .super Ljava/lang/Object;
 .source "UnlockAnimationController.java"
 
 
 # static fields
-.field private static final INSTANCE:Lcom/projectui/unlock/UnlockAnimationController;
+.field private static final INSTANCE:Lcom/projectdozg/unlock/UnlockAnimationController;
 
-.field private static final SETTINGS_KEY:Ljava/lang/String; = "projectui_unlock_animation_style"
+.field private static final SETTINGS_KEY:Ljava/lang/String; = "projectdozg_unlock_animation_style"
 
 
 # instance fields
@@ -14,7 +14,7 @@
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "Ljava/util/List<",
-            "Lcom/projectui/unlock/UnlockItemState;",
+            "Lcom/projectdozg/unlock/UnlockItemState;",
             ">;"
         }
     .end annotation
@@ -24,7 +24,7 @@
 
 .field public final matrix:Landroid/graphics/Matrix;
 
-.field private pendingCallback:Lcom/projectui/unlock/UnlockFrameCallback;
+.field private pendingCallback:Lcom/projectdozg/unlock/UnlockFrameCallback;
 
 .field public root:Landroid/view/View;
 
@@ -42,11 +42,11 @@
     .registers 1
 
     .line 14
-    new-instance v0, Lcom/projectui/unlock/UnlockAnimationController;
+    new-instance v0, Lcom/projectdozg/unlock/UnlockAnimationController;
 
-    invoke-direct {v0}, Lcom/projectui/unlock/UnlockAnimationController;-><init>()V
+    invoke-direct {v0}, Lcom/projectdozg/unlock/UnlockAnimationController;-><init>()V
 
-    sput-object v0, Lcom/projectui/unlock/UnlockAnimationController;->INSTANCE:Lcom/projectui/unlock/UnlockAnimationController;
+    sput-object v0, Lcom/projectdozg/unlock/UnlockAnimationController;->INSTANCE:Lcom/projectdozg/unlock/UnlockAnimationController;
 
     return-void
 .end method
@@ -62,24 +62,24 @@
 
     invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
 
-    iput-object v0, p0, Lcom/projectui/unlock/UnlockAnimationController;->items:Ljava/util/List;
+    iput-object v0, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->items:Ljava/util/List;
 
     .line 27
     new-instance v0, Landroid/graphics/Matrix;
 
     invoke-direct {v0}, Landroid/graphics/Matrix;-><init>()V
 
-    iput-object v0, p0, Lcom/projectui/unlock/UnlockAnimationController;->matrix:Landroid/graphics/Matrix;
+    iput-object v0, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->matrix:Landroid/graphics/Matrix;
 
     .line 28
     return-void
 .end method
 
-.method public static getInstance()Lcom/projectui/unlock/UnlockAnimationController;
+.method public static getInstance()Lcom/projectdozg/unlock/UnlockAnimationController;
     .registers 1
 
     .line 31
-    sget-object v0, Lcom/projectui/unlock/UnlockAnimationController;->INSTANCE:Lcom/projectui/unlock/UnlockAnimationController;
+    sget-object v0, Lcom/projectdozg/unlock/UnlockAnimationController;->INSTANCE:Lcom/projectdozg/unlock/UnlockAnimationController;
 
     return-object v0
 .end method
@@ -88,13 +88,13 @@
     .registers 5
 
     .line 69
-    invoke-static {}, Lcom/projectui/unlock/UnlockAnimationController;->getInstance()Lcom/projectui/unlock/UnlockAnimationController;
+    invoke-static {}, Lcom/projectdozg/unlock/UnlockAnimationController;->getInstance()Lcom/projectdozg/unlock/UnlockAnimationController;
 
     move-result-object v0
 
     .line 71
     :try_start_4
-    invoke-virtual {v0}, Lcom/projectui/unlock/UnlockAnimationController;->finish()V
+    invoke-virtual {v0}, Lcom/projectdozg/unlock/UnlockAnimationController;->finish()V
     :try_end_7
     .catchall {:try_start_4 .. :try_end_7} :catchall_8
 
@@ -108,7 +108,7 @@
     .line 75
     :goto_9
     :try_start_9
-    invoke-virtual {v0, p0, p1, p2}, Lcom/projectui/unlock/UnlockAnimationController;->start(Landroid/view/View;J)Z
+    invoke-virtual {v0, p0, p1, p2}, Lcom/projectdozg/unlock/UnlockAnimationController;->start(Landroid/view/View;J)Z
 
     move-result p0
     :try_end_d
@@ -122,7 +122,7 @@
 
     .line 78
     :try_start_f
-    invoke-virtual {v0}, Lcom/projectui/unlock/UnlockAnimationController;->finish()V
+    invoke-virtual {v0}, Lcom/projectdozg/unlock/UnlockAnimationController;->finish()V
     :try_end_12
     .catchall {:try_start_f .. :try_end_12} :catchall_13
 
@@ -211,14 +211,14 @@
 
     move-result-object p0
 
-    const-string v1, "projectui_unlock_animation_style"
+    const-string v1, "projectdozg_unlock_animation_style"
 
     .line 46
     invoke-static {p0, v1, v0}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/String;I)I
 
     move-result p0
 
-    invoke-static {p0}, Lcom/projectui/unlock/UnlockAnimationController;->normalizeStyle(I)I
+    invoke-static {p0}, Lcom/projectdozg/unlock/UnlockAnimationController;->normalizeStyle(I)I
 
     move-result p0
     :try_end_13
@@ -239,11 +239,11 @@
 
     .line 63
     :try_start_0
-    invoke-static {}, Lcom/projectui/unlock/UnlockAnimationController;->getInstance()Lcom/projectui/unlock/UnlockAnimationController;
+    invoke-static {}, Lcom/projectdozg/unlock/UnlockAnimationController;->getInstance()Lcom/projectdozg/unlock/UnlockAnimationController;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Lcom/projectui/unlock/UnlockAnimationController;->finish()V
+    invoke-virtual {v0}, Lcom/projectdozg/unlock/UnlockAnimationController;->finish()V
     :try_end_7
     .catchall {:try_start_0 .. :try_end_7} :catchall_8
 
@@ -267,22 +267,22 @@
     .line 86
     const/4 v0, 0x0
 
-    iput-boolean v0, p0, Lcom/projectui/unlock/UnlockAnimationController;->running:Z
+    iput-boolean v0, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->running:Z
 
     .line 87
-    iget v1, p0, Lcom/projectui/unlock/UnlockAnimationController;->runId:I
+    iget v1, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->runId:I
 
     add-int/lit8 v1, v1, 0x1
 
-    iput v1, p0, Lcom/projectui/unlock/UnlockAnimationController;->runId:I
+    iput v1, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->runId:I
 
     .line 88
-    iget-object v1, p0, Lcom/projectui/unlock/UnlockAnimationController;->pendingCallback:Lcom/projectui/unlock/UnlockFrameCallback;
+    iget-object v1, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->pendingCallback:Lcom/projectdozg/unlock/UnlockFrameCallback;
 
     .line 89
     const/4 v2, 0x0
 
-    iput-object v2, p0, Lcom/projectui/unlock/UnlockAnimationController;->pendingCallback:Lcom/projectui/unlock/UnlockFrameCallback;
+    iput-object v2, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->pendingCallback:Lcom/projectdozg/unlock/UnlockFrameCallback;
 
     .line 90
     if-eqz v1, :cond_19
@@ -307,7 +307,7 @@
     .line 96
     :cond_19
     :goto_19
-    iget-object v1, p0, Lcom/projectui/unlock/UnlockAnimationController;->items:Ljava/util/List;
+    iget-object v1, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->items:Ljava/util/List;
 
     .line 97
     if-eqz v1, :cond_38
@@ -327,13 +327,13 @@
 
     move-result-object v4
 
-    check-cast v4, Lcom/projectui/unlock/UnlockItemState;
+    check-cast v4, Lcom/projectdozg/unlock/UnlockItemState;
 
     .line 102
     if-eqz v4, :cond_2e
 
     .line 103
-    invoke-virtual {v4}, Lcom/projectui/unlock/UnlockItemState;->restore()V
+    invoke-virtual {v4}, Lcom/projectdozg/unlock/UnlockItemState;->restore()V
     :try_end_2e
     .catchall {:try_start_1d .. :try_end_2e} :catchall_32
 
@@ -368,10 +368,10 @@
     .line 113
     :cond_38
     :goto_38
-    iget-object v0, p0, Lcom/projectui/unlock/UnlockAnimationController;->root:Landroid/view/View;
+    iget-object v0, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->root:Landroid/view/View;
 
     .line 114
-    iput-object v2, p0, Lcom/projectui/unlock/UnlockAnimationController;->root:Landroid/view/View;
+    iput-object v2, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->root:Landroid/view/View;
 
     .line 115
     if-eqz v0, :cond_4b
@@ -407,22 +407,22 @@
     .registers 8
 
     .line 128
-    iget-boolean p2, p0, Lcom/projectui/unlock/UnlockAnimationController;->running:Z
+    iget-boolean p2, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->running:Z
 
     if-eqz p2, :cond_74
 
-    iget p2, p0, Lcom/projectui/unlock/UnlockAnimationController;->runId:I
+    iget p2, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->runId:I
 
     if-ne p1, p2, :cond_74
 
     .line 131
     const/4 p2, 0x0
 
-    iput-object p2, p0, Lcom/projectui/unlock/UnlockAnimationController;->pendingCallback:Lcom/projectui/unlock/UnlockFrameCallback;
+    iput-object p2, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->pendingCallback:Lcom/projectdozg/unlock/UnlockFrameCallback;
 
     .line 133
     :try_start_b
-    iget-object p2, p0, Lcom/projectui/unlock/UnlockAnimationController;->root:Landroid/view/View;
+    iget-object p2, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->root:Landroid/view/View;
 
     .line 134
     if-eqz p2, :cond_6b
@@ -439,7 +439,7 @@
     move-result-wide p2
 
     .line 139
-    iget-wide v0, p0, Lcom/projectui/unlock/UnlockAnimationController;->lastNs:J
+    iget-wide v0, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->lastNs:J
 
     sub-long v0, p2, v0
 
@@ -452,7 +452,7 @@
     double-to-float v0, v0
 
     .line 140
-    iput-wide p2, p0, Lcom/projectui/unlock/UnlockAnimationController;->lastNs:J
+    iput-wide p2, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->lastNs:J
 
     .line 141
     const/4 v1, 0x0
@@ -480,14 +480,14 @@
     .line 147
     :cond_36
     :goto_36
-    iget v1, p0, Lcom/projectui/unlock/UnlockAnimationController;->style:I
+    iget v1, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->style:I
 
     const/4 v2, 0x1
 
     if-ne v1, v2, :cond_40
 
     .line 148
-    invoke-static {p0, p2, p3, v0}, Lcom/projectui/unlock/IosUnlockProfile;->doFrame(Lcom/projectui/unlock/UnlockAnimationController;JF)Z
+    invoke-static {p0, p2, p3, v0}, Lcom/projectdozg/unlock/IosUnlockProfile;->doFrame(Lcom/projectdozg/unlock/UnlockAnimationController;JF)Z
 
     move-result p2
 
@@ -495,24 +495,24 @@
 
     .line 149
     :cond_40
-    iget v1, p0, Lcom/projectui/unlock/UnlockAnimationController;->style:I
+    iget v1, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->style:I
 
     const/4 v2, 0x2
 
     if-ne v1, v2, :cond_67
 
     .line 150
-    invoke-static {p0, p2, p3, v0}, Lcom/projectui/unlock/ColorOs17UnlockProfile;->doFrame(Lcom/projectui/unlock/UnlockAnimationController;JF)Z
+    invoke-static {p0, p2, p3, v0}, Lcom/projectdozg/unlock/ColorOs17UnlockProfile;->doFrame(Lcom/projectdozg/unlock/UnlockAnimationController;JF)Z
 
     move-result p2
 
     .line 155
     :goto_49
-    iget-boolean p3, p0, Lcom/projectui/unlock/UnlockAnimationController;->running:Z
+    iget-boolean p3, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->running:Z
 
     if-eqz p3, :cond_66
 
-    iget p3, p0, Lcom/projectui/unlock/UnlockAnimationController;->runId:I
+    iget p3, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->runId:I
 
     if-ne p1, p3, :cond_66
 
@@ -520,12 +520,12 @@
     if-eqz p2, :cond_62
 
     .line 159
-    new-instance p2, Lcom/projectui/unlock/UnlockFrameCallback;
+    new-instance p2, Lcom/projectdozg/unlock/UnlockFrameCallback;
 
-    invoke-direct {p2, p0, p1}, Lcom/projectui/unlock/UnlockFrameCallback;-><init>(Lcom/projectui/unlock/UnlockAnimationController;I)V
+    invoke-direct {p2, p0, p1}, Lcom/projectdozg/unlock/UnlockFrameCallback;-><init>(Lcom/projectdozg/unlock/UnlockAnimationController;I)V
 
     .line 160
-    iput-object p2, p0, Lcom/projectui/unlock/UnlockAnimationController;->pendingCallback:Lcom/projectui/unlock/UnlockFrameCallback;
+    iput-object p2, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->pendingCallback:Lcom/projectdozg/unlock/UnlockFrameCallback;
 
     .line 161
     invoke-static {}, Landroid/view/Choreographer;->getInstance()Landroid/view/Choreographer;
@@ -539,7 +539,7 @@
 
     .line 163
     :cond_62
-    invoke-virtual {p0}, Lcom/projectui/unlock/UnlockAnimationController;->finish()V
+    invoke-virtual {p0}, Lcom/projectdozg/unlock/UnlockAnimationController;->finish()V
 
     .line 167
     :goto_65
@@ -551,14 +551,14 @@
 
     .line 152
     :cond_67
-    invoke-virtual {p0}, Lcom/projectui/unlock/UnlockAnimationController;->finish()V
+    invoke-virtual {p0}, Lcom/projectdozg/unlock/UnlockAnimationController;->finish()V
 
     .line 153
     return-void
 
     .line 135
     :cond_6b
-    invoke-virtual {p0}, Lcom/projectui/unlock/UnlockAnimationController;->finish()V
+    invoke-virtual {p0}, Lcom/projectdozg/unlock/UnlockAnimationController;->finish()V
     :try_end_6e
     .catchall {:try_start_b .. :try_end_6e} :catchall_6f
 
@@ -570,7 +570,7 @@
     move-exception p1
 
     .line 166
-    invoke-virtual {p0}, Lcom/projectui/unlock/UnlockAnimationController;->finish()V
+    invoke-virtual {p0}, Lcom/projectdozg/unlock/UnlockAnimationController;->finish()V
 
     .line 168
     :goto_73
@@ -598,7 +598,7 @@
 
     move-result-object v1
 
-    invoke-static {v1}, Lcom/projectui/unlock/UnlockAnimationController;->readStyle(Landroid/content/Context;)I
+    invoke-static {v1}, Lcom/projectdozg/unlock/UnlockAnimationController;->readStyle(Landroid/content/Context;)I
 
     move-result v1
 
@@ -615,17 +615,17 @@
     if-ne v1, v2, :cond_15
 
     .line 179
-    const-string v3, "com.projectui.unlock.IosUnlockProfile"
+    const-string v3, "com.projectdozg.unlock.IosUnlockProfile"
 
     goto :goto_17
 
     .line 180
     :cond_15
-    const-string v3, "com.projectui.unlock.ColorOs17UnlockProfile"
+    const-string v3, "com.projectdozg.unlock.ColorOs17UnlockProfile"
 
     .line 181
     :goto_17
-    invoke-static {v3}, Lcom/projectui/unlock/UnlockAnimationController;->isProfileAvailable(Ljava/lang/String;)Z
+    invoke-static {v3}, Lcom/projectdozg/unlock/UnlockAnimationController;->isProfileAvailable(Ljava/lang/String;)Z
 
     move-result v3
 
@@ -636,10 +636,10 @@
 
     .line 184
     :cond_1e
-    iput v1, p0, Lcom/projectui/unlock/UnlockAnimationController;->style:I
+    iput v1, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->style:I
 
     .line 185
-    iput-object p1, p0, Lcom/projectui/unlock/UnlockAnimationController;->root:Landroid/view/View;
+    iput-object p1, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->root:Landroid/view/View;
 
     .line 187
     const/high16 v3, 0x3f800000    # 1.0f
@@ -657,7 +657,7 @@
     if-ne v1, v2, :cond_34
 
     .line 192
-    invoke-static {p0, p1, p2, p3}, Lcom/projectui/unlock/IosUnlockProfile;->start(Lcom/projectui/unlock/UnlockAnimationController;Landroid/view/View;J)Z
+    invoke-static {p0, p1, p2, p3}, Lcom/projectdozg/unlock/IosUnlockProfile;->start(Lcom/projectdozg/unlock/UnlockAnimationController;Landroid/view/View;J)Z
 
     move-result p1
 
@@ -665,7 +665,7 @@
 
     .line 194
     :cond_34
-    invoke-static {p0, p1, p2, p3}, Lcom/projectui/unlock/ColorOs17UnlockProfile;->start(Lcom/projectui/unlock/UnlockAnimationController;Landroid/view/View;J)Z
+    invoke-static {p0, p1, p2, p3}, Lcom/projectdozg/unlock/ColorOs17UnlockProfile;->start(Lcom/projectdozg/unlock/UnlockAnimationController;Landroid/view/View;J)Z
 
     move-result p1
 
@@ -673,7 +673,7 @@
     :goto_38
     if-eqz p1, :cond_68
 
-    iget-object p1, p0, Lcom/projectui/unlock/UnlockAnimationController;->items:Ljava/util/List;
+    iget-object p1, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->items:Ljava/util/List;
 
     invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
 
@@ -699,23 +699,23 @@
 
     add-long/2addr p1, v3
 
-    iput-wide p1, p0, Lcom/projectui/unlock/UnlockAnimationController;->startNs:J
+    iput-wide p1, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->startNs:J
 
     .line 202
-    iput-wide v3, p0, Lcom/projectui/unlock/UnlockAnimationController;->lastNs:J
+    iput-wide v3, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->lastNs:J
 
     .line 203
-    iput-boolean v2, p0, Lcom/projectui/unlock/UnlockAnimationController;->running:Z
+    iput-boolean v2, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->running:Z
 
     .line 204
-    new-instance p1, Lcom/projectui/unlock/UnlockFrameCallback;
+    new-instance p1, Lcom/projectdozg/unlock/UnlockFrameCallback;
 
-    iget p2, p0, Lcom/projectui/unlock/UnlockAnimationController;->runId:I
+    iget p2, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->runId:I
 
-    invoke-direct {p1, p0, p2}, Lcom/projectui/unlock/UnlockFrameCallback;-><init>(Lcom/projectui/unlock/UnlockAnimationController;I)V
+    invoke-direct {p1, p0, p2}, Lcom/projectdozg/unlock/UnlockFrameCallback;-><init>(Lcom/projectdozg/unlock/UnlockAnimationController;I)V
 
     .line 205
-    iput-object p1, p0, Lcom/projectui/unlock/UnlockAnimationController;->pendingCallback:Lcom/projectui/unlock/UnlockFrameCallback;
+    iput-object p1, p0, Lcom/projectdozg/unlock/UnlockAnimationController;->pendingCallback:Lcom/projectdozg/unlock/UnlockFrameCallback;
 
     .line 206
     invoke-static {}, Landroid/view/Choreographer;->getInstance()Landroid/view/Choreographer;
@@ -729,7 +729,7 @@
 
     .line 197
     :cond_68
-    invoke-virtual {p0}, Lcom/projectui/unlock/UnlockAnimationController;->finish()V
+    invoke-virtual {p0}, Lcom/projectdozg/unlock/UnlockAnimationController;->finish()V
     :try_end_6b
     .catchall {:try_start_24 .. :try_end_6b} :catchall_6c
 
@@ -741,7 +741,7 @@
     move-exception p1
 
     .line 209
-    invoke-virtual {p0}, Lcom/projectui/unlock/UnlockAnimationController;->finish()V
+    invoke-virtual {p0}, Lcom/projectdozg/unlock/UnlockAnimationController;->finish()V
 
     .line 210
     return v0

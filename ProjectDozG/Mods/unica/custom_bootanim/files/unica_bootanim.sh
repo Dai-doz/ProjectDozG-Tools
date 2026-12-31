@@ -3,6 +3,7 @@
 H=/system/etc/unica_bootanim
 export BOOTANIM_MODULE_DIR=/data/unica_bootanim
 export BOOTANIM_BIN_DIR=$H/bin
+export BOOTANIM_REQUEST_DIR=/data/user_de/0/com.android.settings/files/projectdozg-bootanim
 . $H/bootanim.sh
 
 case "$1" in

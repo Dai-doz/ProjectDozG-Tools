@@ -1,11 +1,11 @@
-.class public Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;
+.class public Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;
 .super Landroidx/fragment/app/Fragment;
 .implements Landroid/view/View$OnClickListener;
 .implements Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;
 .implements Landroid/view/View$OnLayoutChangeListener;
 .implements Landroid/content/DialogInterface$OnClickListener;
 .implements Landroid/content/DialogInterface$OnCancelListener;
-.source "ProjectUiBootAnimationFragment.java"
+.source "ProjectDozGBootAnimationFragment.java"
 .field private mAppContext:Landroid/content/Context;
 .field private mBasePaddingBottom:I
 .field private mChooseMainButton:Landroid/widget/Button;
@@ -20,7 +20,7 @@
 .field private mLoopVideo:Landroid/widget/VideoView;
 .field private mMainImage:Landroid/widget/ImageView;
 .field private mMainVideo:Landroid/widget/VideoView;
-.field private mObserver:Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationObserver;
+.field private mObserver:Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationObserver;
 .field private mPendingConvertId:J
 .field private mPendingId:J
 .field private mPendingRestoreId:J
@@ -39,22 +39,22 @@
 .method private cleanupPendingVideo()V
     .locals 4
     const/4 v0, 0x0
-    iput-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mFpsDialogText:Ljava/lang/String;
-    iput-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mFpsInput:Landroid/widget/EditText;
-    iput-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingPart:Ljava/lang/String;
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingVideoPath:Ljava/lang/String;
+    iput-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mFpsDialogText:Ljava/lang/String;
+    iput-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mFpsInput:Landroid/widget/EditText;
+    iput-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingPart:Ljava/lang/String;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingVideoPath:Ljava/lang/String;
     if-eqz v1, :done
-    iput-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingVideoPath:Ljava/lang/String;
-    iget-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
+    iput-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingVideoPath:Ljava/lang/String;
+    iget-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
     if-eqz v2, :done
     const/4 v3, 0x4
-    invoke-direct {p0, v3, v1, v0, v0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->submitTask(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {p0, v3, v1, v0, v0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->submitTask(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     :done
     return-void
 .end method
 .method private detectKind(Landroid/net/Uri;)Ljava/lang/String;
     .locals 6
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mAppContext:Landroid/content/Context;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mAppContext:Landroid/content/Context;
     if-eqz v0, :use_name
     invoke-virtual {v0}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
     move-result-object v0
@@ -75,7 +75,7 @@
     const-string v0, "video"
     return-object v0
     :use_name
-    invoke-direct {p0, p1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->getDisplayName(Landroid/net/Uri;)Ljava/lang/String;
+    invoke-direct {p0, p1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->getDisplayName(Landroid/net/Uri;)Ljava/lang/String;
     move-result-object v1
     if-nez v1, :last_seg
     invoke-virtual {p1}, Landroid/net/Uri;->getLastPathSegment()Ljava/lang/String;
@@ -215,35 +215,35 @@
 .end method
 .method private ensureInit()V
     .locals 6
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mHandler:Landroid/os/Handler;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mHandler:Landroid/os/Handler;
     if-nez v0, :handler_ok
     new-instance v0, Landroid/os/Handler;
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
     move-result-object v1
     invoke-direct {v0, v1}, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V
-    iput-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mHandler:Landroid/os/Handler;
+    iput-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mHandler:Landroid/os/Handler;
     :handler_ok
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mDir:Ljava/lang/String;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mDir:Ljava/lang/String;
     if-nez v0, :dir_ok
-    const-string v0, "/data/user_de/0/com.android.settings/files/projectui-bootanim"
-    iput-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mDir:Ljava/lang/String;
+    const-string v0, "/data/user_de/0/com.android.settings/files/projectdozg-bootanim"
+    iput-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mDir:Ljava/lang/String;
     :dir_ok
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mAppContext:Landroid/content/Context;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mAppContext:Landroid/content/Context;
     if-nez v0, :ctx_ok
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
     move-result-object v0
     if-eqz v0, :ctx_ok
     invoke-virtual {v0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
     move-result-object v0
-    iput-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mAppContext:Landroid/content/Context;
+    iput-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mAppContext:Landroid/content/Context;
     :ctx_ok
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
     if-nez v0, :exec_ok
     invoke-static {}, Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;
     move-result-object v0
-    iput-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
+    iput-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
     :exec_ok
-    iget-wide v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mSeq:J
+    iget-wide v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mSeq:J
     const-wide/16 v2, 0x0
     cmp-long v4, v0, v2
     if-nez v4, :seq_ok
@@ -251,10 +251,10 @@
     move-result-wide v0
     const-wide/16 v2, 0x3e8
     mul-long/2addr v0, v2
-    iput-wide v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mSeq:J
+    iput-wide v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mSeq:J
     :seq_ok
     new-instance v0, Ljava/io/File;
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mDir:Ljava/lang/String;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mDir:Ljava/lang/String;
     invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
     invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
     return-void
@@ -266,7 +266,7 @@
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :not_invalid_fps
-    const-string v0, "projectui_boot_animation_error_fps"
+    const-string v0, "projectdozg_boot_animation_error_fps"
     return-object v0
     :not_invalid_fps
     if-eqz p1, :not_unsupported
@@ -274,7 +274,7 @@
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :not_unsupported
-    const-string v0, "projectui_boot_animation_error_unsupported"
+    const-string v0, "projectdozg_boot_animation_error_unsupported"
     return-object v0
     :not_unsupported
     if-eqz p1, :not_restore
@@ -282,7 +282,7 @@
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :not_restore
-    const-string v0, "projectui_boot_animation_error_restore"
+    const-string v0, "projectdozg_boot_animation_error_restore"
     return-object v0
     :not_restore
     if-eqz p1, :default
@@ -290,10 +290,10 @@
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v1
     if-eqz v1, :default
-    const-string v0, "projectui_boot_animation_error_watcher"
+    const-string v0, "projectdozg_boot_animation_error_watcher"
     return-object v0
     :default
-    const-string v0, "projectui_boot_animation_error_convert"
+    const-string v0, "projectdozg_boot_animation_error_convert"
     return-object v0
 .end method
 .method private static getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
@@ -310,7 +310,7 @@
 .method private getDisplayName(Landroid/net/Uri;)Ljava/lang/String;
     .locals 7
     const/4 v0, 0x0
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mAppContext:Landroid/content/Context;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mAppContext:Landroid/content/Context;
     if-eqz v1, :done
     invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
     move-result-object v1
@@ -353,16 +353,16 @@
 .end method
 .method public getUiHandler()Landroid/os/Handler;
     .locals 1
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mHandler:Landroid/os/Handler;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mHandler:Landroid/os/Handler;
     return-object v0
 .end method
 .method private handleResponse(Ljava/lang/String;)V
     .locals 14
-    invoke-direct {p0, p1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->parseResponse(Ljava/lang/String;)Ljava/util/HashMap;
+    invoke-direct {p0, p1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->parseResponse(Ljava/lang/String;)Ljava/util/HashMap;
     move-result-object v0
     if-eqz v0, :done
     const-string v1, "id"
-    invoke-static {v0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v1
     invoke-virtual {v1}, Ljava/lang/String;->length()I
     move-result v13
@@ -376,30 +376,30 @@
     :catch_id
     return-void
     :have_id
-    iget-wide v11, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingId:J
+    iget-wide v11, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingId:J
     const-wide/16 v9, 0x0
     cmp-long v13, v11, v9
     if-eqz v13, :pending_zero
     cmp-long v13, v2, v11
     if-ltz v13, :done
     :pending_zero
-    iget-wide v11, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mLatestResponseId:J
+    iget-wide v11, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mLatestResponseId:J
     cmp-long v13, v2, v11
     if-ltz v13, :done
-    iput-wide v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mLatestResponseId:J
-    iget-wide v11, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mSeq:J
+    iput-wide v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mLatestResponseId:J
+    iget-wide v11, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mSeq:J
     cmp-long v13, v2, v11
     if-lez v13, :seq_ok
-    iput-wide v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mSeq:J
+    iput-wide v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mSeq:J
     :seq_ok
-    iget-wide v11, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingId:J
+    iget-wide v11, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingId:J
     cmp-long v13, v2, v11
     if-nez v13, :pending_not_match
     const-wide/16 v11, 0x0
-    iput-wide v11, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingId:J
+    iput-wide v11, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingId:J
     :pending_not_match
     const/4 v7, 0x0
-    iget-wide v11, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingConvertId:J
+    iget-wide v11, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingConvertId:J
     const-wide/16 v9, 0x0
     cmp-long v13, v11, v9
     if-eqz v13, :convert_none
@@ -411,10 +411,10 @@
     const/4 v7, 0x1
     :convert_only_clear
     const-wide/16 v11, 0x0
-    iput-wide v11, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingConvertId:J
+    iput-wide v11, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingConvertId:J
     :convert_none
     const/4 v8, 0x0
-    iget-wide v11, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingRestoreId:J
+    iget-wide v11, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingRestoreId:J
     const-wide/16 v9, 0x0
     cmp-long v13, v11, v9
     if-eqz v13, :restore_none
@@ -426,16 +426,16 @@
     const/4 v8, 0x1
     :restore_only_clear
     const-wide/16 v11, 0x0
-    iput-wide v11, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingRestoreId:J
+    iput-wide v11, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingRestoreId:J
     :restore_none
     const-string v1, "state"
-    invoke-static {v0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v4
     const-string v1, "error"
-    invoke-static {v0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v5
     const-string v1, "showRestore"
-    invoke-static {v0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v6
     if-eqz v7, :not_convert_done
     const-string v1, "custom"
@@ -445,13 +445,13 @@
     invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
     move-result v13
     if-eqz v13, :convert_error_toast
-    const-string v1, "projectui_boot_animation_toast"
-    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
+    const-string v1, "projectdozg_boot_animation_toast"
+    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
     goto :toast_done
     :convert_error_toast
-    invoke-direct {p0, v5}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->errorLabel(Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {p0, v5}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->errorLabel(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v1
-    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
+    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
     goto :toast_done
     :not_convert_done
     if-eqz v8, :toast_done
@@ -459,21 +459,21 @@
     invoke-virtual {v1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v13
     if-eqz v13, :toast_done
-    invoke-direct {p0, v5}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->errorLabel(Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {p0, v5}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->errorLabel(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v1
-    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
+    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
     :toast_done
     const-string v1, "error"
     invoke-virtual {v1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v13
     if-eqz v13, :state_not_error
-    invoke-direct {p0, v5}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->errorLabel(Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {p0, v5}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->errorLabel(Ljava/lang/String;)Ljava/lang/String;
     move-result-object v1
-    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
+    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
     goto :status_done
     :state_not_error
     const-string v1, ""
-    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->setStatusText(Ljava/lang/String;)V
+    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->setStatusText(Ljava/lang/String;)V
     :status_done
     const-string v1, "true"
     invoke-virtual {v1, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -482,19 +482,19 @@
     if-eqz v13, :restore_vis_ready
     const/4 v10, 0x0
     :restore_vis_ready
-    iget-object v11, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mRestoreButton:Landroid/widget/Button;
+    iget-object v11, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mRestoreButton:Landroid/widget/Button;
     if-eqz v11, :restore_vis_done
     invoke-virtual {v11, v10}, Landroid/view/View;->setVisibility(I)V
     :restore_vis_done
-    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->renderPreview(Ljava/util/HashMap;)Z
+    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->renderPreview(Ljava/util/HashMap;)Z
     move-result v13
     if-nez v13, :preview_done
     const-string v1, "error"
     invoke-virtual {v1, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v13
     if-nez v13, :preview_done
-    const-string v1, "projectui_boot_animation_preview_unavailable"
-    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
+    const-string v1, "projectdozg_boot_animation_preview_unavailable"
+    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
     :preview_done
     :done
     return-void
@@ -535,10 +535,10 @@
 .end method
 .method private nextId()J
     .locals 4
-    iget-wide v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mSeq:J
+    iget-wide v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mSeq:J
     const-wide/16 v2, 0x1
     add-long/2addr v0, v2
-    iput-wide v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mSeq:J
+    iput-wide v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mSeq:J
     return-wide v0
 .end method
 .method public onActivityResult(IILandroid/content/Intent;)V
@@ -552,32 +552,32 @@
     invoke-virtual {p3}, Landroid/content/Intent;->getData()Landroid/net/Uri;
     move-result-object v0
     if-eqz v0, :done
-    iget-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingPart:Ljava/lang/String;
+    iget-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingPart:Ljava/lang/String;
     if-nez v2, :have_part
     const-string v2, "main"
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingPart:Ljava/lang/String;
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingPart:Ljava/lang/String;
     :have_part
-    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->detectKind(Landroid/net/Uri;)Ljava/lang/String;
+    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->detectKind(Landroid/net/Uri;)Ljava/lang/String;
     move-result-object v1
     if-eqz v1, :unsupported
-    invoke-direct {p0, v0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->startCopy(Landroid/net/Uri;Ljava/lang/String;)V
+    invoke-direct {p0, v0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->startCopy(Landroid/net/Uri;Ljava/lang/String;)V
     return-void
     :unsupported
-    const-string v1, "projectui_boot_animation_error_unsupported"
-    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
+    const-string v1, "projectdozg_boot_animation_error_unsupported"
+    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
     :done
     return-void
 .end method
 .method public onCancel(Landroid/content/DialogInterface;)V
     .locals 0
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->cleanupPendingVideo()V
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->cleanupPendingVideo()V
     return-void
 .end method
 .method public onClick(Landroid/content/DialogInterface;I)V
     .locals 3
     const/4 v0, -0x1
     if-ne p2, v0, :cancel
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mFpsInput:Landroid/widget/EditText;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mFpsInput:Landroid/widget/EditText;
     if-eqz v0, :cancel
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
     move-result-object v0
@@ -586,26 +586,26 @@
     move-result-object v0
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
     move-result-object v0
-    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->isValidFps(Ljava/lang/String;)Z
+    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->isValidFps(Ljava/lang/String;)Z
     move-result v1
     if-eqz v1, :invalid
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingVideoPath:Ljava/lang/String;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingVideoPath:Ljava/lang/String;
     const/4 v2, 0x0
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingVideoPath:Ljava/lang/String;
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mFpsDialogText:Ljava/lang/String;
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mFpsInput:Landroid/widget/EditText;
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingVideoPath:Ljava/lang/String;
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mFpsDialogText:Ljava/lang/String;
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mFpsInput:Landroid/widget/EditText;
     if-eqz v1, :done
     const-string v2, "video"
-    invoke-direct {p0, v1, v2, v0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->sendConvert(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {p0, v1, v2, v0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->sendConvert(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     return-void
     :invalid
-    const-string v1, "projectui_boot_animation_error_fps"
-    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
-    iput-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mFpsDialogText:Ljava/lang/String;
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->showFpsDialog()V
+    const-string v1, "projectdozg_boot_animation_error_fps"
+    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
+    iput-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mFpsDialogText:Ljava/lang/String;
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->showFpsDialog()V
     return-void
     :cancel
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->cleanupPendingVideo()V
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->cleanupPendingVideo()V
     :done
     return-void
 .end method
@@ -614,51 +614,51 @@
     if-eqz p1, :done
     invoke-virtual {p1}, Landroid/view/View;->getId()I
     move-result v0
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mChooseMainButton:Landroid/widget/Button;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mChooseMainButton:Landroid/widget/Button;
     if-eqz v1, :not_choose_main
     invoke-virtual {v1}, Landroid/view/View;->getId()I
     move-result v1
     if-eq v0, v1, :choose_main
     :not_choose_main
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mChooseLoopButton:Landroid/widget/Button;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mChooseLoopButton:Landroid/widget/Button;
     if-eqz v1, :not_choose_loop
     invoke-virtual {v1}, Landroid/view/View;->getId()I
     move-result v1
     if-eq v0, v1, :choose_loop
     :not_choose_loop
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mRestoreButton:Landroid/widget/Button;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mRestoreButton:Landroid/widget/Button;
     if-eqz v1, :done
     invoke-virtual {v1}, Landroid/view/View;->getId()I
     move-result v1
     if-ne v0, v1, :done
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->sendRestore()V
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->sendRestore()V
     return-void
     :choose_main
     const-string v2, "main"
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingPart:Ljava/lang/String;
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->pickFile()V
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingPart:Ljava/lang/String;
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->pickFile()V
     return-void
     :choose_loop
     const-string v2, "loop"
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingPart:Ljava/lang/String;
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->pickFile()V
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingPart:Ljava/lang/String;
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->pickFile()V
     :done
     return-void
 .end method
 .method public onDestroy()V
     .locals 2
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->cleanupPendingVideo()V
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationObserver;
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->cleanupPendingVideo()V
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationObserver;
     if-eqz v0, :no_observer
     invoke-virtual {v0}, Landroid/os/FileObserver;->stopWatching()V
     const/4 v1, 0x0
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationObserver;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationObserver;
     :no_observer
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
     if-eqz v0, :no_executor
     invoke-interface {v0}, Ljava/util/concurrent/ExecutorService;->shutdown()V
     const/4 v1, 0x0
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
     :no_executor
     invoke-super {p0}, Landroidx/fragment/app/Fragment;->onDestroy()V
     return-void
@@ -667,10 +667,10 @@
     .locals 5
     invoke-super {p0, p1, p2, p3}, Landroidx/fragment/app/Fragment;->onCreateView(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;
     move-result-object v4
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->ensureInit()V
-    const-string v0, "projectui_boot_animation"
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->ensureInit()V
+    const-string v0, "projectdozg_boot_animation"
     const-string v1, "layout"
-    invoke-direct {p0, v0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-direct {p0, v0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v0
     if-nez v0, :have_layout
     return-object v4
@@ -678,80 +678,80 @@
     const/4 v1, 0x0
     invoke-virtual {p1, v0, p2, v1}, Landroid/view/LayoutInflater;->inflate(ILandroid/view/ViewGroup;Z)Landroid/view/View;
     move-result-object v1
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mRootView:Landroid/view/View;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mRootView:Landroid/view/View;
     invoke-virtual {v1}, Landroid/view/View;->getPaddingBottom()I
     move-result v2
-    iput v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mBasePaddingBottom:I
+    iput v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mBasePaddingBottom:I
     invoke-virtual {v1, p0}, Landroid/view/View;->addOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
     invoke-virtual {v1}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
     move-result-object v2
     invoke-virtual {v2, p0}, Landroid/view/ViewTreeObserver;->addOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
-    const-string v2, "projectui_preview_main_image"
+    const-string v2, "projectdozg_preview_main_image"
     const-string v3, "id"
-    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v2
     invoke-virtual {v1, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
     move-result-object v2
     check-cast v2, Landroid/widget/ImageView;
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mMainImage:Landroid/widget/ImageView;
-    const-string v2, "projectui_preview_main_video"
-    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mMainImage:Landroid/widget/ImageView;
+    const-string v2, "projectdozg_preview_main_video"
+    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v2
     invoke-virtual {v1, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
     move-result-object v2
     check-cast v2, Landroid/widget/VideoView;
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mMainVideo:Landroid/widget/VideoView;
-    const-string v2, "projectui_preview_loop_image"
-    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mMainVideo:Landroid/widget/VideoView;
+    const-string v2, "projectdozg_preview_loop_image"
+    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v2
     invoke-virtual {v1, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
     move-result-object v2
     check-cast v2, Landroid/widget/ImageView;
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mLoopImage:Landroid/widget/ImageView;
-    const-string v2, "projectui_preview_loop_video"
-    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mLoopImage:Landroid/widget/ImageView;
+    const-string v2, "projectdozg_preview_loop_video"
+    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v2
     invoke-virtual {v1, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
     move-result-object v2
     check-cast v2, Landroid/widget/VideoView;
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mLoopVideo:Landroid/widget/VideoView;
-    const-string v2, "projectui_choose_main"
-    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mLoopVideo:Landroid/widget/VideoView;
+    const-string v2, "projectdozg_choose_main"
+    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v2
     invoke-virtual {v1, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
     move-result-object v2
     check-cast v2, Landroid/widget/Button;
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mChooseMainButton:Landroid/widget/Button;
-    const-string v2, "projectui_choose_loop"
-    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mChooseMainButton:Landroid/widget/Button;
+    const-string v2, "projectdozg_choose_loop"
+    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v2
     invoke-virtual {v1, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
     move-result-object v2
     check-cast v2, Landroid/widget/Button;
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mChooseLoopButton:Landroid/widget/Button;
-    const-string v2, "projectui_restore"
-    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mChooseLoopButton:Landroid/widget/Button;
+    const-string v2, "projectdozg_restore"
+    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v2
     invoke-virtual {v1, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
     move-result-object v2
     check-cast v2, Landroid/widget/Button;
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mRestoreButton:Landroid/widget/Button;
-    const-string v2, "projectui_status"
-    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mRestoreButton:Landroid/widget/Button;
+    const-string v2, "projectdozg_status"
+    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v2
     invoke-virtual {v1, v2}, Landroid/view/View;->findViewById(I)Landroid/view/View;
     move-result-object v2
     check-cast v2, Landroid/widget/TextView;
-    iput-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mStatusView:Landroid/widget/TextView;
-    iget-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mChooseMainButton:Landroid/widget/Button;
+    iput-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mStatusView:Landroid/widget/TextView;
+    iget-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mChooseMainButton:Landroid/widget/Button;
     if-eqz v2, :no_choose_main_listener
     invoke-virtual {v2, p0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
     :no_choose_main_listener
-    iget-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mChooseLoopButton:Landroid/widget/Button;
+    iget-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mChooseLoopButton:Landroid/widget/Button;
     if-eqz v2, :no_choose_loop_listener
     invoke-virtual {v2, p0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
     :no_choose_loop_listener
-    iget-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mRestoreButton:Landroid/widget/Button;
+    iget-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mRestoreButton:Landroid/widget/Button;
     if-eqz v2, :no_restore_listener
     invoke-virtual {v2, p0}, Landroid/view/View;->setOnClickListener(Landroid/view/View$OnClickListener;)V
     :no_restore_listener
@@ -760,30 +760,30 @@
 .method public onDestroyView()V
     .locals 2
     invoke-super {p0}, Landroidx/fragment/app/Fragment;->onDestroyView()V
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationObserver;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationObserver;
     if-eqz v0, :no_observer
     invoke-virtual {v0}, Landroid/os/FileObserver;->stopWatching()V
     const/4 v1, 0x0
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationObserver;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationObserver;
     :no_observer
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mMainVideo:Landroid/widget/VideoView;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mMainVideo:Landroid/widget/VideoView;
     if-eqz v0, :no_main_video
     invoke-virtual {v0}, Landroid/widget/VideoView;->stopPlayback()V
     :no_main_video
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mLoopVideo:Landroid/widget/VideoView;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mLoopVideo:Landroid/widget/VideoView;
     if-eqz v0, :no_loop_video
     invoke-virtual {v0}, Landroid/widget/VideoView;->stopPlayback()V
     :no_loop_video
     const/4 v1, 0x0
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mMainImage:Landroid/widget/ImageView;
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mMainVideo:Landroid/widget/VideoView;
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mLoopImage:Landroid/widget/ImageView;
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mLoopVideo:Landroid/widget/VideoView;
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mChooseMainButton:Landroid/widget/Button;
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mChooseLoopButton:Landroid/widget/Button;
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mRestoreButton:Landroid/widget/Button;
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mStatusView:Landroid/widget/TextView;
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mRootView:Landroid/view/View;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mMainImage:Landroid/widget/ImageView;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mMainVideo:Landroid/widget/VideoView;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mLoopImage:Landroid/widget/ImageView;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mLoopVideo:Landroid/widget/VideoView;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mChooseMainButton:Landroid/widget/Button;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mChooseLoopButton:Landroid/widget/Button;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mRestoreButton:Landroid/widget/Button;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mStatusView:Landroid/widget/TextView;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mRootView:Landroid/view/View;
     if-eqz v0, :no_root
     invoke-virtual {v0, p0}, Landroid/view/View;->removeOnLayoutChangeListener(Landroid/view/View$OnLayoutChangeListener;)V
     invoke-virtual {v0}, Landroid/view/View;->getViewTreeObserver()Landroid/view/ViewTreeObserver;
@@ -792,13 +792,13 @@
     invoke-virtual {v1, p0}, Landroid/view/ViewTreeObserver;->removeOnGlobalLayoutListener(Landroid/view/ViewTreeObserver$OnGlobalLayoutListener;)V
     :no_observer_vto
     const/4 v1, 0x0
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mRootView:Landroid/view/View;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mRootView:Landroid/view/View;
     :no_root
     return-void
 .end method
 .method public onGlobalLayout()V
     .locals 6
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mRootView:Landroid/view/View;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mRootView:Landroid/view/View;
     if-eqz v0, :done
     const/4 v1, 0x2
     new-array v1, v1, [I
@@ -824,7 +824,7 @@
     invoke-virtual {v2}, Landroid/view/WindowInsets;->getStableInsetBottom()I
     move-result v3
     :no_insets
-    iget v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mBasePaddingBottom:I
+    iget v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mBasePaddingBottom:I
     if-ge v2, v3, :use_base
     move v2, v3
     :use_base
@@ -844,7 +844,7 @@
 .end method
 .method public onLayoutChange(Landroid/view/View;IIIIIIII)V
     .locals 0
-    invoke-virtual {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->onGlobalLayout()V
+    invoke-virtual {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->onGlobalLayout()V
     return-void
 .end method
 .method public onDirectoryChanged()V
@@ -852,7 +852,7 @@
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getView()Landroid/view/View;
     move-result-object v0
     if-eqz v0, :done
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->readResponseAsync()V
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->readResponseAsync()V
     :done
     return-void
 .end method
@@ -866,31 +866,31 @@
     packed-switch p1, :switch_data
     :pswitch_read
     if-eqz p5, :done
-    invoke-direct {p0, p5}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->handleResponse(Ljava/lang/String;)V
+    invoke-direct {p0, p5}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->handleResponse(Ljava/lang/String;)V
     return-void
     :pswitch_write
     const-string v0, "ok"
     invoke-virtual {v0, p5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-nez v0, :done
-    const-string v0, "projectui_boot_animation_error_watcher"
-    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
+    const-string v0, "projectdozg_boot_animation_error_watcher"
+    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
     const-wide/16 v0, 0x0
-    iput-wide v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingId:J
-    iput-wide v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingConvertId:J
-    iput-wide v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingRestoreId:J
+    iput-wide v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingId:J
+    iput-wide v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingConvertId:J
+    iput-wide v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingRestoreId:J
     return-void
     :pswitch_copy
     const-string v0, "ok"
     invoke-virtual {v0, p5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-eqz v0, :copy_failed
-    invoke-direct {p0, p4, p3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->onCopyFinished(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {p0, p4, p3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->onCopyFinished(Ljava/lang/String;Ljava/lang/String;)V
     return-void
     :copy_failed
-    const-string v0, "projectui_boot_animation_error_unsupported"
-    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
-    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
+    const-string v0, "projectdozg_boot_animation_error_unsupported"
+    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
+    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
     return-void
     :pswitch_delete
     return-void
@@ -914,42 +914,42 @@
     move-result v0
     if-eqz v0, :check_video
     const-string v1, ""
-    invoke-direct {p0, p2, p1, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->sendConvert(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {p0, p2, p1, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->sendConvert(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     return-void
     :check_video
     const-string v0, "video"
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
     move-result v0
     if-eqz v0, :delete_path
-    iput-object p2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingVideoPath:Ljava/lang/String;
+    iput-object p2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingVideoPath:Ljava/lang/String;
     const/4 v0, 0x0
-    iput-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mFpsDialogText:Ljava/lang/String;
+    iput-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mFpsDialogText:Ljava/lang/String;
     const-string v1, ""
-    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->setStatusText(Ljava/lang/String;)V
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->showFpsDialog()V
+    invoke-direct {p0, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->setStatusText(Ljava/lang/String;)V
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->showFpsDialog()V
     return-void
     :delete_path
     if-eqz p2, :done
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
     if-eqz v0, :done
     const/4 v1, 0x4
     const/4 v2, 0x0
-    invoke-direct {p0, v1, p2, v2, v2}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->submitTask(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {p0, v1, p2, v2, v2}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->submitTask(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     :done
     return-void
 .end method
 .method public onPause()V
     .locals 1
     invoke-super {p0}, Landroidx/fragment/app/Fragment;->onPause()V
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationObserver;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationObserver;
     if-eqz v0, :no_observer
     invoke-virtual {v0}, Landroid/os/FileObserver;->stopWatching()V
     :no_observer
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mMainVideo:Landroid/widget/VideoView;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mMainVideo:Landroid/widget/VideoView;
     if-eqz v0, :no_main
     invoke-virtual {v0}, Landroid/widget/VideoView;->stopPlayback()V
     :no_main
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mLoopVideo:Landroid/widget/VideoView;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mLoopVideo:Landroid/widget/VideoView;
     if-eqz v0, :no_loop
     invoke-virtual {v0}, Landroid/widget/VideoView;->stopPlayback()V
     :no_loop
@@ -958,24 +958,24 @@
 .method public onResume()V
     .locals 3
     invoke-super {p0}, Landroidx/fragment/app/Fragment;->onResume()V
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->ensureInit()V
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationObserver;
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->ensureInit()V
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationObserver;
     if-nez v0, :have_observer
-    new-instance v0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationObserver;
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mDir:Ljava/lang/String;
-    iget-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mHandler:Landroid/os/Handler;
-    invoke-direct {v0, v1, p0, v2}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationObserver;-><init>(Ljava/lang/String;Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;Landroid/os/Handler;)V
-    iput-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationObserver;
+    new-instance v0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationObserver;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mDir:Ljava/lang/String;
+    iget-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mHandler:Landroid/os/Handler;
+    invoke-direct {v0, v1, p0, v2}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationObserver;-><init>(Ljava/lang/String;Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;Landroid/os/Handler;)V
+    iput-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mObserver:Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationObserver;
     :have_observer
     invoke-virtual {v0}, Landroid/os/FileObserver;->startWatching()V
-    iget-boolean v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mStatusRequested:Z
+    iget-boolean v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mStatusRequested:Z
     if-eqz v1, :request_status
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->readResponseAsync()V
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->readResponseAsync()V
     return-void
     :request_status
     const/4 v1, 0x1
-    iput-boolean v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mStatusRequested:Z
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->sendStatus()V
+    iput-boolean v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mStatusRequested:Z
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->sendStatus()V
     return-void
 .end method
 .method private parseResponse(Ljava/lang/String;)Ljava/util/HashMap;
@@ -1046,8 +1046,8 @@
     goto :done
     :catch
     move-exception v0
-    const-string v0, "projectui_boot_animation_error_unsupported"
-    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
+    const-string v0, "projectdozg_boot_animation_error_unsupported"
+    invoke-direct {p0, v0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->showToastResource(Ljava/lang/String;)V
     :done
     return-void
 .end method
@@ -1055,7 +1055,7 @@
     .locals 4
     const/4 v0, 0x1
     const/4 v1, 0x0
-    invoke-direct {p0, v0, v1, v1, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->submitTask(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {p0, v0, v1, v1, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->submitTask(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     return-void
 .end method
 .method private renderPart(Landroid/widget/ImageView;Landroid/widget/VideoView;Ljava/lang/String;Ljava/lang/String;Z)Z
@@ -1078,7 +1078,7 @@
     move-result v0
     if-nez v0, :fail
     new-instance v0, Ljava/io/File;
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mDir:Ljava/lang/String;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mDir:Ljava/lang/String;
     invoke-direct {v0, v1, p3}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
     invoke-virtual {v0}, Ljava/io/File;->exists()Z
     move-result v2
@@ -1102,8 +1102,8 @@
     if-eqz p2, :fail
     invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
     move-result-object v0
-    new-instance v2, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationCompletionListener;
-    invoke-direct {v2, p2, p5}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationCompletionListener;-><init>(Landroid/widget/VideoView;Z)V
+    new-instance v2, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationCompletionListener;
+    invoke-direct {v2, p2, p5}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationCompletionListener;-><init>(Landroid/widget/VideoView;Z)V
     invoke-virtual {p2, v2}, Landroid/widget/VideoView;->setOnCompletionListener(Landroid/media/MediaPlayer$OnCompletionListener;)V
     invoke-virtual {p2, v0}, Landroid/widget/VideoView;->setVideoPath(Ljava/lang/String;)V
     const/4 v1, 0x0
@@ -1118,32 +1118,32 @@
 .method private renderPreview(Ljava/util/HashMap;)Z
     .locals 11
     const-string v4, "mainPreview"
-    invoke-static {p1, v4}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p1, v4}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v0
     const-string v4, "loopPreview"
-    invoke-static {p1, v4}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p1, v4}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v1
     const-string v4, "mainType"
-    invoke-static {p1, v4}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p1, v4}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v2
     const-string v4, "loopType"
-    invoke-static {p1, v4}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {p1, v4}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->getField(Ljava/util/HashMap;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v3
     move-object v4, p0
-    iget-object v5, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mMainImage:Landroid/widget/ImageView;
-    iget-object v6, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mMainVideo:Landroid/widget/VideoView;
+    iget-object v5, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mMainImage:Landroid/widget/ImageView;
+    iget-object v6, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mMainVideo:Landroid/widget/VideoView;
     move-object v7, v0
     move-object v8, v2
     const/4 v9, 0x0
-    invoke-direct/range {v4 .. v9}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->renderPart(Landroid/widget/ImageView;Landroid/widget/VideoView;Ljava/lang/String;Ljava/lang/String;Z)Z
+    invoke-direct/range {v4 .. v9}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->renderPart(Landroid/widget/ImageView;Landroid/widget/VideoView;Ljava/lang/String;Ljava/lang/String;Z)Z
     move-result v10
     move-object v4, p0
-    iget-object v5, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mLoopImage:Landroid/widget/ImageView;
-    iget-object v6, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mLoopVideo:Landroid/widget/VideoView;
+    iget-object v5, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mLoopImage:Landroid/widget/ImageView;
+    iget-object v6, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mLoopVideo:Landroid/widget/VideoView;
     move-object v7, v1
     move-object v8, v3
     const/4 v9, 0x1
-    invoke-direct/range {v4 .. v9}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->renderPart(Landroid/widget/ImageView;Landroid/widget/VideoView;Ljava/lang/String;Ljava/lang/String;Z)Z
+    invoke-direct/range {v4 .. v9}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->renderPart(Landroid/widget/ImageView;Landroid/widget/VideoView;Ljava/lang/String;Ljava/lang/String;Z)Z
     move-result v0
     if-eqz v10, :false
     if-eqz v0, :false
@@ -1156,11 +1156,11 @@
 .method private resolveId(Ljava/lang/String;Ljava/lang/String;)I
     .locals 3
     const/4 v0, 0x0
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mAppContext:Landroid/content/Context;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mAppContext:Landroid/content/Context;
     if-eqz v1, :done
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getResources()Landroid/content/res/Resources;
     move-result-object v1
-    iget-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mAppContext:Landroid/content/Context;
+    iget-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mAppContext:Landroid/content/Context;
     invoke-virtual {v2}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
     move-result-object v2
     invoke-virtual {v1, p1, p2, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
@@ -1170,16 +1170,16 @@
 .end method
 .method private sendConvert(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .locals 8
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->nextId()J
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->nextId()J
     move-result-wide v0
     invoke-static {v0, v1}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
     move-result-object v2
-    iput-wide v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingId:J
-    iput-wide v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingConvertId:J
+    iput-wide v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingId:J
+    iput-wide v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingConvertId:J
     const-wide/16 v3, 0x0
-    iput-wide v3, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingRestoreId:J
-    const-string v3, "projectui_boot_animation_processing"
-    invoke-direct {p0, v3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
+    iput-wide v3, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingRestoreId:J
+    const-string v3, "projectdozg_boot_animation_processing"
+    invoke-direct {p0, v3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
     new-instance v3, Ljava/lang/StringBuilder;
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
     const-string v4, "id="
@@ -1196,7 +1196,7 @@
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     invoke-virtual {v3, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     :no_fps
-    iget-object v5, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingPart:Ljava/lang/String;
+    iget-object v5, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingPart:Ljava/lang/String;
     if-eqz v5, :no_part
     const-string v4, "\npart="
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1209,21 +1209,21 @@
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     move-result-object v4
-    invoke-direct {p0, v0, v1, v4}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->writeRequest(JLjava/lang/String;)V
+    invoke-direct {p0, v0, v1, v4}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->writeRequest(JLjava/lang/String;)V
     return-void
 .end method
 .method private sendRestore()V
     .locals 6
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->nextId()J
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->nextId()J
     move-result-wide v0
     invoke-static {v0, v1}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
     move-result-object v2
-    iput-wide v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingId:J
+    iput-wide v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingId:J
     const-wide/16 v3, 0x0
-    iput-wide v3, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingConvertId:J
-    iput-wide v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingRestoreId:J
-    const-string v3, "projectui_boot_animation_processing"
-    invoke-direct {p0, v3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
+    iput-wide v3, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingConvertId:J
+    iput-wide v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingRestoreId:J
+    const-string v3, "projectdozg_boot_animation_processing"
+    invoke-direct {p0, v3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
     new-instance v3, Ljava/lang/StringBuilder;
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
     const-string v4, "id="
@@ -1233,18 +1233,18 @@
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     move-result-object v4
-    invoke-direct {p0, v0, v1, v4}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->writeRequest(JLjava/lang/String;)V
+    invoke-direct {p0, v0, v1, v4}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->writeRequest(JLjava/lang/String;)V
     return-void
 .end method
 .method private sendStatus()V
     .locals 6
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->nextId()J
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->nextId()J
     move-result-wide v0
     invoke-static {v0, v1}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
     move-result-object v2
-    iput-wide v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mPendingId:J
-    const-string v3, "projectui_boot_animation_loading"
-    invoke-direct {p0, v3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
+    iput-wide v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mPendingId:J
+    const-string v3, "projectdozg_boot_animation_loading"
+    invoke-direct {p0, v3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
     new-instance v3, Ljava/lang/StringBuilder;
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
     const-string v4, "id="
@@ -1254,15 +1254,15 @@
     invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
     move-result-object v4
-    invoke-direct {p0, v0, v1, v4}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->writeRequest(JLjava/lang/String;)V
+    invoke-direct {p0, v0, v1, v4}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->writeRequest(JLjava/lang/String;)V
     return-void
 .end method
 .method private setStatusLabel(Ljava/lang/String;)V
     .locals 3
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mStatusView:Landroid/widget/TextView;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mStatusView:Landroid/widget/TextView;
     if-eqz v0, :done
     const-string v1, "string"
-    invoke-direct {p0, p1, v1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-direct {p0, p1, v1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v1
     if-eqz v1, :empty
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(I)V
@@ -1275,7 +1275,7 @@
 .end method
 .method private setStatusText(Ljava/lang/String;)V
     .locals 1
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mStatusView:Landroid/widget/TextView;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mStatusView:Landroid/widget/TextView;
     if-eqz v0, :done
     invoke-virtual {v0, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
     :done
@@ -1290,18 +1290,18 @@
     invoke-direct {v1, v0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
     const/4 v2, 0x2
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setInputType(I)V
-    const-string v2, "projectui_boot_animation_fps_hint"
+    const-string v2, "projectdozg_boot_animation_fps_hint"
     const-string v3, "string"
-    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-direct {p0, v2, v3}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v2
     if-eqz v2, :no_hint
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setHint(I)V
     :no_hint
-    iget-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mFpsDialogText:Ljava/lang/String;
+    iget-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mFpsDialogText:Ljava/lang/String;
     if-nez v2, :have_text
-    const-string v3, "projectui_boot_animation_fps_default"
+    const-string v3, "projectdozg_boot_animation_fps_default"
     const-string v4, "string"
-    invoke-direct {p0, v3, v4}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-direct {p0, v3, v4}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v3
     if-eqz v3, :default_hard
     invoke-virtual {p0, v3}, Landroidx/fragment/app/Fragment;->getString(I)Ljava/lang/String;
@@ -1316,25 +1316,25 @@
     const-string v2, "30"
     :set_text
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
-    iput-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mFpsInput:Landroid/widget/EditText;
+    iput-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mFpsInput:Landroid/widget/EditText;
     new-instance v2, Landroid/app/AlertDialog$Builder;
     invoke-direct {v2, v0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
-    const-string v3, "projectui_boot_animation_fps_title"
+    const-string v3, "projectdozg_boot_animation_fps_title"
     const-string v4, "string"
-    invoke-direct {p0, v3, v4}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-direct {p0, v3, v4}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v3
     if-eqz v3, :no_title
     invoke-virtual {v2, v3}, Landroid/app/AlertDialog$Builder;->setTitle(I)Landroid/app/AlertDialog$Builder;
     :no_title
     invoke-virtual {v2, v1}, Landroid/app/AlertDialog$Builder;->setView(Landroid/view/View;)Landroid/app/AlertDialog$Builder;
-    const-string v3, "projectui_boot_animation_convert"
+    const-string v3, "projectdozg_boot_animation_convert"
     const-string v4, "string"
-    invoke-direct {p0, v3, v4}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-direct {p0, v3, v4}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v3
     invoke-virtual {v2, v3, p0}, Landroid/app/AlertDialog$Builder;->setPositiveButton(ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
     const-string v3, "cancel"
     const-string v4, "string"
-    invoke-direct {p0, v3, v4}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-direct {p0, v3, v4}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v3
     invoke-virtual {v2, v3, p0}, Landroid/app/AlertDialog$Builder;->setNegativeButton(ILandroid/content/DialogInterface$OnClickListener;)Landroid/app/AlertDialog$Builder;
     invoke-virtual {v2, p0}, Landroid/app/AlertDialog$Builder;->setOnCancelListener(Landroid/content/DialogInterface$OnCancelListener;)Landroid/app/AlertDialog$Builder;
@@ -1347,7 +1347,7 @@
 .method private showToastResource(Ljava/lang/String;)V
     .locals 4
     const-string v0, "string"
-    invoke-direct {p0, p1, v0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
+    invoke-direct {p0, p1, v0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->resolveId(Ljava/lang/String;Ljava/lang/String;)I
     move-result v1
     if-eqz v1, :done
     invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
@@ -1412,7 +1412,7 @@
     if-nez v7, :kind_done
     const-string v0, "mp4"
     :kind_done
-    invoke-direct {p0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->nextId()J
+    invoke-direct {p0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->nextId()J
     move-result-wide v5
     invoke-static {v5, v6}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
     move-result-object v4
@@ -1430,29 +1430,29 @@
 .end method
 .method private startCopy(Landroid/net/Uri;Ljava/lang/String;)V
     .locals 6
-    invoke-direct {p0, p1}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->getDisplayName(Landroid/net/Uri;)Ljava/lang/String;
+    invoke-direct {p0, p1}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->getDisplayName(Landroid/net/Uri;)Ljava/lang/String;
     move-result-object v0
-    invoke-direct {p0, p2, v0}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->stagedPath(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-direct {p0, p2, v0}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->stagedPath(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     move-result-object v1
     new-instance v2, Ljava/io/File;
-    iget-object v3, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mDir:Ljava/lang/String;
+    iget-object v3, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mDir:Ljava/lang/String;
     invoke-direct {v2, v3, v1}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
     invoke-virtual {v2}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
     move-result-object v1
-    const-string v2, "projectui_boot_animation_loading"
-    invoke-direct {p0, v2}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
+    const-string v2, "projectdozg_boot_animation_loading"
+    invoke-direct {p0, v2}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->setStatusLabel(Ljava/lang/String;)V
     invoke-virtual {p1}, Landroid/net/Uri;->toString()Ljava/lang/String;
     move-result-object v2
     const/4 v3, 0x3
-    invoke-direct {p0, v3, v2, v1, p2}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->submitTask(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {p0, v3, v2, v1, p2}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->submitTask(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     return-void
 .end method
 .method private submitTask(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .locals 2
-    iget-object v0, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
+    iget-object v0, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mExecutor:Ljava/util/concurrent/ExecutorService;
     if-eqz v0, :done
-    new-instance v1, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationTask;
-    invoke-direct/range {v1 .. v6}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationTask;-><init>(Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    new-instance v1, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationTask;
+    invoke-direct/range {v1 .. v6}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationTask;-><init>(Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
     :done
     return-void
@@ -1471,7 +1471,7 @@
     invoke-static {p1, p2}, Ljava/lang/Long;->toString(J)Ljava/lang/String;
     move-result-object v2
     const/4 v4, 0x2
-    invoke-direct {p0, v4, p3, v1, v2}, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->submitTask(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-direct {p0, v4, p3, v1, v2}, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->submitTask(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     return-void
 .end method
 .method public doIo(ILjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -1482,7 +1482,7 @@
     new-instance v0, Ljava/io/File;
     new-instance v1, Ljava/lang/StringBuilder;
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
-    iget-object v2, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mDir:Ljava/lang/String;
+    iget-object v2, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mDir:Ljava/lang/String;
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
     const-string v2, "/response"
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1528,11 +1528,11 @@
     :pswitch_write
     :try_start_write
     new-instance v0, Ljava/io/File;
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mDir:Ljava/lang/String;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mDir:Ljava/lang/String;
     invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
     invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
     new-instance v0, Ljava/io/File;
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mDir:Ljava/lang/String;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mDir:Ljava/lang/String;
     invoke-direct {v0, v1, p3}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
     new-instance v1, Ljava/io/FileOutputStream;
     invoke-direct {v1, v0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
@@ -1543,7 +1543,7 @@
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->flush()V
     invoke-virtual {v1}, Ljava/io/FileOutputStream;->close()V
     new-instance v2, Ljava/io/File;
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mDir:Ljava/lang/String;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mDir:Ljava/lang/String;
     const-string v3, "request"
     invoke-direct {v2, v1, v3}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
     invoke-virtual {v0, v2}, Ljava/io/File;->renameTo(Ljava/io/File;)Z
@@ -1560,7 +1560,7 @@
     :catch_write
     move-exception v1
     new-instance v0, Ljava/io/File;
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mDir:Ljava/lang/String;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mDir:Ljava/lang/String;
     invoke-direct {v0, v1, p3}, Ljava/io/File;-><init>(Ljava/lang/String;Ljava/lang/String;)V
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
     const/4 v0, 0x0
@@ -1569,7 +1569,7 @@
     :try_start_copy
     invoke-static {p2}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
     move-result-object v0
-    iget-object v1, p0, Lcom/samsung/android/settings/projectui/ProjectUiBootAnimationFragment;->mAppContext:Landroid/content/Context;
+    iget-object v1, p0, Lcom/samsung/android/settings/projectdozg/ProjectDozGBootAnimationFragment;->mAppContext:Landroid/content/Context;
     if-eqz v1, :copy_fail
     invoke-virtual {v1}, Landroid/content/Context;->getContentResolver()Landroid/content/ContentResolver;
     move-result-object v1
