@@ -3,22 +3,14 @@
 # and ColorOS 17-style profiles) to TouchWizHome and wires it into the launcher's
 # unlock callback so the home screen plays the animation when the device unlocks.
 #
-# Applied as raw patches rather than SMALI_PATCH because the patchset adds whole
-# new smali classes (UnlockAnimationController, UnlockItemState,
-# UnlockFrameCallback, IosUnlockProfile, ColorOs17UnlockProfile), not just edits
-# to existing methods.
+# patch_launcher.py copies the new classes from files/ and edits the existing
+# methods by signature, so no context-based .patch files are needed.
 
 TOUCHWIZ_PARTITION="system"
 TOUCHWIZ_FILE="system/priv-app/TouchWizHome_2017/TouchWizHome_2017.apk"
 
-APPLY_PATCH "$TOUCHWIZ_PARTITION" "$TOUCHWIZ_FILE" \
-    "$MODPATH/patches/0001-add-unlock-animation-controller.patch" || return 1
-APPLY_PATCH "$TOUCHWIZ_PARTITION" "$TOUCHWIZ_FILE" \
-    "$MODPATH/patches/0002-add-ios-unlock-profile.patch" || return 1
-APPLY_PATCH "$TOUCHWIZ_PARTITION" "$TOUCHWIZ_FILE" \
-    "$MODPATH/patches/0003-add-coloros17-unlock-profile.patch" || return 1
-APPLY_PATCH "$TOUCHWIZ_PARTITION" "$TOUCHWIZ_FILE" \
-    "$MODPATH/patches/0004-wire-launcher-unlock-callback.patch" || return 1
+RUN_UNICA_PYTHON "$TOUCHWIZ_PARTITION" "$TOUCHWIZ_FILE" \
+    "$MODPATH/patch_launcher.py" || return 1
 
 # The patched smali invalidates any prebuilt odex/vdex TouchWizHome shipped
 # with; UNICA_REBUILD_ARTIFACTS only cleans up the rebuilt APK's own sibling
