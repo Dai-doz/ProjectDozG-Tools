@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="projectdozg_unlock_animation_title">Unlock animation</string>
+    <string name="projectdozg_unlock_animation_off">Off</string>
+    <string name="projectdozg_unlock_animation_ios">iOS</string>
+    <string name="projectdozg_unlock_animation_coloros17">ColorOS 17</string>
+    <string name="projectdozg_unlock_animation_failed_notice">Could not save the unlock animation setting. Please try again.</string>
+</resources>
