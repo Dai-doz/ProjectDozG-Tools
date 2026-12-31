@@ -1,0 +1,17 @@
+on post-fs-data
+    mkdir /data/unica_bootanim 0700 root root
+    exec_start unica_bootanim_apply
+
+on property:sys.boot_completed=1
+    start unica_bootanim
+
+service unica_bootanim_apply /system/bin/unica_bootanim.sh apply
+    user root
+    group root
+    disabled
+    oneshot
+
+service unica_bootanim /system/bin/unica_bootanim.sh watch
+    user root
+    group root system
+    disabled

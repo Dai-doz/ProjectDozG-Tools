@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="16.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0.0dip" android:layout_weight="1.0" android:gravity="center">
+        <FrameLayout android:id="@+id/projectui_preview_main" android:layout_width="0.0dip" android:layout_height="match_parent" android:layout_weight="1.0" android:layout_marginEnd="8.0dip">
+            <ImageView android:id="@+id/projectui_preview_main_image" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@string/projectui_boot_animation_title" />
+            <VideoView android:id="@+id/projectui_preview_main_video" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" />
+        </FrameLayout>
+        <FrameLayout android:id="@+id/projectui_preview_loop" android:layout_width="0.0dip" android:layout_height="match_parent" android:layout_weight="1.0" android:layout_marginStart="8.0dip">
+            <ImageView android:id="@+id/projectui_preview_loop_image" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:contentDescription="@string/projectui_boot_animation_title" />
+            <VideoView android:id="@+id/projectui_preview_loop_video" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+    <TextView android:id="@+id/projectui_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingTop="8.0dip" android:paddingBottom="8.0dip" android:textAppearance="?android:attr/textAppearanceSmall" />
+    <LinearLayout android:id="@+id/projectui_action_row" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:paddingTop="8.0dip">
+        <LinearLayout android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:gravity="center">
+            <com.samsung.android.settings.widget.SecRoundButtonView android:id="@+id/projectui_choose_main" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/projectui_boot_animation_choose_main" style="@style/ColorRoundButtonStyle" />
+            <com.samsung.android.settings.widget.SecRoundButtonView android:id="@+id/projectui_choose_loop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="16.0dip" android:text="@string/projectui_boot_animation_choose_loop" style="@style/ColorRoundButtonStyle" />
+        </LinearLayout>
+        <com.samsung.android.settings.widget.SecRoundButtonView android:id="@+id/projectui_restore" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="@string/projectui_boot_animation_restore" android:visibility="gone" style="@style/RoundButtonStyle" />
+    </LinearLayout>
+</LinearLayout>
