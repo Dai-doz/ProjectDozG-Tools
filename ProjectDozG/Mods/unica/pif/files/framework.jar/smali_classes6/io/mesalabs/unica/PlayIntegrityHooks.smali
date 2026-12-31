@@ -367,6 +367,16 @@
 
     if-eqz v0, :cond_2
 
+    const-string v0, "persist.sys.pif.spoof_gms"
+
+    const/4 v1, 0x1
+
+    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
     invoke-static {}, Lio/mesalabs/unica/PlayIntegrityHooks;->shouldTryToCertifyDevice()Z
 
     move-result p0
@@ -389,6 +399,16 @@
     move-result p0
 
     if-eqz p0, :cond_3
+
+    const-string v0, "persist.sys.pif.spoof_vending"
+
+    const/4 v1, 0x1
+
+    invoke-static {v0, v1}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
 
     invoke-static {}, Lio/mesalabs/unica/PlayIntegrityHooks;->spoofBuildGms()V
 
@@ -954,6 +974,16 @@
     invoke-static {v2, v0}, Lio/mesalabs/unica/PlayIntegrityHooks;->setPropValue(Ljava/lang/String;Ljava/lang/Object;)V
 
     :cond_8
+    const-string v0, "persist.sys.pif.spoof_patch"
+
+    const/4 v2, 0x1
+
+    invoke-static {v0, v2}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_9
+
     const-string v0, "persist.sys.pif.security_patch"
 
     const-string v2, "2026-10-05"

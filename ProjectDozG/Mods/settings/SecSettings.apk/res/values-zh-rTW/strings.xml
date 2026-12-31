@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">已選應用程式</string>
     <string name="unica_spoof_apps_footer">若要套用變更，請關閉並重新開啟所選應用程式，或在已選應用程式中輕觸三點選單，然後輕觸套用偽裝變更。</string>
     <string name="unica_apply_spoof_changes">套用偽裝變更</string>
+    <string name="unica_pif_fetch_title">選擇 Pixel 裝置</string>
+    <string name="unica_pif_options_title">偽裝選項</string>
+    <string name="unica_pif_reset_message">匯入和下載的 PIF 值將會刪除。</string>
+    <string name="unica_pif_reset_title">重設 PIF 設定</string>
+    <string name="unica_pif_source_custom">匯入或下載</string>
+    <string name="unica_pif_source_rom">ROM 預設值</string>
+    <string name="unica_pif_spoof_gms">偽裝 Google Play 服務</string>
+    <string name="unica_pif_spoof_patch">偽裝安全性修補程式等級</string>
+    <string name="unica_pif_spoof_vending">偽裝 Play Store</string>
+    <string name="unica_pif_toast_reset">已重設 PIF 設定</string>
+    <string name="unica_pif_value_fingerprint">指紋</string>
+    <string name="unica_pif_value_patch">安全性修補程式</string>
+    <string name="unica_pif_value_source">來源</string>
+    <string name="unica_pif_value_version">版本</string>
+    <string name="unica_pif_values_title">目前的 PIF 值</string>
+    <string name="unica_play_clear_message">Play 商店設定會重設。您的應用程式和 Google 帳戶不會遭到刪除。</string>
+    <string name="unica_play_clear_title">要清除 Play 商店資料嗎？</string>
+    <string name="unica_play_clear_toast_error">無法清除 Play 商店資料。</string>
 </resources>

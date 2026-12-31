@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_pif_fetch_title">Выбраць прыладу Pixel</string>
+    <string name="unica_pif_options_title">Параметры падмены</string>
+    <string name="unica_pif_reset_message">Імпартаваныя і спампаваныя значэнні PIF будуць выдалены.</string>
+    <string name="unica_pif_reset_title">Скінуць налады PIF</string>
+    <string name="unica_pif_source_custom">Імпартаваныя або спампаваныя</string>
+    <string name="unica_pif_source_rom">Стандартныя значэнні ROM</string>
+    <string name="unica_pif_spoof_gms">Падмяняць сэрвісы Google Play</string>
+    <string name="unica_pif_spoof_patch">Падмяняць узровень абнаўлення бяспекі</string>
+    <string name="unica_pif_spoof_vending">Падмяняць Play Store</string>
+    <string name="unica_pif_toast_reset">Налады PIF скінуты</string>
+    <string name="unica_pif_value_fingerprint">Адбітак</string>
+    <string name="unica_pif_value_patch">Абнаўленне бяспекі</string>
+    <string name="unica_pif_value_source">Крыніца</string>
+    <string name="unica_pif_value_version">Версія</string>
+    <string name="unica_pif_values_title">Бягучыя значэнні PIF</string>
+    <string name="unica_play_clear_message">Налады Play Маркета будуць скінуты. Вашы праграмы і ўліковы запіс Google не будуць выдалены.</string>
+    <string name="unica_play_clear_title">Ачысціць даныя Play Маркета?</string>
+    <string name="unica_play_clear_toast_error">Не ўдалося ачысціць даныя Play Маркета.</string>
+</resources>

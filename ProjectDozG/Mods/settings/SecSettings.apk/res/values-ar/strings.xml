@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">التطبيقات المحددة</string>
     <string name="unica_spoof_apps_footer">لتطبيق التغييرات، أغلق التطبيقات المحددة وأعد فتحها، أو انقر على قائمة النقاط الثلاث في التطبيقات المحددة، ثم انقر على تطبيق تغييرات التزييف.</string>
     <string name="unica_apply_spoof_changes">تطبيق تغييرات التزييف</string>
+    <string name="unica_pif_fetch_title">اختيار جهاز Pixel</string>
+    <string name="unica_pif_options_title">خيارات التزييف</string>
+    <string name="unica_pif_reset_message">سيتم حذف قيم PIF المستوردة والمنزّلة.</string>
+    <string name="unica_pif_reset_title">إعادة ضبط إعدادات PIF</string>
+    <string name="unica_pif_source_custom">مستوردة أو منزّلة</string>
+    <string name="unica_pif_source_rom">الافتراضي للـ ROM</string>
+    <string name="unica_pif_spoof_gms">تزييف خدمات Google Play</string>
+    <string name="unica_pif_spoof_patch">تزييف مستوى تصحيح الأمان</string>
+    <string name="unica_pif_spoof_vending">تزييف Play Store</string>
+    <string name="unica_pif_toast_reset">تمت إعادة ضبط إعدادات PIF</string>
+    <string name="unica_pif_value_fingerprint">بصمة الجهاز</string>
+    <string name="unica_pif_value_patch">تصحيح الأمان</string>
+    <string name="unica_pif_value_source">المصدر</string>
+    <string name="unica_pif_value_version">الإصدار</string>
+    <string name="unica_pif_values_title">قيم PIF الحالية</string>
+    <string name="unica_play_clear_message">ستتم إعادة ضبط إعدادات متجر Play. لن يتم حذف تطبيقاتك أو حسابك على Google.</string>
+    <string name="unica_play_clear_title">هل تريد مسح بيانات متجر Play؟</string>
+    <string name="unica_play_clear_toast_error">تعذر مسح بيانات متجر Play.</string>
 </resources>

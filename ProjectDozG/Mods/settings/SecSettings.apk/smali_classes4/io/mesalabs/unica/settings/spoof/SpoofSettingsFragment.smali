@@ -71,6 +71,22 @@
 
     move-result-object v0
 
+    invoke-virtual {p0}, Landroidx/fragment/app/Fragment;->getContext()Landroid/content/Context;
+
+    move-result-object v1
+
+    invoke-static {v1, v0}, Lio/mesalabs/unica/settings/pif/PIFActions;->onClick(Landroid/content/Context;Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_pif
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_pif
+
     const-string v1, "unica_spoof_apps"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z

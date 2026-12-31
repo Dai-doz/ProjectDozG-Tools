@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">निवडलेले ॲप्स</string>
     <string name="unica_spoof_apps_footer">बदल लागू करण्यासाठी, निवडलेले ॲप्स बंद करा आणि पुन्हा उघडा, किंवा निवडलेले ॲप्स मधील तीन-ठिपके मेनूवर टॅप करा आणि स्पूफ बदल लागू करा वर टॅप करा.</string>
     <string name="unica_apply_spoof_changes">स्पूफ बदल लागू करा</string>
+    <string name="unica_pif_fetch_title">Pixel डिव्हाइस निवडा</string>
+    <string name="unica_pif_options_title">स्पूफ पर्याय</string>
+    <string name="unica_pif_reset_message">इंपोर्ट आणि डाउनलोड केलेली PIF मूल्ये हटवली जातील.</string>
+    <string name="unica_pif_reset_title">PIF सेटिंग्ज रीसेट करा</string>
+    <string name="unica_pif_source_custom">इंपोर्ट किंवा डाउनलोड केलेली</string>
+    <string name="unica_pif_source_rom">ROM डीफॉल्ट</string>
+    <string name="unica_pif_spoof_gms">Google Play सेवा स्पूफ करा</string>
+    <string name="unica_pif_spoof_patch">सुरक्षा पॅच स्तर स्पूफ करा</string>
+    <string name="unica_pif_spoof_vending">Play Store स्पूफ करा</string>
+    <string name="unica_pif_toast_reset">PIF सेटिंग्ज रीसेट केल्या</string>
+    <string name="unica_pif_value_fingerprint">फिंगरप्रिंट</string>
+    <string name="unica_pif_value_patch">सुरक्षा पॅच</string>
+    <string name="unica_pif_value_source">स्रोत</string>
+    <string name="unica_pif_value_version">आवृत्ती</string>
+    <string name="unica_pif_values_title">सध्याची PIF मूल्ये</string>
+    <string name="unica_play_clear_message">Play Store ची सेटिंग्ज रीसेट होतील. तुमची अ‍ॅप्स आणि Google खाते हटवले जाणार नाही.</string>
+    <string name="unica_play_clear_title">Play Store चा डेटा साफ करायचा?</string>
+    <string name="unica_play_clear_toast_error">Play Store चा डेटा साफ करता आला नाही.</string>
 </resources>

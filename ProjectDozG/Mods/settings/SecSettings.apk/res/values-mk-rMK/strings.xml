@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Избрани апликации</string>
     <string name="unica_spoof_apps_footer">За да ги примените промените, затворете ги и повторно отворете ги избраните апликации или допрете го менито со три точки во Избрани апликации и допрете Примени промени за лажирање.</string>
     <string name="unica_apply_spoof_changes">Примени промени за лажирање</string>
+    <string name="unica_pif_fetch_title">Изберете Pixel уред</string>
+    <string name="unica_pif_options_title">Опции за лажирање</string>
+    <string name="unica_pif_reset_message">Увезените и преземените PIF вредности ќе бидат избришани.</string>
+    <string name="unica_pif_reset_title">Ресетирај PIF поставки</string>
+    <string name="unica_pif_source_custom">Увезени или преземени</string>
+    <string name="unica_pif_source_rom">Стандардно за ROM</string>
+    <string name="unica_pif_spoof_gms">Лажирај Google Play услуги</string>
+    <string name="unica_pif_spoof_patch">Лажирај ниво на безбедносна закрпа</string>
+    <string name="unica_pif_spoof_vending">Лажирај Play Store</string>
+    <string name="unica_pif_toast_reset">PIF поставките се ресетирани</string>
+    <string name="unica_pif_value_fingerprint">Отпечаток</string>
+    <string name="unica_pif_value_patch">Безбедносна закрпа</string>
+    <string name="unica_pif_value_source">Извор</string>
+    <string name="unica_pif_value_version">Верзија</string>
+    <string name="unica_pif_values_title">Тековни PIF вредности</string>
+    <string name="unica_play_clear_message">Поставките на Play Store ќе се ресетираат. Апликациите и сметката на Google нема да се избришат.</string>
+    <string name="unica_play_clear_title">Да се избришат податоците на Play Store?</string>
+    <string name="unica_play_clear_toast_error">Не можеше да се избришат податоците на Play Store.</string>
 </resources>

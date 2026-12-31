@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Applications sélectionnées</string>
     <string name="unica_spoof_apps_footer">"Pour appliquer les modifications, fermez et rouvrez les applications sélectionnées, ou appuyez sur le menu à trois points dans Applications sélectionnées et appuyez sur Appliquer les modifications d'usurpation."</string>
     <string name="unica_apply_spoof_changes">"Appliquer les modifications d'usurpation"</string>
+    <string name="unica_pif_fetch_title">Choisir un appareil Pixel</string>
+    <string name="unica_pif_options_title">"Options d'usurpation"</string>
+    <string name="unica_pif_reset_message">Les valeurs PIF importées et téléchargées seront supprimées.</string>
+    <string name="unica_pif_reset_title">Réinitialiser les paramètres PIF</string>
+    <string name="unica_pif_source_custom">Importées ou téléchargées</string>
+    <string name="unica_pif_source_rom">Valeur par défaut de la ROM</string>
+    <string name="unica_pif_spoof_gms">Usurper les services Google Play</string>
+    <string name="unica_pif_spoof_patch">Usurper le niveau du correctif de sécurité</string>
+    <string name="unica_pif_spoof_vending">Usurper le Play Store</string>
+    <string name="unica_pif_toast_reset">Paramètres PIF réinitialisés</string>
+    <string name="unica_pif_value_fingerprint">Empreinte</string>
+    <string name="unica_pif_value_patch">Correctif de sécurité</string>
+    <string name="unica_pif_value_source">Source</string>
+    <string name="unica_pif_value_version">Version</string>
+    <string name="unica_pif_values_title">Valeurs PIF actuelles</string>
+    <string name="unica_play_clear_message">Les paramètres du Play Store seront réinitialisés. Vos applications et votre compte Google ne seront pas supprimés.</string>
+    <string name="unica_play_clear_title">Effacer les données du Play Store ?</string>
+    <string name="unica_play_clear_toast_error">Impossible d’effacer les données du Play Store.</string>
 </resources>

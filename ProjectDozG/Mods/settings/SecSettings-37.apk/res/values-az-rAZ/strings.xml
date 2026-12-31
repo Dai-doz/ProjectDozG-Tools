@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Seçilmiş tətbiqlər</string>
     <string name="unica_spoof_apps_footer">Dəyişiklikləri tətbiq etmək üçün seçilmiş tətbiqləri bağlayıb yenidən açın və ya Seçilmiş Tətbiqlərdə üç nöqtəli menyuya toxunun və Saxtakarlıq Dəyişikliklərini Tətbiq Etə toxunun.</string>
     <string name="unica_apply_spoof_changes">Saxtakarlıq dəyişikliklərini tətbiq et</string>
+    <string name="unica_pif_fetch_title">Pixel cihazı seçin</string>
+    <string name="unica_pif_options_title">Saxtakarlıq seçimləri</string>
+    <string name="unica_pif_reset_message">İdxal edilmiş və endirilmiş PIF dəyərləri silinəcək.</string>
+    <string name="unica_pif_reset_title">PIF parametrlərini sıfırla</string>
+    <string name="unica_pif_source_custom">İdxal edilmiş və ya endirilmiş</string>
+    <string name="unica_pif_source_rom">ROM standartı</string>
+    <string name="unica_pif_spoof_gms">Google Play xidmətlərini saxtalaşdır</string>
+    <string name="unica_pif_spoof_patch">Təhlükəsizlik yaması səviyyəsini saxtalaşdır</string>
+    <string name="unica_pif_spoof_vending">Play Store-u saxtalaşdır</string>
+    <string name="unica_pif_toast_reset">PIF parametrləri sıfırlandı</string>
+    <string name="unica_pif_value_fingerprint">Barmaq izi</string>
+    <string name="unica_pif_value_patch">Təhlükəsizlik yaması</string>
+    <string name="unica_pif_value_source">Mənbə</string>
+    <string name="unica_pif_value_version">Versiya</string>
+    <string name="unica_pif_values_title">Cari PIF dəyərləri</string>
+    <string name="unica_play_clear_message">Play Store ayarları sıfırlanacaq. Tətbiqləriniz və Google hesabınız silinməyəcək.</string>
+    <string name="unica_play_clear_title">Play Store məlumatları təmizlənsin?</string>
+    <string name="unica_play_clear_toast_error">Play Store məlumatlarını təmizləmək mümkün olmadı.</string>
 </resources>

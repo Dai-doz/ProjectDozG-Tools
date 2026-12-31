@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Wybrane aplikacje</string>
     <string name="unica_spoof_apps_footer">Aby zastosować zmiany, zamknij i ponownie otwórz wybrane aplikacje lub dotknij menu trzech kropek w Wybrane aplikacje i dotknij Zastosuj zmiany spoof.</string>
     <string name="unica_apply_spoof_changes">Zastosuj zmiany spoof</string>
+    <string name="unica_pif_fetch_title">Wybierz urządzenie Pixel</string>
+    <string name="unica_pif_options_title">Opcje spoofingu</string>
+    <string name="unica_pif_reset_message">Zaimportowane i pobrane wartości PIF zostaną usunięte.</string>
+    <string name="unica_pif_reset_title">Zresetuj ustawienia PIF</string>
+    <string name="unica_pif_source_custom">Zaimportowane lub pobrane</string>
+    <string name="unica_pif_source_rom">Domyślne dla ROM</string>
+    <string name="unica_pif_spoof_gms">Spoofuj usługi Google Play</string>
+    <string name="unica_pif_spoof_patch">Spoofuj poziom poprawek zabezpieczeń</string>
+    <string name="unica_pif_spoof_vending">Spoofuj Play Store</string>
+    <string name="unica_pif_toast_reset">Zresetowano ustawienia PIF</string>
+    <string name="unica_pif_value_fingerprint">Odcisk</string>
+    <string name="unica_pif_value_patch">Poprawka zabezpieczeń</string>
+    <string name="unica_pif_value_source">Źródło</string>
+    <string name="unica_pif_value_version">Wersja</string>
+    <string name="unica_pif_values_title">Bieżące wartości PIF</string>
+    <string name="unica_play_clear_message">Ustawienia Sklepu Play zostaną zresetowane. Aplikacje i konto Google nie zostaną usunięte.</string>
+    <string name="unica_play_clear_title">Wyczyścić dane Sklepu Play?</string>
+    <string name="unica_play_clear_toast_error">Nie udało się wyczyścić danych Sklepu Play.</string>
 </resources>

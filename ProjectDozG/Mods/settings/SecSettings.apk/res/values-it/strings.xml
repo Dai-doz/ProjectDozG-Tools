@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Applicazioni selezionate</string>
     <string name="unica_spoof_apps_footer">Per applicare le modifiche, chiudi e riapri le applicazioni selezionate oppure tocca il menu a tre punti in Applicazioni selezionate e tocca Applica modifiche spoof.</string>
     <string name="unica_apply_spoof_changes">Applica modifiche spoof</string>
+    <string name="unica_pif_fetch_title">Scegli dispositivo Pixel</string>
+    <string name="unica_pif_options_title">Opzioni spoof</string>
+    <string name="unica_pif_reset_message">I valori PIF importati e scaricati verranno eliminati.</string>
+    <string name="unica_pif_reset_title">Ripristina impostazioni PIF</string>
+    <string name="unica_pif_source_custom">Importati o scaricati</string>
+    <string name="unica_pif_source_rom">Predefinito della ROM</string>
+    <string name="unica_pif_spoof_gms">Spoof di Google Play Services</string>
+    <string name="unica_pif_spoof_patch">Spoof del livello della patch di sicurezza</string>
+    <string name="unica_pif_spoof_vending">Spoof di Play Store</string>
+    <string name="unica_pif_toast_reset">Impostazioni PIF ripristinate</string>
+    <string name="unica_pif_value_fingerprint">Impronta</string>
+    <string name="unica_pif_value_patch">Patch di sicurezza</string>
+    <string name="unica_pif_value_source">Origine</string>
+    <string name="unica_pif_value_version">Versione</string>
+    <string name="unica_pif_values_title">Valori PIF attuali</string>
+    <string name="unica_play_clear_message">Le impostazioni del Play Store verranno reimpostate. Le app e l’account Google non verranno eliminati.</string>
+    <string name="unica_play_clear_title">Cancellare i dati del Play Store?</string>
+    <string name="unica_play_clear_toast_error">Impossibile cancellare i dati del Play Store.</string>
 </resources>

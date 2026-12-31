@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Odabrane aplikacije</string>
     <string name="unica_spoof_apps_footer">Da biste primijenili promjene, zatvorite i ponovo otvorite odabrane aplikacije ili dodirnite izbornik s tri tačke u stavci Odabrane aplikacije i dodirnite Primijeni Spoof promjene.</string>
     <string name="unica_apply_spoof_changes">Primijeni Spoof promjene</string>
+    <string name="unica_pif_fetch_title">Odaberite Pixel uređaj</string>
+    <string name="unica_pif_options_title">Opcije lažiranja</string>
+    <string name="unica_pif_reset_message">Uvezene i preuzete PIF vrijednosti bit će izbrisane.</string>
+    <string name="unica_pif_reset_title">Resetuj PIF postavke</string>
+    <string name="unica_pif_source_custom">Uvezeno ili preuzeto</string>
+    <string name="unica_pif_source_rom">Zadano za ROM</string>
+    <string name="unica_pif_spoof_gms">Lažiraj Google Play usluge</string>
+    <string name="unica_pif_spoof_patch">Lažiraj nivo sigurnosne zakrpe</string>
+    <string name="unica_pif_spoof_vending">Lažiraj Play Store</string>
+    <string name="unica_pif_toast_reset">PIF postavke su resetovane</string>
+    <string name="unica_pif_value_fingerprint">Otisak</string>
+    <string name="unica_pif_value_patch">Sigurnosna zakrpa</string>
+    <string name="unica_pif_value_source">Izvor</string>
+    <string name="unica_pif_value_version">Verzija</string>
+    <string name="unica_pif_values_title">Trenutne PIF vrijednosti</string>
+    <string name="unica_play_clear_message">Postavke Play trgovine bit će vraćene na zadano. Vaše aplikacije i Google račun neće biti izbrisani.</string>
+    <string name="unica_play_clear_title">Obrisati podatke Play trgovine?</string>
+    <string name="unica_play_clear_toast_error">Brisanje podataka Play trgovine nije uspjelo.</string>
 </resources>

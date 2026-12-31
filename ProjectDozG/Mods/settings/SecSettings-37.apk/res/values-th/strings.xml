@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">แอปที่เลือก</string>
     <string name="unica_spoof_apps_footer">หากต้องการใช้การเปลี่ยนแปลง ให้ปิดและเปิดแอปที่เลือกอีกครั้ง หรือแตะเมนูสามจุดในแอปที่เลือก แล้วแตะใช้การเปลี่ยนแปลงสปูฟ</string>
     <string name="unica_apply_spoof_changes">ใช้การเปลี่ยนแปลงสปูฟ</string>
+    <string name="unica_pif_fetch_title">เลือกอุปกรณ์ Pixel</string>
+    <string name="unica_pif_options_title">ตัวเลือกสปูฟ</string>
+    <string name="unica_pif_reset_message">ค่า PIF ที่นำเข้าและดาวน์โหลดจะถูกลบ</string>
+    <string name="unica_pif_reset_title">รีเซ็ตการตั้งค่า PIF</string>
+    <string name="unica_pif_source_custom">นำเข้าหรือดาวน์โหลด</string>
+    <string name="unica_pif_source_rom">ค่าเริ่มต้นของ ROM</string>
+    <string name="unica_pif_spoof_gms">สปูฟบริการ Google Play</string>
+    <string name="unica_pif_spoof_patch">สปูฟระดับแพตช์ความปลอดภัย</string>
+    <string name="unica_pif_spoof_vending">สปูฟ Play Store</string>
+    <string name="unica_pif_toast_reset">รีเซ็ตการตั้งค่า PIF แล้ว</string>
+    <string name="unica_pif_value_fingerprint">ลายนิ้วมือ</string>
+    <string name="unica_pif_value_patch">แพตช์ความปลอดภัย</string>
+    <string name="unica_pif_value_source">แหล่งที่มา</string>
+    <string name="unica_pif_value_version">เวอร์ชั่น</string>
+    <string name="unica_pif_values_title">ค่า PIF ปัจจุบัน</string>
+    <string name="unica_play_clear_message">การตั้งค่า Play Store จะถูกรีเซ็ต แอปและบัญชี Google ของคุณจะไม่ถูกลบ</string>
+    <string name="unica_play_clear_title">ล้างข้อมูล Play Store ไหม</string>
+    <string name="unica_play_clear_toast_error">ล้างข้อมูล Play Store ไม่ได้</string>
 </resources>

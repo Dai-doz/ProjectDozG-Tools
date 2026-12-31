@@ -8,6 +8,10 @@
     <SecSwitchPreference android:title="@string/unica_pif_title" android:key="unica_pif" android:summary="@string/summary_placeholder" settings:controller="io.mesalabs.unica.settings.pif.PIFPreferenceController" />
     <SecPreference android:title="@string/unica_pif_update_title" android:key="unica_pif_update" settings:controller="io.mesalabs.unica.settings.pif.PIFUpdatePreferenceController" />
     <SecPreference android:title="@string/unica_pif_custom_title" android:key="unica_pif_custom" />
+    <SecPreference android:title="@string/unica_pif_fetch_title" android:key="unica_pif_fetch" />
+    <SecPreference android:title="@string/unica_pif_values_title" android:key="unica_pif_values" />
+    <SecPreference android:title="@string/unica_pif_options_title" android:key="unica_pif_options" />
+    <SecPreference android:title="@string/unica_pif_reset_title" android:key="unica_pif_reset" />
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <SecPreference android:title="@string/unica_spoof_apps_title" android:key="unica_spoof_apps" />
     <SecSwitchPreferenceScreen android:title="@string/unica_hide_dev_title" android:key="unica_hide_dev" android:fragment="io.mesalabs.unica.settings.spoof.HideDeveloperStatusFragment" settings:controller="io.mesalabs.unica.settings.spoof.HideDeveloperStatusPreferenceController" />

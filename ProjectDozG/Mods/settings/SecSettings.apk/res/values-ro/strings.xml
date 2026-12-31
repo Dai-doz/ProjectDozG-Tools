@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Aplicații selectate</string>
     <string name="unica_spoof_apps_footer">Pentru a aplica modificările, închideți și redeschideți aplicațiile selectate sau atingeți meniul cu trei puncte din Aplicații selectate și atingeți Aplică modificările de falsificare.</string>
     <string name="unica_apply_spoof_changes">Aplică modificările de falsificare</string>
+    <string name="unica_pif_fetch_title">Alegeți un dispozitiv Pixel</string>
+    <string name="unica_pif_options_title">Opțiuni de falsificare</string>
+    <string name="unica_pif_reset_message">Valorile PIF importate și descărcate vor fi șterse.</string>
+    <string name="unica_pif_reset_title">Resetare setări PIF</string>
+    <string name="unica_pif_source_custom">Importate sau descărcate</string>
+    <string name="unica_pif_source_rom">Implicit ROM</string>
+    <string name="unica_pif_spoof_gms">Falsificare servicii Google Play</string>
+    <string name="unica_pif_spoof_patch">Falsificare nivel patch de securitate</string>
+    <string name="unica_pif_spoof_vending">Falsificare Play Store</string>
+    <string name="unica_pif_toast_reset">Setările PIF au fost resetate</string>
+    <string name="unica_pif_value_fingerprint">Amprentă</string>
+    <string name="unica_pif_value_patch">Patch de securitate</string>
+    <string name="unica_pif_value_source">Sursă</string>
+    <string name="unica_pif_value_version">Versiune</string>
+    <string name="unica_pif_values_title">Valorile PIF actuale</string>
+    <string name="unica_play_clear_message">Setările Magazinului Play vor fi resetate. Aplicațiile și Contul Google nu vor fi șterse.</string>
+    <string name="unica_play_clear_title">Ștergeți datele Magazinului Play?</string>
+    <string name="unica_play_clear_toast_error">Datele Magazinului Play nu au putut fi șterse.</string>
 </resources>

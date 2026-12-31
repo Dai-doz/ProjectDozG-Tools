@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">برنامه‌های انتخاب‌شده</string>
     <string name="unica_spoof_apps_footer">برای اعمال تغییرات، برنامه‌های انتخاب‌شده را ببندید و دوباره باز کنید، یا در برنامه‌های انتخاب‌شده روی منوی سه‌نقطه بزنید و روی اعمال تغییرات جعل بزنید.</string>
     <string name="unica_apply_spoof_changes">اعمال تغییرات جعل</string>
+    <string name="unica_pif_fetch_title">انتخاب دستگاه Pixel</string>
+    <string name="unica_pif_options_title">گزینه‌های جعل</string>
+    <string name="unica_pif_reset_message">مقادیر PIF واردشده و دانلودشده حذف خواهند شد.</string>
+    <string name="unica_pif_reset_title">بازنشانی تنظیمات PIF</string>
+    <string name="unica_pif_source_custom">واردشده یا دانلودشده</string>
+    <string name="unica_pif_source_rom">پیش‌فرض ROM</string>
+    <string name="unica_pif_spoof_gms">جعل خدمات Google Play</string>
+    <string name="unica_pif_spoof_patch">جعل سطح وصله امنیتی</string>
+    <string name="unica_pif_spoof_vending">جعل Play Store</string>
+    <string name="unica_pif_toast_reset">تنظیمات PIF بازنشانی شد</string>
+    <string name="unica_pif_value_fingerprint">اثر انگشت</string>
+    <string name="unica_pif_value_patch">وصله امنیتی</string>
+    <string name="unica_pif_value_source">منبع</string>
+    <string name="unica_pif_value_version">نسخه</string>
+    <string name="unica_pif_values_title">مقادیر فعلی PIF</string>
+    <string name="unica_play_clear_message">تنظیمات فروشگاه Play بازنشانی می‌شود. برنامه‌ها و حساب Google شما حذف نمی‌شوند.</string>
+    <string name="unica_play_clear_title">داده‌های فروشگاه Play پاک شود؟</string>
+    <string name="unica_play_clear_toast_error">پاک کردن داده‌های فروشگاه Play ممکن نشد.</string>
 </resources>

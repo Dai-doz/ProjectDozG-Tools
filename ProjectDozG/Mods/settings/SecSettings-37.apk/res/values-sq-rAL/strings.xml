@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Aplikacionet e zgjedhura</string>
     <string name="unica_spoof_apps_footer">Për të aplikuar ndryshimet, mbyllni dhe rihapni aplikacionet e zgjedhura, ose trokitni menunë me tre pika te Aplikacionet e zgjedhura dhe trokitni Apliko ndryshimet e maskimit.</string>
     <string name="unica_apply_spoof_changes">Apliko ndryshimet e maskimit</string>
+    <string name="unica_pif_fetch_title">Zgjidh pajisjen Pixel</string>
+    <string name="unica_pif_options_title">Opsionet e maskimit</string>
+    <string name="unica_pif_reset_message">Vlerat PIF të importuara dhe të shkarkuara do të fshihen.</string>
+    <string name="unica_pif_reset_title">Rivendos cilësimet e PIF</string>
+    <string name="unica_pif_source_custom">Të importuara ose të shkarkuara</string>
+    <string name="unica_pif_source_rom">Parazgjedhja e ROM</string>
+    <string name="unica_pif_spoof_gms">Maskoni shërbimet e Google Play</string>
+    <string name="unica_pif_spoof_patch">Maskoni nivelin e arnës së sigurisë</string>
+    <string name="unica_pif_spoof_vending">Maskoni Play Store</string>
+    <string name="unica_pif_toast_reset">Cilësimet e PIF u rivendosën</string>
+    <string name="unica_pif_value_fingerprint">Gjurma e gishtit</string>
+    <string name="unica_pif_value_patch">Arna e sigurisë</string>
+    <string name="unica_pif_value_source">Burimi</string>
+    <string name="unica_pif_value_version">Versioni</string>
+    <string name="unica_pif_values_title">Vlerat aktuale të PIF</string>
+    <string name="unica_play_clear_message">Cilësimet e Play Store do të rivendosen. Aplikacionet dhe llogaria juaj e Google nuk do të fshihen.</string>
+    <string name="unica_play_clear_title">Të pastrohen të dhënat e Play Store?</string>
+    <string name="unica_play_clear_toast_error">Të dhënat e Play Store nuk mund të pastroheshin.</string>
 </resources>

@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Ứng dụng đã chọn</string>
     <string name="unica_spoof_apps_footer">Để áp dụng thay đổi, hãy đóng và mở lại các ứng dụng đã chọn, hoặc nhấn vào menu ba chấm trong Ứng dụng đã chọn rồi nhấn Áp dụng thay đổi làm giả.</string>
     <string name="unica_apply_spoof_changes">Áp dụng thay đổi làm giả</string>
+    <string name="unica_pif_fetch_title">Chọn thiết bị Pixel</string>
+    <string name="unica_pif_options_title">Tùy chọn làm giả</string>
+    <string name="unica_pif_reset_message">Các giá trị PIF đã nhập và đã tải xuống sẽ bị xóa.</string>
+    <string name="unica_pif_reset_title">Đặt lại cài đặt PIF</string>
+    <string name="unica_pif_source_custom">Đã nhập hoặc đã tải xuống</string>
+    <string name="unica_pif_source_rom">Mặc định của ROM</string>
+    <string name="unica_pif_spoof_gms">Làm giả Dịch vụ Google Play</string>
+    <string name="unica_pif_spoof_patch">Làm giả cấp bản vá bảo mật</string>
+    <string name="unica_pif_spoof_vending">Làm giả Play Store</string>
+    <string name="unica_pif_toast_reset">Đã đặt lại cài đặt PIF</string>
+    <string name="unica_pif_value_fingerprint">Vân tay</string>
+    <string name="unica_pif_value_patch">Bản vá bảo mật</string>
+    <string name="unica_pif_value_source">Nguồn</string>
+    <string name="unica_pif_value_version">Phiên bản</string>
+    <string name="unica_pif_values_title">Giá trị PIF hiện tại</string>
+    <string name="unica_play_clear_message">Cài đặt Cửa hàng Play sẽ được đặt lại. Ứng dụng và Tài khoản Google của bạn sẽ không bị xóa.</string>
+    <string name="unica_play_clear_title">Xóa dữ liệu Cửa hàng Play?</string>
+    <string name="unica_play_clear_toast_error">Không thể xóa dữ liệu Cửa hàng Play.</string>
 </resources>

@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Вибрані застосунки</string>
     <string name="unica_spoof_apps_footer">Щоб застосувати зміни, закрийте та знову відкрийте вибрані застосунки або торкніться меню з трьома крапками у розділі «Вибрані застосунки» й торкніться «Застосувати зміни підміни».</string>
     <string name="unica_apply_spoof_changes">Застосувати зміни підміни</string>
+    <string name="unica_pif_fetch_title">Вибрати пристрій Pixel</string>
+    <string name="unica_pif_options_title">Параметри підміни</string>
+    <string name="unica_pif_reset_message">Імпортовані та завантажені значення PIF буде видалено.</string>
+    <string name="unica_pif_reset_title">Скинути налаштування PIF</string>
+    <string name="unica_pif_source_custom">Імпортовані або завантажені</string>
+    <string name="unica_pif_source_rom">Типові значення ROM</string>
+    <string name="unica_pif_spoof_gms">Підміна для сервісів Google Play</string>
+    <string name="unica_pif_spoof_patch">Підміна рівня виправлень безпеки</string>
+    <string name="unica_pif_spoof_vending">Підміна для Play Store</string>
+    <string name="unica_pif_toast_reset">Налаштування PIF скинуто</string>
+    <string name="unica_pif_value_fingerprint">Відбиток</string>
+    <string name="unica_pif_value_patch">Виправлення безпеки</string>
+    <string name="unica_pif_value_source">Джерело</string>
+    <string name="unica_pif_value_version">Версія</string>
+    <string name="unica_pif_values_title">Поточні значення PIF</string>
+    <string name="unica_play_clear_message">Налаштування Play Маркету буде скинуто. Ваші додатки й обліковий запис Google не буде видалено.</string>
+    <string name="unica_play_clear_title">Очистити дані Play Маркету?</string>
+    <string name="unica_play_clear_toast_error">Не вдалося очистити дані Play Маркету.</string>
 </resources>

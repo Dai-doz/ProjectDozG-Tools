@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="unica_pif_fetch_title">Pixel qurilmasini tanlash</string>
+    <string name="unica_pif_options_title">Soxtalashtirish parametrlari</string>
+    <string name="unica_pif_reset_message">"Import qilingan va yuklab olingan PIF qiymatlari o'chiriladi."</string>
+    <string name="unica_pif_reset_title">PIF sozlamalarini tiklash</string>
+    <string name="unica_pif_source_custom">Import qilingan yoki yuklab olingan</string>
+    <string name="unica_pif_source_rom">ROM standarti</string>
+    <string name="unica_pif_spoof_gms">Google Play xizmatlarini soxtalashtirish</string>
+    <string name="unica_pif_spoof_patch">"Xavfsizlik yamog'i darajasini soxtalashtirish"</string>
+    <string name="unica_pif_spoof_vending">"Play Store'ni soxtalashtirish"</string>
+    <string name="unica_pif_toast_reset">PIF sozlamalari tiklandi</string>
+    <string name="unica_pif_value_fingerprint">Barmoq izi</string>
+    <string name="unica_pif_value_patch">"Xavfsizlik yamog'i"</string>
+    <string name="unica_pif_value_source">Manba</string>
+    <string name="unica_pif_value_version">Versiya</string>
+    <string name="unica_pif_values_title">Joriy PIF qiymatlari</string>
+    <string name="unica_play_clear_message">Play Market sozlamalari asliga qaytadi. Ilovalaringiz va Google hisobingiz oʻchirilmaydi.</string>
+    <string name="unica_play_clear_title">Play Market maʼlumotlari tozalansinmi?</string>
+    <string name="unica_play_clear_toast_error">Play Market maʼlumotlari tozalanmadi.</string>
+</resources>

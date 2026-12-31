@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Επιλεγμένες εφαρμογές</string>
     <string name="unica_spoof_apps_footer">Για να εφαρμόσετε τις αλλαγές, κλείστε και ανοίξτε ξανά τις επιλεγμένες εφαρμογές ή πατήστε το μενού με τις τρεις τελείες στις Επιλεγμένες εφαρμογές και πατήστε Εφαρμογή αλλαγών spoof.</string>
     <string name="unica_apply_spoof_changes">Εφαρμογή αλλαγών spoof</string>
+    <string name="unica_pif_fetch_title">Επιλογή συσκευής Pixel</string>
+    <string name="unica_pif_options_title">Επιλογές spoof</string>
+    <string name="unica_pif_reset_message">Οι εισαγμένες και ληφθείσες τιμές PIF θα διαγραφούν.</string>
+    <string name="unica_pif_reset_title">Επαναφορά ρυθμίσεων PIF</string>
+    <string name="unica_pif_source_custom">Εισαγμένες ή ληφθείσες</string>
+    <string name="unica_pif_source_rom">Προεπιλογή ROM</string>
+    <string name="unica_pif_spoof_gms">Spoof υπηρεσιών Google Play</string>
+    <string name="unica_pif_spoof_patch">Spoof επιπέδου ενημέρωσης κώδικα ασφαλείας</string>
+    <string name="unica_pif_spoof_vending">Spoof του Play Store</string>
+    <string name="unica_pif_toast_reset">Έγινε επαναφορά των ρυθμίσεων PIF</string>
+    <string name="unica_pif_value_fingerprint">Αποτύπωμα</string>
+    <string name="unica_pif_value_patch">Ενημέρωση κώδικα ασφαλείας</string>
+    <string name="unica_pif_value_source">Πηγή</string>
+    <string name="unica_pif_value_version">Έκδοση</string>
+    <string name="unica_pif_values_title">Τρέχουσες τιμές PIF</string>
+    <string name="unica_play_clear_message">Οι ρυθμίσεις του Play Store θα επαναφερθούν. Οι εφαρμογές και ο λογαριασμός σας Google δεν θα διαγραφούν.</string>
+    <string name="unica_play_clear_title">Διαγραφή δεδομένων του Play Store;</string>
+    <string name="unica_play_clear_toast_error">Δεν ήταν δυνατή η διαγραφή των δεδομένων του Play Store.</string>
 </resources>

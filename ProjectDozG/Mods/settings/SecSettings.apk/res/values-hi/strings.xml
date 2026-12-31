@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">चयनित ऐप्स</string>
     <string name="unica_spoof_apps_footer">परिवर्तन लागू करने के लिए, चयनित ऐप्स को बंद करके फिर से खोलें, या चयनित ऐप्स में तीन-डॉट मेनू पर टैप करें और स्पूफ परिवर्तन लागू करें पर टैप करें।</string>
     <string name="unica_apply_spoof_changes">स्पूफ परिवर्तन लागू करें</string>
+    <string name="unica_pif_fetch_title">Pixel डिवाइस चुनें</string>
+    <string name="unica_pif_options_title">स्पूफ विकल्प</string>
+    <string name="unica_pif_reset_message">इम्पोर्ट और डाउनलोड की गई PIF वैल्यू हटा दी जाएंगी।</string>
+    <string name="unica_pif_reset_title">PIF सेटिंग रीसेट करें</string>
+    <string name="unica_pif_source_custom">इम्पोर्ट या डाउनलोड की गई</string>
+    <string name="unica_pif_source_rom">ROM डिफ़ॉल्ट</string>
+    <string name="unica_pif_spoof_gms">Google Play सेवाओं को स्पूफ करें</string>
+    <string name="unica_pif_spoof_patch">सुरक्षा पैच स्तर को स्पूफ करें</string>
+    <string name="unica_pif_spoof_vending">Play Store को स्पूफ करें</string>
+    <string name="unica_pif_toast_reset">PIF सेटिंग रीसेट हो गईं</string>
+    <string name="unica_pif_value_fingerprint">फ़िंगरप्रिंट</string>
+    <string name="unica_pif_value_patch">सुरक्षा पैच</string>
+    <string name="unica_pif_value_source">स्रोत</string>
+    <string name="unica_pif_value_version">संस्करण</string>
+    <string name="unica_pif_values_title">मौजूदा PIF वैल्यू</string>
+    <string name="unica_play_clear_message">Play Store की सेटिंग रीसेट हो जाएंगी. आपके ऐप्लिकेशन और Google खाता नहीं मिटाए जाएंगे.</string>
+    <string name="unica_play_clear_title">Play Store का डेटा मिटाएं?</string>
+    <string name="unica_play_clear_toast_error">Play Store का डेटा नहीं मिटाया जा सका.</string>
 </resources>

@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Избрани приложения</string>
     <string name="unica_spoof_apps_footer">За да приложите промените, затворете и отворете отново избраните приложения или докоснете менюто с три точки в „Избрани приложения“ и докоснете „Приложи Spoof промени“.</string>
     <string name="unica_apply_spoof_changes">Приложи Spoof промени</string>
+    <string name="unica_pif_fetch_title">Избор на Pixel устройство</string>
+    <string name="unica_pif_options_title">Spoof опции</string>
+    <string name="unica_pif_reset_message">Импортираните и изтеглените PIF стойности ще бъдат изтрити.</string>
+    <string name="unica_pif_reset_title">Нулиране на PIF настройките</string>
+    <string name="unica_pif_source_custom">Импортирани или изтеглени</string>
+    <string name="unica_pif_source_rom">По подразбиране за ROM</string>
+    <string name="unica_pif_spoof_gms">Spoof на услугите за Google Play</string>
+    <string name="unica_pif_spoof_patch">Spoof на нивото на корекцията за сигурност</string>
+    <string name="unica_pif_spoof_vending">Spoof на Play Store</string>
+    <string name="unica_pif_toast_reset">PIF настройките са нулирани</string>
+    <string name="unica_pif_value_fingerprint">Пръстов отпечатък</string>
+    <string name="unica_pif_value_patch">Корекция за сигурност</string>
+    <string name="unica_pif_value_source">Източник</string>
+    <string name="unica_pif_value_version">Версия</string>
+    <string name="unica_pif_values_title">Текущи PIF стойности</string>
+    <string name="unica_play_clear_message">Настройките на Play Store ще бъдат нулирани. Приложенията и профилът ви в Google няма да бъдат изтрити.</string>
+    <string name="unica_play_clear_title">Да се изчистят ли данните на Play Store?</string>
+    <string name="unica_play_clear_toast_error">Данните на Play Store не можаха да се изчистят.</string>
 </resources>

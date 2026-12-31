@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Seçilen uygulamalar</string>
     <string name="unica_spoof_apps_footer">Değişiklikleri uygulamak için seçilen uygulamaları kapatıp yeniden açın veya Seçilen uygulamalar bölümündeki üç noktalı menüye dokunup Aldatma değişikliklerini uygula seçeneğine dokunun.</string>
     <string name="unica_apply_spoof_changes">Aldatma değişikliklerini uygula</string>
+    <string name="unica_pif_fetch_title">Pixel cihazı seç</string>
+    <string name="unica_pif_options_title">Aldatma seçenekleri</string>
+    <string name="unica_pif_reset_message">İçe aktarılan ve indirilen PIF değerleri silinecek.</string>
+    <string name="unica_pif_reset_title">PIF ayarlarını sıfırla</string>
+    <string name="unica_pif_source_custom">İçe aktarılan veya indirilen</string>
+    <string name="unica_pif_source_rom">ROM varsayılanı</string>
+    <string name="unica_pif_spoof_gms">Google Play Hizmetleri aldatması</string>
+    <string name="unica_pif_spoof_patch">Güvenlik yaması aldatması</string>
+    <string name="unica_pif_spoof_vending">Play Store aldatması</string>
+    <string name="unica_pif_toast_reset">PIF ayarları sıfırlandı</string>
+    <string name="unica_pif_value_fingerprint">Parmak izi</string>
+    <string name="unica_pif_value_patch">Güvenlik yaması</string>
+    <string name="unica_pif_value_source">Kaynak</string>
+    <string name="unica_pif_value_version">Sürüm</string>
+    <string name="unica_pif_values_title">Geçerli PIF değerleri</string>
+    <string name="unica_play_clear_message">Play Store ayarları sıfırlanır. Uygulamalarınız ve Google hesabınız silinmez.</string>
+    <string name="unica_play_clear_title">Play Store verileri temizlensin mi?</string>
+    <string name="unica_play_clear_toast_error">Play Store verileri temizlenemedi.</string>
 </resources>

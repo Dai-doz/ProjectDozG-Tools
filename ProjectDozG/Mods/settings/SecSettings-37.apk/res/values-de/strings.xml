@@ -108,4 +108,22 @@
     <string name="unica_selected_applications_title">Ausgewählte Apps</string>
     <string name="unica_spoof_apps_footer">Um die Änderungen anzuwenden, schließen Sie die ausgewählten Apps und öffnen Sie sie erneut, oder tippen Sie auf das Drei-Punkte-Menü in Ausgewählte Apps und dann auf Spoof-Änderungen anwenden.</string>
     <string name="unica_apply_spoof_changes">Spoof-Änderungen anwenden</string>
+    <string name="unica_pif_fetch_title">Pixel-Gerät auswählen</string>
+    <string name="unica_pif_options_title">Spoofing-Optionen</string>
+    <string name="unica_pif_reset_message">Importierte und heruntergeladene PIF-Werte werden gelöscht.</string>
+    <string name="unica_pif_reset_title">PIF-Einstellungen zurücksetzen</string>
+    <string name="unica_pif_source_custom">Importiert oder heruntergeladen</string>
+    <string name="unica_pif_source_rom">ROM-Standard</string>
+    <string name="unica_pif_spoof_gms">Google Play-Dienste spoofen</string>
+    <string name="unica_pif_spoof_patch">Sicherheitspatch-Ebene spoofen</string>
+    <string name="unica_pif_spoof_vending">Play Store spoofen</string>
+    <string name="unica_pif_toast_reset">PIF-Einstellungen zurückgesetzt</string>
+    <string name="unica_pif_value_fingerprint">Fingerprint</string>
+    <string name="unica_pif_value_patch">Sicherheitspatch</string>
+    <string name="unica_pif_value_source">Quelle</string>
+    <string name="unica_pif_value_version">Version</string>
+    <string name="unica_pif_values_title">Aktuelle PIF-Werte</string>
+    <string name="unica_play_clear_message">Die Play Store-Einstellungen werden zurückgesetzt. Deine Apps und dein Google-Konto werden nicht gelöscht.</string>
+    <string name="unica_play_clear_title">Play Store-Daten löschen?</string>
+    <string name="unica_play_clear_toast_error">Play Store-Daten konnten nicht gelöscht werden.</string>
 </resources>
