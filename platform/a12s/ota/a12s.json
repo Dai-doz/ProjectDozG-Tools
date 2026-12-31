@@ -2,25 +2,25 @@
   "device": "a12s",
   "builds": [
     {
-      "version": "A166BXXSBEZK3",
-      "timestamp": 1798683130,
-      "dd": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A166B-a12s-1798686102/dd-a12s_A166BXXSBEZK3.xml",
+      "version": "A356EXXSDEZL1",
+      "timestamp": 1798718695,
+      "dd": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A356E-a12s-1798721267/dd-a12s_A356EXXSDEZL1.xml",
       "parts": [
         {
-          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A166B-a12s-1798686102/a12s_A166BXXSBEZK3.zip.001",
+          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A356E-a12s-1798721267/a12s_A356EXXSDEZL1.zip.001",
           "size": 2097152000
         },
         {
-          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A166B-a12s-1798686102/a12s_A166BXXSBEZK3.zip.002",
+          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A356E-a12s-1798721267/a12s_A356EXXSDEZL1.zip.002",
           "size": 2097152000
         },
         {
-          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A166B-a12s-1798686102/a12s_A166BXXSBEZK3.zip.003",
+          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A356E-a12s-1798721267/a12s_A356EXXSDEZL1.zip.003",
           "size": 2097152000
         },
         {
-          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A166B-a12s-1798686102/a12s_A166BXXSBEZK3.zip.004",
-          "size": 418967132
+          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A356E-a12s-1798721267/a12s_A356EXXSDEZL1.zip.004",
+          "size": 870816080
         }
       ]
     }
