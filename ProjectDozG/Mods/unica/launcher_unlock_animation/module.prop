@@ -1,0 +1,4 @@
+id=launcher_unlock_animation
+name=Launcher unlock animation
+author=Dai-doz
+description=Adds TouchWizHome's unlock animation controller (iOS-style and ColorOS 17-style profiles) and wires it into the lockscreen-to-home unlock callback, ported from ProjectUI9 (github.com/minhmc2007/ProjectUI9).
