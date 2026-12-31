@@ -3,8 +3,11 @@ import pathlib
 import re
 import sys
 
-from smali_patcher import SmaliFile, find_smali
+from smali_patcher import SmaliFile, copy_overlay_tree, find_smali
 
+
+STYLE = "Lcom/android/systemui/projectdozg/ProjectDozGStatusBarStyle;"
+BATTERY = "Lcom/android/systemui/projectdozg/ProjectDozGPixelBattery;"
 
 MARQUEE_LAYOUTS = (
     "res/layout/keyguard_status_bar.xml",
@@ -142,8 +145,198 @@ def remove_sensor_confirm_dialog(ui_dir: pathlib.Path) -> None:
     tile.write()
 
 
+def install_status_bar_overlay(ui_dir: pathlib.Path) -> None:
+    src = pathlib.Path(__file__).resolve().parent / "files" / "SystemUI.apk"
+    if src.is_dir():
+        copy_overlay_tree(src, ui_dir)
+
+
+def _insert_after(smali: SmaliFile, sig: str, anchor: str, code: str, marker: str) -> None:
+    body = smali.get_method(sig)
+    if marker in body:
+        return
+    target = anchor.strip()
+    matches = [line for line in body.splitlines() if line.strip() == target]
+    if len(matches) != 1:
+        raise RuntimeError(f"{smali.path.name}: {anchor}: expected 1 line, found {len(matches)}")
+    lines = body.splitlines(keepends=True)
+    for i, line in enumerate(lines):
+        if line.strip() == target:
+            lines.insert(i + 1, "\n" + code.strip("\n") + "\n")
+            break
+    smali.replace_method(sig, "".join(lines))
+
+
+def patch_status_bar_style(ui_dir: pathlib.Path) -> None:
+    app_path = find_smali(ui_dir, "com/android/systemui/application/impl/SystemUIApplicationImpl.smali")
+    app = SmaliFile(app_path)
+    _insert_after(
+        app,
+        "onCreate()V",
+        "invoke-super {p0}, Landroid/app/Application;->onCreate()V",
+        f"    invoke-static {{p0}}, {STYLE}->ensureReceiver(Landroid/content/Context;)V",
+        "->ensureReceiver(",
+    )
+    app.write()
+
+    icon_path = find_smali(ui_dir, "com/android/systemui/statusbar/StatusBarIconView.smali")
+    icon = SmaliFile(icon_path)
+    _insert_after(
+        icon,
+        "getIcon(Lcom/android/internal/statusbar/StatusBarIcon;)Landroid/graphics/drawable/Drawable;",
+        ":goto_0",
+        f"""    invoke-static {{v1, p1}}, {STYLE}->resolveStatusBarIcon(Landroid/content/Context;Lcom/android/internal/statusbar/StatusBarIcon;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v2
+
+    if-eqz v2, :projectdozg_stock_icon
+
+    move-object p1, v2
+
+    goto :goto_1
+
+    :projectdozg_stock_icon""",
+        "->resolveStatusBarIcon(",
+    )
+    icon.write()
+
+    binder_path = find_smali(ui_dir, "com/android/systemui/common/ui/binder/IconViewBinder.smali")
+    binder = SmaliFile(binder_path)
+    _insert_after(
+        binder,
+        "bind(Lcom/android/systemui/common/shared/model/Icon;Landroid/widget/ImageView;)V",
+        "invoke-static {v1, p1}, Lcom/android/systemui/common/ui/binder/ContentDescriptionViewBinder;->bind(Lcom/android/systemui/common/shared/model/ContentDescription;Landroid/view/View;)V",
+        f"""    invoke-static {{p1, p0}}, {STYLE}->resolveBinderIcon(Landroid/widget/ImageView;Lcom/android/systemui/common/shared/model/Icon;)Landroid/graphics/drawable/Drawable;
+
+    move-result-object v0
+
+    if-eqz v0, :projectdozg_binder_stock
+
+    invoke-virtual {{p1, v0}}, Landroid/widget/ImageView;->setImageDrawable(Landroid/graphics/drawable/Drawable;)V
+
+    return-void
+
+    :projectdozg_binder_stock""",
+        "->resolveBinderIcon(",
+    )
+    binder.write()
+
+
+def patch_status_bar_battery(ui_dir: pathlib.Path) -> None:
+    drawable_path = find_smali(ui_dir, "com/android/systemui/battery/SamsungBatteryMeterDrawable.smali")
+    drawable = SmaliFile(drawable_path)
+    _insert_after(
+        drawable,
+        "draw(Landroid/graphics/Canvas;)V",
+        "move-object/from16 v0, p0",
+        f"""    move-object/from16 v1, p1
+
+    invoke-static {{v0, v1}}, {BATTERY}->drawDrawable(Ljava/lang/Object;Landroid/graphics/Canvas;)Z
+
+    move-result v1
+
+    if-eqz v1, :projectdozg_battery_draw_stock
+
+    return-void
+
+    :projectdozg_battery_draw_stock""",
+        "->drawDrawable(",
+    )
+    for sig, method_name, field_name in (
+        ("getIntrinsicHeight()I", "intrinsicHeight", "intrinsicHeight"),
+        ("getIntrinsicWidth()I", "intrinsicWidth", "intrinsicWidth"),
+    ):
+        if f"->{method_name}(" in drawable.get_method(sig):
+            continue
+        drawable.ensure_locals(sig, 1)
+        body = drawable.get_method(sig)
+        anchor = f"    iget p0, p0, Lcom/android/systemui/battery/SamsungBatteryMeterDrawable;->{field_name}:I"
+        if body.count(anchor) != 1:
+            raise RuntimeError(f"{drawable.path.name}: {sig}: intrinsic field access not matched")
+        hook = f"""    invoke-static {{p0}}, {BATTERY}->{method_name}(Ljava/lang/Object;)I
+
+    move-result v0
+
+    if-gez v0, :projectdozg_intrinsic_stock
+
+    return v0
+
+    :projectdozg_intrinsic_stock
+
+"""
+        body = body.replace(anchor, hook + anchor, 1)
+        drawable.replace_method(sig, body)
+    drawable.write()
+
+    meter_path = find_smali(ui_dir, "com/android/systemui/battery/BatteryMeterView.smali")
+    meter = SmaliFile(meter_path)
+    _insert_after(
+        meter,
+        "scaleBatteryMeterViewsLegacy()V",
+        "invoke-virtual {v0, v2}, Landroid/widget/ImageView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V",
+        f"    invoke-static {{p0}}, {BATTERY}->resizeMeterView(Ljava/lang/Object;)V",
+        "->resizeMeterView(",
+    )
+    meter.write()
+
+    layout_path = find_smali(ui_dir, "com/android/systemui/battery/BatteryLayoutState.smali", required=False)
+    if layout_path is not None:
+        layout = SmaliFile(layout_path)
+        if "->adjustLayoutWidth(" not in layout.text:
+            anchor = "    iput p13, p0, Lcom/android/systemui/battery/BatteryLayoutState;->totalWidthPx:I"
+            if layout.text.count(anchor) != 1:
+                raise RuntimeError(f"{layout.path.name}: totalWidthPx assignment not matched")
+            hook = f"""    move/from16 p1, p13
+
+    move/from16 p2, p14
+
+    move/from16 p3, p24
+
+    invoke-static {{p1, p2, p3}}, {BATTERY}->adjustLayoutWidth(IIZ)I
+
+    move-result p1
+
+    iput p1, p0, Lcom/android/systemui/battery/BatteryLayoutState;->totalWidthPx:I"""
+            layout.replace(anchor, hook)
+            layout.write()
+
+    compose_path = find_smali(
+        ui_dir,
+        "com/android/systemui/battery/view/SamsungBatteryComposeViewKt$$ExternalSyntheticLambda0.smali",
+        required=False,
+    )
+    if compose_path is not None:
+        compose = SmaliFile(compose_path)
+        if "->drawCompose(" not in compose.text:
+            anchor = "    move-object/from16 v0, p0"
+            if compose.text.count(anchor) != 1:
+                raise RuntimeError(f"{compose.path.name}: invoke anchor not matched")
+            hook = f"""    move-object/from16 v0, p1
+
+    move-object/from16 v1, p0
+
+    invoke-static {{v0, v1}}, {BATTERY}->drawCompose(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :projectdozg_compose_stock
+
+    sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+
+    return-object v0
+
+    :projectdozg_compose_stock
+
+"""
+            compose.replace(anchor, hook + anchor)
+            compose.write()
+
+
 def main() -> int:
     ui_dir = pathlib.Path(sys.argv[1])
+    install_status_bar_overlay(ui_dir)
+    patch_status_bar_style(ui_dir)
+    patch_status_bar_battery(ui_dir)
     disable_marquee(ui_dir)
     adjust_multiwave_stepx(ui_dir)
     remove_sensor_confirm_dialog(ui_dir)

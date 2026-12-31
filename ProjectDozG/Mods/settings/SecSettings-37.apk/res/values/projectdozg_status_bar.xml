@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="projectdozg_status_bar_title">Status bar</string>
+    <string name="projectdozg_status_bar_one_ui">One UI</string>
+    <string name="projectdozg_status_bar_pixel">Pixel</string>
+    <string name="projectdozg_status_bar_ios27">iOS 27</string>
+    <string name="projectdozg_status_bar_restart_systemui">Restart SystemUI</string>
+    <string name="projectdozg_status_bar_unavailable_notice">Could not apply the status bar setting. Please try again.</string>
+</resources>

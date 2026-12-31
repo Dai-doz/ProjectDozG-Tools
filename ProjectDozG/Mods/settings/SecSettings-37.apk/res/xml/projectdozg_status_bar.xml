@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen android:title="@string/projectdozg_status_bar_title" android:key="projectdozg_status_bar_screen"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
+    <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="@string/projectdozg_status_bar_one_ui" android:key="projectdozg_status_bar_one_ui" settings:allowDividerBelow="true" />
+    <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="@string/projectdozg_status_bar_pixel" android:key="projectdozg_status_bar_pixel" settings:allowDividerBelow="true" />
+    <com.samsung.android.settings.widget.SecRadioButtonPreference android:persistent="false" android:title="@string/projectdozg_status_bar_ios27" android:key="projectdozg_status_bar_ios27" settings:allowDividerBelow="true" />
+    <Preference android:persistent="false" android:title="@string/projectdozg_status_bar_restart_systemui" android:key="projectdozg_status_bar_restart_systemui" />
+    <Preference android:persistent="false" android:selectable="false" android:title="@string/projectdozg_status_bar_unavailable_notice" android:key="projectdozg_status_bar_notice" />
+</PreferenceScreen>
