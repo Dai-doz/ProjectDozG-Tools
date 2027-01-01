@@ -127,6 +127,25 @@ APPLY_UNICA_MODS() {
         $HAS_FOTA || SELECTED+=("fotaagent")
     fi
 
+    # choidujour and updater add alternative update apps that patch the same
+    # SecSettings resources and update entry. Keep updater, which ProjectDozG
+    # Settings expects, when both were requested (including UNICA_MODS=all).
+    local HAS_UPDATER=false
+    for MOD in "${SELECTED[@]}"; do
+        [ "$MOD" = "updater" ] && HAS_UPDATER=true
+    done
+    if $HAS_UPDATER; then
+        local -a FILTERED=()
+        for MOD in "${SELECTED[@]}"; do
+            if [ "$MOD" = "choidujour" ]; then
+                echo "- Skipping choidujour: superseded by updater."
+            else
+                FILTERED+=("$MOD")
+            fi
+        done
+        SELECTED=("${FILTERED[@]}")
+    fi
+
     # Always apply the DeX/Wireless DeX/cast SystemUI crash fix. It's a
     # correctness fix for a real crash, not an optional feature, so it
     # shouldn't need to be requested via UNICA_MODS (same reasoning as

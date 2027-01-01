@@ -19,6 +19,11 @@ RUN_UNICA_PYTHON "system" "system/priv-app/SecSettings/SecSettings.apk" \
     "$SRC_DIR/ProjectDozG/Mods/unica_mods/patch_fota_suggestion.py" \
     "com.artisan.updater" "com.artisan.updater.SecSettingsActivity"
 
+# Disable stock OTA references
+SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
+    "smali_classes3/com/samsung/android/settings/softwareupdate/SoftwareUpdateUtils.smali" "return" \
+    "isOTAUpgradeAllowed(Landroid/content/Context;)Z" "false"
+
 LOG "- Patching /system/system/etc/security/otacerts.zip"
 EVAL "rm \"$WORK_DIR/system/system/etc/security/otacerts.zip\""
 EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zip\" \"./security/projectdozg_ota.x509.pem\""
