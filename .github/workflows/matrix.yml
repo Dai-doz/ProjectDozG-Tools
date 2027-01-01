@@ -2,63 +2,6 @@ name: Build for several devices
 
 on:
   workflow_dispatch:
-    inputs:
-      STOCK_DEVICES:
-        description: "Choose your phones"
-        required: true
-        default: "a12s,a22"
-
-      MSSI_TARGET_DEVICE:
-        description: "MediaTek phones: base firmware model (empty = from ProjectDozG/configs/mssi.sh)"
-        required: false
-
-      MSSI_CSC_OR_LINK:
-        description: "MediaTek phones: base region (CSC) or download link"
-        required: true
-        default: "XXV"
-
-      MSSI_FW_VERSION:
-        description: "MediaTek phones: base version AP/CSC/CP (empty = latest)"
-        required: false
-
-      ESSI_TARGET_DEVICE:
-        description: "Exynos phones: base firmware model (empty = from ProjectDozG/configs/essi.sh)"
-        required: false
-
-      ESSI_CSC_OR_LINK:
-        description: "Exynos phones: base region (CSC) or download link"
-        required: true
-        default: "EUX"
-
-      ESSI_FW_VERSION:
-        description: "Exynos phones: base version AP/CSC/CP (empty = latest)"
-        required: false
-
-      DEBLOAT_LEVEL:
-        description: "Remove preinstalled apps"
-        required: true
-        type: choice
-        options:
-          - none
-          - normal
-          - deep
-          - max
-        default: "none"
-
-      UNICA_MODS:
-        description: "Extra - UN1CA mods: none, all, or names"
-        required: false
-        type: string
-        default: "all"
-
-      ENABLE_OTA:
-        description: "Add the OTA Updater and publish an update for it (maintainer only)"
-        required: true
-        type: choice
-        options:
-          - "True"
-          - "False"
-        default: "True"
 
 jobs:
   devices:
@@ -74,29 +17,23 @@ jobs:
             ProjectDozG/configs
       - id: pick
         env:
-          DEVICES: ${{ inputs.STOCK_DEVICES }}
-          MSSI_TARGET: ${{ inputs.MSSI_TARGET_DEVICE }}
-          MSSI_CSC: ${{ inputs.MSSI_CSC_OR_LINK }}
-          MSSI_FW: ${{ inputs.MSSI_FW_VERSION }}
-          ESSI_TARGET: ${{ inputs.ESSI_TARGET_DEVICE }}
-          ESSI_CSC: ${{ inputs.ESSI_CSC_OR_LINK }}
-          ESSI_FW: ${{ inputs.ESSI_FW_VERSION }}
+          DEVICES: "a12s,a22"
+          MSSI_CSC: "XXV"
+          ESSI_CSC: "EUX"
         run: |
           LIST="[]"
           for STOCK in $(printf '%s' "$DEVICES" | tr ',' '\n' | tr -d ' \t' | sort -u); do
             CHIPSET="$(sed -n 's/^STOCK_DEVICE_CHIPSET=//p' "platform/${STOCK}/config" 2>/dev/null | tr -d '\r"' || true)"
             case "$CHIPSET" in
-              mssi) TARGET="$MSSI_TARGET"; CSC="$MSSI_CSC"; FW="$MSSI_FW" ;;
-              essi) TARGET="$ESSI_TARGET"; CSC="$ESSI_CSC"; FW="$ESSI_FW" ;;
+              mssi) CSC="$MSSI_CSC" ;;
+              essi) CSC="$ESSI_CSC" ;;
               *) echo "::error::Unknown device or no chipset in its config: ${STOCK}"; exit 1 ;;
             esac
-            if [ -z "$TARGET" ]; then
-              source "ProjectDozG/configs/${CHIPSET}.sh"
-              TARGET="$SOURCE_FIRMWARE"
-            fi
+            source "ProjectDozG/configs/${CHIPSET}.sh"
+            TARGET="$SOURCE_FIRMWARE"
             [ -n "$TARGET" ] || { echo "::error::No base firmware configured for ${CHIPSET}"; exit 1; }
             echo "${STOCK} (${CHIPSET}) uses base ${TARGET}"
-            LIST="$(jq -c --arg stock "$STOCK" --arg target "$TARGET" --arg csc "$CSC" --arg fw "$FW" \
+            LIST="$(jq -c --arg stock "$STOCK" --arg target "$TARGET" --arg csc "$CSC" --arg fw "" \
               '. + [{stock: $stock, target: $target, csc: $csc, fw: $fw}]' <<< "$LIST")"
           done
           [ "$LIST" != "[]" ] || { echo "::error::No devices given"; exit 1; }
@@ -115,7 +52,4 @@ jobs:
       TARGET_DEVICE: ${{ matrix.target }}
       TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK: ${{ matrix.csc }}
       TARGET_FW_VERSION: ${{ matrix.fw }}
-      DEBLOAT_LEVEL: ${{ inputs.DEBLOAT_LEVEL }}
-      UNICA_MODS: ${{ inputs.UNICA_MODS }}
-      ENABLE_OTA: ${{ inputs.ENABLE_OTA }}
     secrets: inherit
