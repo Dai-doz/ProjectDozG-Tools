@@ -296,8 +296,22 @@ MAKE_FLASHABLE_ZIP() {
     local SIGNED_ZIP="${ZIP}.signed.tmp"
     local SIGNAPK_JAR="${QT_DIR}/external-bin/signapk/signapk.jar"
     local SIGNAPK_BIN="${QT_DIR}/external-bin/signapk/signapk"
+    # Community/dev builds (the default) are signed with the public AOSP test
+    # key, same as always. An official build (ROM_IS_OFFICIAL=true) must be
+    # signed with the real, private ProjectDozG OTA key instead -- never fall
+    # back to the test key for those, since anyone can find it online and it
+    # would make OTA verification meaningless.
     local CERT_PEM="${QT_DIR}/security/aosp_testkey.x509.pem"
     local KEY_PK8="${QT_DIR}/security/aosp_testkey.pk8"
+    if [ "$(_UNICA_FEATURE_BOOL "${ROM_IS_OFFICIAL:-false}")" = "true" ]; then
+        CERT_PEM="${QT_DIR}/security/projectdozg_ota.x509.pem"
+        KEY_PK8="${OTA_SIGNING_KEY_PK8:-}"
+        if [ -z "$KEY_PK8" ] || [ ! -f "$KEY_PK8" ]; then
+            echo "- ERROR: ROM_IS_OFFICIAL is true but OTA_SIGNING_KEY_PK8 is not set to an existing file."
+            echo "  Refusing to sign an official build with the public test key."
+            return 1
+        fi
+    fi
 
     if [ ! -d "$INSTALLER_DIR/META-INF" ]; then
         echo "- ERROR: no installer found at $INSTALLER_DIR (expected $INSTALLER_DIR/META-INF/...)"

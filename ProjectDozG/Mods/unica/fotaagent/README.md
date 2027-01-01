@@ -31,7 +31,7 @@ aplica as edições de `patch_fotaagent.py`.
 3. **Verificação da assinatura.** `RecoverySystem.verifyPackage()` só aceita
    pacotes assinados pela chave em `otacerts.zip`. O `customize.sh` troca as
    chaves da Samsung pelo certificado que assina os zips da ROM
-   (`aosp_testkey`, ou `unica_ota` quando `ROM_IS_OFFICIAL=true`).
+   (`aosp_testkey`, ou `projectdozg_ota` quando `ROM_IS_OFFICIAL=true`).
 4. **Instalação.** O app grava `/cache/recovery/openrecoveryscript`
    (`install <pacote>` e `reboot`) e reinicia para o TWRP. O TWRP
    não lê o `--update_package` do RecoverySystem, porque lê os comandos antes
@@ -303,7 +303,10 @@ intermediária (SourceForge, R2/B2, servidor próprio). O app não muda, só o
 
 Fora do build oficial, o `otacerts.zip` usa a `aosp_testkey`, que é pública:
 qualquer pessoa consegue assinar um pacote que o app aceita. Para distribuir
-atualizações, use `unica_ota` (`ROM_IS_OFFICIAL=true`) ou uma chave própria.
+atualizações, use `projectdozg_ota` (`ROM_IS_OFFICIAL=true`) ou uma chave própria.
+A chave privada (`security/projectdozg_ota.pk8`) nunca fica no repositório;
+ela é lida em base64 do secret `OTA_SIGNING_KEY_PK8_B64` do GitHub Actions e
+só existe em disco, temporariamente, durante o job que assina o zip.
 
 ## Recompilar o UpdateChecker e o PartProxy
 

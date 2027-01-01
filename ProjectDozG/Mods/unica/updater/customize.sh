@@ -20,7 +20,7 @@ RUN_UNICA_PYTHON "system" "system/priv-app/SecSettings/SecSettings.apk" \
 
 LOG "- Patching /system/system/etc/security/otacerts.zip"
 EVAL "rm \"$WORK_DIR/system/system/etc/security/otacerts.zip\""
-EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zip\" \"./security/artisanrom_ota.x509.pem\""
+EVAL "cd \"$SRC_DIR\"; zip -q \"$WORK_DIR/system/system/etc/security/otacerts.zip\" \"./security/projectdozg_ota.x509.pem\""
 
 # On Android 16/One UI 8.5+ bases the PackageManager only registers preloaded apps
 # that are listed in /system/system/etc/sysconfig/allowed-system-preload-apps.xml.

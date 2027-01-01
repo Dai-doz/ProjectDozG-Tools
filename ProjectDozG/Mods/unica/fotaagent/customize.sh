@@ -79,7 +79,7 @@ fi
 LOG_STEP_IN "- Replacing otacerts.zip with the ROM signing certificate"
 
 OTA_CERT="$SRC_DIR/security/aosp_testkey.x509.pem"
-$ROM_IS_OFFICIAL && OTA_CERT="$SRC_DIR/security/unica_ota.x509.pem"
+$ROM_IS_OFFICIAL && OTA_CERT="$SRC_DIR/security/projectdozg_ota.x509.pem"
 [ -f "$OTA_CERT" ] || ABORT "File not found: ${OTA_CERT//$SRC_DIR\//}"
 
 OTACERTS_TMP="$(mktemp -d)"

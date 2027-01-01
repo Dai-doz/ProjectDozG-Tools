@@ -121,6 +121,10 @@ jobs:
           echo "UNICA_MODS=${{ inputs.UNICA_MODS }}" | tee -a "$GITHUB_ENV"
           echo "PATCH_SIDE_FINGERPRINT=${{ inputs.PATCH_SIDE_FINGERPRINT }}" | tee -a "$GITHUB_ENV"
           echo "ENABLE_OTA=${{ inputs.ENABLE_OTA }}" | tee -a "$GITHUB_ENV"
+          # Publishing OTA only makes sense for an official, maintainer-signed
+          # build, so the two are tied together rather than exposed as a
+          # separate input.
+          echo "ROM_IS_OFFICIAL=${{ inputs.ENABLE_OTA }}" | tee -a "$GITHUB_ENV"
 
           echo "OUTPUT_FILESYSTEM=erofs" | tee -a "$GITHUB_ENV"
 
@@ -363,6 +367,20 @@ jobs:
           SLOTS="$(GET_DEVICE_CONFIG "$STOCK_DEVICE" SUPER_METADATA_SLOTS)"
           PACK_SUPER_IMG "$OUT_DIR" "$SIZE" "${SLOTS:-2}"
 
+      - name: Prepare OTA signing key
+        if: env.ROM_IS_OFFICIAL == 'True' || env.ROM_IS_OFFICIAL == 'true'
+        env:
+          OTA_SIGNING_KEY_PK8_B64: ${{ secrets.OTA_SIGNING_KEY_PK8_B64 }}
+        run: |
+          if [ -z "$OTA_SIGNING_KEY_PK8_B64" ]; then
+            echo "::error::ROM_IS_OFFICIAL is true but the OTA_SIGNING_KEY_PK8_B64 secret is not set."
+            exit 1
+          fi
+          KEY_PATH="${RUNNER_TEMP}/projectdozg_ota.pk8"
+          printf '%s' "$OTA_SIGNING_KEY_PK8_B64" | base64 -d > "$KEY_PATH"
+          chmod 600 "$KEY_PATH"
+          echo "OTA_SIGNING_KEY_PK8=$KEY_PATH" >> "$GITHUB_ENV"
+
       - name: Make ROM zip file before upload
         run: |
           source "$(pwd)/scripts/ProjectDozG.sh"
@@ -386,6 +404,10 @@ jobs:
 
           MAKE_FLASHABLE_ZIP "$OUT_DIR" "$(pwd)/installer" "$ZIP_PATH"
           echo "ZIP_PATH=$ZIP_PATH" | tee -a "$GITHUB_ENV"
+
+      - name: Remove decoded OTA signing key
+        if: always() && env.OTA_SIGNING_KEY_PK8 != ''
+        run: rm -f "$OTA_SIGNING_KEY_PK8"
 
       - name: Upload ROM zip as GitHub artifact
         uses: actions/upload-artifact@v7
