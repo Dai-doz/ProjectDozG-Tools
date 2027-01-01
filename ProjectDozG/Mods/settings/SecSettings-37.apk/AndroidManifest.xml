@@ -49,3 +49,4 @@
             <meta-data android:name="com.android.settings.FRAGMENT_CLASS" android:value="io.mesalabs.unica.settings.about.AboutArtisanROMFragment"/>
             <meta-data android:name="com.android.settings.HIGHLIGHT_MENU_KEY" android:value="top_level_unica"/>
         </activity>
+        <service android:name="io.mesalabs.unica.settings.userdebug.UserdebugLoggerService" android:exported="false" android:foregroundServiceType="dataSync"/>

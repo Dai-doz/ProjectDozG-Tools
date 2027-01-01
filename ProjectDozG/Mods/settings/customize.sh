@@ -396,7 +396,7 @@ PATCH_SEC_SETTINGS() {
         }
     done
 
-    for xml_file in unica_top_settings.xml unica_extra_settings.xml unica_ui_settings.xml artisanrom_about_settings.xml unica_spoof_settings.xml unica_hiding_settings.xml unica_pif_settings.xml unica_keybox_settings.xml unica_elite_apps.xml unica_motion_smoothness.xml projectdozg_about_coloros.xml projectdozg_about_more.xml projectdozg_status_bar.xml projectdozg_unlock_animation.xml; do
+    for xml_file in unica_top_settings.xml unica_extra_settings.xml unica_ui_settings.xml unica_userdebug_settings.xml artisanrom_about_settings.xml unica_spoof_settings.xml unica_hiding_settings.xml unica_pif_settings.xml unica_keybox_settings.xml unica_elite_apps.xml unica_motion_smoothness.xml projectdozg_about_coloros.xml projectdozg_about_more.xml projectdozg_status_bar.xml projectdozg_unlock_animation.xml; do
         if [ -f "$MOD_DIR/res/xml/$xml_file" ]; then
             mkdir -p "$WORK_TMP/d/res/xml"
             cp "$MOD_DIR/res/xml/$xml_file" "$WORK_TMP/d/res/xml/"

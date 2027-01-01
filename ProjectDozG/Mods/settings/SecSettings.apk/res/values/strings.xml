@@ -88,6 +88,9 @@
     <string name="artisanrom_version_toast_counting">Keep going (%d)</string>
     <string name="artisanrom_version_toast_final">"What?"</string>
     <string name="artisanrom_version_toast_done">"Still here?"</string>
+    <string name="unica_userdebug_settings_title">Userdebug</string>
+    <string name="unica_userdebug_logger_title">Logger</string>
+    <string name="unica_userdebug_logger_summary">Save logs to /sdcard/ProjectDozG/logs/logcat.log</string>
     <string name="unica_updates_title">ProjectDozG Updates</string>
     <string name="unica_about_artisanrom_title">About ProjectDozG</string>
     <string name="keywords_about_artisanrom">About ProjectDozG</string>
