@@ -324,6 +324,25 @@ MAKE_FLASHABLE_ZIP() {
     echo "- Adding installer from $INSTALLER_DIR"
     cp -a "$INSTALLER_DIR/." "$STAGE/"
 
+    source "$QT_DIR/ProjectDozG/configs/version.sh"
+    local VERSION="${PROJECTDOZG_VERSION:-${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}}"
+    local EDITION="${PROJECTDOZG_EDITION:-$BUILD_CODENAME}"
+    local PACKAGE_KEY="${GITHUB_SHA:-}"
+    if [ -z "$PACKAGE_KEY" ]; then
+        PACKAGE_KEY="$(git -C "$QT_DIR" rev-parse HEAD 2>/dev/null || true)"
+    fi
+    PACKAGE_KEY="${PACKAGE_KEY:0:7}"
+    [ -n "$PACKAGE_KEY" ] || PACKAGE_KEY="unknown"
+
+    local UPDATER_SCRIPT="$STAGE/META-INF/com/google/android/updater-script"
+    if [ -f "$UPDATER_SCRIPT" ]; then
+        sed -i \
+            -e "s|@PROJECTDOZG_VERSION@|$VERSION|g" \
+            -e "s|@PROJECTDOZG_EDITION@|$EDITION|g" \
+            -e "s|@PROJECTDOZG_COMMIT@|$PACKAGE_KEY|g" \
+            "$UPDATER_SCRIPT"
+    fi
+
     # move (not copy) the images, they can be several GB
     find "$OUT" -mindepth 1 -maxdepth 1 ! -name "$ZIP_NAME" -exec mv -f {} "$STAGE/" \;
 
