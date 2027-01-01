@@ -19,7 +19,7 @@ jobs:
         env:
           DEVICES: "a12s,a22"
           MSSI_CSC: "XXV"
-          ESSI_CSC: "EUX"
+          ESSI_CSC: "XXV"
         run: |
           LIST="[]"
           for STOCK in $(printf '%s' "$DEVICES" | tr ',' '\n' | tr -d ' \t' | sort -u); do
