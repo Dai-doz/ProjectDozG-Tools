@@ -25,7 +25,7 @@ on:
       ESSI_TARGET_DEVICE:
         description: "Exynos phones: base firmware model"
         required: true
-        default: "SM-A166B"
+        default: "SM-A356E"
 
       ESSI_CSC_OR_LINK:
         description: "Exynos phones: base region (CSC) or download link"

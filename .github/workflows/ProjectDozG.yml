@@ -124,6 +124,10 @@ jobs:
 
           echo "OUTPUT_FILESYSTEM=erofs" | tee -a "$GITHUB_ENV"
 
+          # ProjectDozG release version for this branch. Bump this (and the
+          # branch name) for the next release.
+          echo "PROJECTDOZG_VERSION=4.5.1" | tee -a "$GITHUB_ENV"
+
       - name: Verify local device config - ${{ inputs.STOCK_DEVICE }}
         run: |
           source "$(pwd)/scripts/device_utils.sh"
@@ -363,10 +367,10 @@ jobs:
         run: |
           source "$(pwd)/scripts/ProjectDozG.sh"
           echo "BUILD_TIME=$(TZ='Asia/Dhaka' date '+%Y-%m-%d %I:%M:%S %p UTC+6')" | tee -a "$GITHUB_ENV"
-          ZIP_NAME="${{ inputs.TARGET_DEVICE }}_Port_For_${{ inputs.STOCK_DEVICE }}.zip"
+          ZIP_NAME="ProjectDozG-${PROJECTDOZG_VERSION}-${{ inputs.STOCK_DEVICE }}.zip"
           KERNEL_VERSION="$(GET_STOCK_KERNEL_VERSION "$STOCK_DEVICE")"
           if [ "$KERNEL_VERSION" != "none" ]; then
-              ZIP_NAME="${{ inputs.TARGET_DEVICE }}_Port_For_${{ inputs.STOCK_DEVICE }}_K${KERNEL_VERSION}.zip"
+              ZIP_NAME="ProjectDozG-${PROJECTDOZG_VERSION}-${{ inputs.STOCK_DEVICE }}_K${KERNEL_VERSION}.zip"
           fi
           ZIP_PATH="$OUT_DIR/$ZIP_NAME"
 
