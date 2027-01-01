@@ -331,10 +331,6 @@ jobs:
           source "$(pwd)/scripts/ProjectDozG.sh"
           echo "BUILD_TIME=$(TZ='Asia/Dhaka' date '+%Y-%m-%d %I:%M:%S %p UTC+6')" | tee -a "$GITHUB_ENV"
           ZIP_NAME="ProjectDozG-${PROJECTDOZG_VERSION}-${STOCK_DEVICE}.zip"
-          KERNEL_VERSION="$(GET_STOCK_KERNEL_VERSION "$STOCK_DEVICE")"
-          if [ "$KERNEL_VERSION" != "none" ]; then
-              ZIP_NAME="ProjectDozG-${PROJECTDOZG_VERSION}-${STOCK_DEVICE}_K${KERNEL_VERSION}.zip"
-          fi
           ZIP_PATH="$OUT_DIR/$ZIP_NAME"
 
           FILE_LIST=$(find "$OUT_DIR" -type f -printf '%P\n' | sort)
