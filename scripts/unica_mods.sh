@@ -119,26 +119,22 @@ APPLY_UNICA_MODS() {
         esac
     done
 
+    local HAS_FOTA=false
+    for MOD in "${SELECTED[@]}"; do
+        [ "$MOD" = "fotaagent" ] && HAS_FOTA=true
+    done
     if [ "$(_UNICA_FEATURE_BOOL "${ENABLE_OTA:-false}")" = "true" ]; then
-        local HAS_FOTA=false
-        for MOD in "${SELECTED[@]}"; do
-            [ "$MOD" = "fotaagent" ] && HAS_FOTA=true
-        done
         $HAS_FOTA || SELECTED+=("fotaagent")
+        HAS_FOTA=true
     fi
 
-    # choidujour and updater add alternative update apps that patch the same
-    # SecSettings resources and update entry. Keep updater, which ProjectDozG
-    # Settings expects, when both were requested (including UNICA_MODS=all).
-    local HAS_UPDATER=false
-    for MOD in "${SELECTED[@]}"; do
-        [ "$MOD" = "updater" ] && HAS_UPDATER=true
-    done
-    if $HAS_UPDATER; then
+    # choidujour adds an alternative update app that patches SecSettings
+    # resources and the update entry. Skip it when fotaagent handles OTA.
+    if $HAS_FOTA; then
         local -a FILTERED=()
         for MOD in "${SELECTED[@]}"; do
             if [ "$MOD" = "choidujour" ]; then
-                echo "- Skipping choidujour: superseded by updater."
+                echo "- Skipping choidujour: superseded by fotaagent."
             else
                 FILTERED+=("$MOD")
             fi
@@ -234,6 +230,9 @@ APPLY_UNICA_MODS() {
         # Shown on the About phone page; set unconditionally so it doesn't
         # depend on which (if any) OTA-app mod was picked.
         SET_PROP "system" "ro.projectdozg.version" "$ROM_VERSION"
+        # Preserve props formerly set by the removed updater mod.
+        SET_PROP "system" "ro.artisanrom.target" "$TARGET_CODENAME"
+        SET_PROP "system" "ro.artisanrom.official" "$ROM_IS_OFFICIAL"
 
         local TARGET_MODEL="${TARGET_DEVICE:-$TARGET_CODENAME}"
         [ -n "$TARGET_MODEL" ] || TARGET_MODEL="$(GET_PROP "product" "ro.product.model")"
