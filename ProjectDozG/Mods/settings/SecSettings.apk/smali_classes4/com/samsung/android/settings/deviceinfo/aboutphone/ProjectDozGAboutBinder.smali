@@ -72,15 +72,35 @@
     invoke-virtual {v4, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     :after_version
-    const-string v4, "projectdozg_about_rom"
+    const-string v4, "rom_name_details"
 
-    invoke-static {p0, v1, v4, v2}, Lcom/samsung/android/settings/deviceinfo/aboutphone/ProjectDozGAboutBinder;->findTextView(Landroid/view/View;Landroid/content/res/Resources;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/TextView;
+    const-string v5, "string"
+
+    invoke-virtual {v1, v4, v5, v2}, Landroid/content/res/Resources;->getIdentifier(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I
+
+    move-result v4
+
+    if-nez v4, :rom_name_fallback
+
+    invoke-virtual {v0, v4}, Landroid/content/Context;->getString(I)Ljava/lang/String;
 
     move-result-object v4
 
-    if-eqz v4, :after_rom
+    goto :rom_name_ready
 
-    invoke-virtual {v4, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    :rom_name_fallback
+    move-object v4, v3
+
+    :rom_name_ready
+    const-string v5, "projectdozg_about_rom"
+
+    invoke-static {p0, v1, v5, v2}, Lcom/samsung/android/settings/deviceinfo/aboutphone/ProjectDozGAboutBinder;->findTextView(Landroid/view/View;Landroid/content/res/Resources;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/TextView;
+
+    move-result-object v5
+
+    if-eqz v5, :after_rom
+
+    invoke-virtual {v5, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     :after_rom
     const-string v3, "projectdozg_about_processor"

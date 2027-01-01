@@ -450,33 +450,56 @@ PATCH_SEC_SETTINGS() {
         }' "$WORK_TMP/d/res/$loc/strings.xml"
     done
 
-    local BRANCH_NAME="${PROJECTDOZG_BRANCH:-${GITHUB_REF_NAME:-}}"
-    if [ -z "$BRANCH_NAME" ] || [ "$BRANCH_NAME" = "HEAD" ]; then
-        BRANCH_NAME="$(git -C "$QT_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+    local BUILD_COMMIT="${GITHUB_SHA:-}"
+    if [ -z "$BUILD_COMMIT" ]; then
+        BUILD_COMMIT="$(git -C "$QT_DIR" rev-parse HEAD 2>/dev/null || true)"
     fi
-    if [ -z "$BRANCH_NAME" ] || [ "$BRANCH_NAME" = "HEAD" ]; then
-        BRANCH_NAME="ProjectDozG"
+    BUILD_COMMIT="${BUILD_COMMIT:0:7}"
+    [ -n "$BUILD_COMMIT" ] || BUILD_COMMIT="unknown"
+
+    local ROM_NAME="ProjectDozG"
+    if [ -f "$QT_DIR/ProjectDozG/configs/version.sh" ]; then
+        ROM_NAME="$(
+            unset ROM_VERSION
+            source "$QT_DIR/ProjectDozG/configs/version.sh"
+            printf 'ProjectDozG %s.%s.%s' "$VERSION_MAJOR" "$VERSION_MINOR" "$VERSION_PATCH"
+            [ -n "$BUILD_CODENAME" ] && printf ' %s' "$BUILD_CODENAME"
+        )"
     fi
-    python3 - "$WORK_TMP/d/res/values/strings.xml" "$BRANCH_NAME" <<'PY' || return 1
+    python3 - "$WORK_TMP/d/res" "$ROM_NAME" "$BUILD_COMMIT" <<'PY' || return 1
 import re
 import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-path = Path(sys.argv[1])
-branch = sys.argv[2]
-text = path.read_text(encoding="utf-8")
-updated, count = re.subn(
-    r'(<string name="rom_name_details">).*?(</string>)',
-    lambda match: match.group(1) + escape(branch) + match.group(2),
-    text,
-    flags=re.DOTALL,
-)
-if not count:
-    raise SystemExit(f"! rom_name_details string not found in {path}")
-path.write_text(updated, encoding="utf-8")
+root = Path(sys.argv[1])
+rom_name = sys.argv[2]
+build_commit = sys.argv[3]
+values = {
+    "rom_name_details": rom_name,
+    "rom_date_details": build_commit,
+}
+seen = set()
+for path in sorted(root.glob("values*/strings.xml")):
+    text = path.read_text(encoding="utf-8")
+    for key, value in values.items():
+        updated, count = re.subn(
+            rf'(<string name="{key}">).*?(</string>)',
+            lambda match, value=value: match.group(1) + escape(value) + match.group(2),
+            text,
+            flags=re.DOTALL,
+        )
+        if count:
+            text = updated
+            if path.parent.name == "values":
+                seen.add(key)
+    path.write_text(text, encoding="utf-8")
+for key in values:
+    if key not in seen:
+        raise SystemExit(f"! {key} string not found in {root}/values/strings.xml")
 PY
-    echo "- Settings ROM version: ${BRANCH_NAME}"
+    echo "- Settings ROM version: ${ROM_NAME}"
+    echo "- Settings signed ID: ${BUILD_COMMIT}"
 
     for smali_dir in "$MOD_DIR"/smali "$MOD_DIR"/smali_classes*; do
         [ -d "$smali_dir" ] || continue
