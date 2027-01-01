@@ -3,24 +3,24 @@
   "builds": [
     {
       "version": "A346EXXSIGZL2",
-      "timestamp": 1798808127,
-      "dd": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A346E-a22-1798811062/dd-a22_A346EXXSIGZL2.xml",
+      "timestamp": 1798822437,
+      "dd": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A346E-a22-1798825095/dd-a22_A346EXXSIGZL2.xml",
       "parts": [
         {
-          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A346E-a22-1798811062/a22_A346EXXSIGZL2.zip.001",
+          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A346E-a22-1798825095/a22_A346EXXSIGZL2.zip.001",
           "size": 2097152000
         },
         {
-          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A346E-a22-1798811062/a22_A346EXXSIGZL2.zip.002",
+          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A346E-a22-1798825095/a22_A346EXXSIGZL2.zip.002",
           "size": 2097152000
         },
         {
-          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A346E-a22-1798811062/a22_A346EXXSIGZL2.zip.003",
+          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A346E-a22-1798825095/a22_A346EXXSIGZL2.zip.003",
           "size": 2097152000
         },
         {
-          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A346E-a22-1798811062/a22_A346EXXSIGZL2.zip.004",
-          "size": 820386564
+          "url": "https://github.com/Dai-doz/ProjectDozG-Tools/releases/download/SM-A346E-a22-1798825095/a22_A346EXXSIGZL2.zip.004",
+          "size": 818320988
         }
       ]
     }
