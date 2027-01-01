@@ -475,9 +475,13 @@ from xml.sax.saxutils import escape
 root = Path(sys.argv[1])
 rom_name = sys.argv[2]
 build_commit = sys.argv[3]
+def android_escape(value):
+    value = value.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
+    return escape(value)
+
 values = {
-    "rom_name_details": rom_name,
-    "rom_date_details": build_commit,
+    "rom_name_details": android_escape(rom_name),
+    "rom_date_details": android_escape(build_commit),
 }
 seen = set()
 for path in sorted(root.glob("values*/strings.xml")):
@@ -485,7 +489,7 @@ for path in sorted(root.glob("values*/strings.xml")):
     for key, value in values.items():
         updated, count = re.subn(
             rf'(<string name="{key}">).*?(</string>)',
-            lambda match, value=value: match.group(1) + escape(value) + match.group(2),
+            lambda match, value=value: match.group(1) + value + match.group(2),
             text,
             flags=re.DOTALL,
         )
