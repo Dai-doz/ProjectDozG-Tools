@@ -76,6 +76,10 @@ jobs:
 
           echo "OUTPUT_FILESYSTEM=erofs" | tee -a "$GITHUB_ENV"
 
+          BRANCH_NAME="${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)}"
+          [ -n "$BRANCH_NAME" ] && [ "$BRANCH_NAME" != "HEAD" ] || BRANCH_NAME="ProjectDozG"
+          echo "PROJECTDOZG_BRANCH=$BRANCH_NAME" | tee -a "$GITHUB_ENV"
+
           # ProjectDozG release version for this branch. Bump this (and the
           # branch name) for the next release.
           echo "PROJECTDOZG_VERSION=4.5.1" | tee -a "$GITHUB_ENV"
@@ -283,7 +287,7 @@ jobs:
           BUILD_PROP "$FIRM_DIR" "product" "ro.build.display.id" "ProjectDozG Tool+ Paradigm                                                  ${B_ID} ${B_V}"
           OTA_DEVICE="$(GET_DEVICE_CODENAME "$STOCK_DEVICE")"
           [ -n "$OTA_DEVICE" ] && [ "$OTA_DEVICE" != "None" ] || OTA_DEVICE="$STOCK_DEVICE"
-          BUILD_PROP "$FIRM_DIR" "system" "ro.unica.version" "4.5.1"
+          BUILD_PROP "$FIRM_DIR" "system" "ro.unica.version" "$PROJECTDOZG_BRANCH"
           BUILD_PROP "$FIRM_DIR" "system" "ro.unica.codename" "Paradigm"
           BUILD_PROP "$FIRM_DIR" "system" "ro.unica.device" "$OTA_DEVICE"
           BUILD_PROP "$FIRM_DIR" "system" "ro.product.device" "m3q"

@@ -12,6 +12,9 @@ export USE_UI_8_TETHERING_APEX="$3"
 export OUTPUT_FILESYSTEM="$4"
 export ENABLE_OTA="${5:-${ENABLE_OTA:-False}}"
 export UNICA_MODS="${UNICA_MODS:-none}"
+PROJECTDOZG_BRANCH="${PROJECTDOZG_BRANCH:-${GITHUB_REF_NAME:-$(git rev-parse --abbrev-ref HEAD 2>/dev/null || true)}}"
+[ -n "$PROJECTDOZG_BRANCH" ] && [ "$PROJECTDOZG_BRANCH" != "HEAD" ] || PROJECTDOZG_BRANCH="ProjectDozG"
+export PROJECTDOZG_BRANCH
 
 # Directories
 export FIRM_DIR="$(pwd)/FW/$TARGET_DEVICE"
@@ -69,7 +72,7 @@ APPLY_UNICA_MODS "$FIRM_DIR" || exit 1
 OTA_DEVICE="$(GET_DEVICE_CODENAME "$STOCK_DEVICE")"
 [ -n "$OTA_DEVICE" ] && [ "$OTA_DEVICE" != "None" ] || OTA_DEVICE="$STOCK_DEVICE"
 
-BUILD_PROP "$FIRM_DIR" "system" "ro.unica.version" "4.5.1"
+BUILD_PROP "$FIRM_DIR" "system" "ro.unica.version" "$PROJECTDOZG_BRANCH"
 BUILD_PROP "$FIRM_DIR" "system" "ro.unica.codename" "Paradigm"
 BUILD_PROP "$FIRM_DIR" "system" "ro.unica.device" "$OTA_DEVICE"
 BUILD_PROP "$FIRM_DIR" "system" "ro.product.device" "m3q"

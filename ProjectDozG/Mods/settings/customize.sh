@@ -450,6 +450,34 @@ PATCH_SEC_SETTINGS() {
         }' "$WORK_TMP/d/res/$loc/strings.xml"
     done
 
+    local BRANCH_NAME="${PROJECTDOZG_BRANCH:-${GITHUB_REF_NAME:-}}"
+    if [ -z "$BRANCH_NAME" ] || [ "$BRANCH_NAME" = "HEAD" ]; then
+        BRANCH_NAME="$(git -C "$QT_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null || true)"
+    fi
+    if [ -z "$BRANCH_NAME" ] || [ "$BRANCH_NAME" = "HEAD" ]; then
+        BRANCH_NAME="ProjectDozG"
+    fi
+    python3 - "$WORK_TMP/d/res/values/strings.xml" "$BRANCH_NAME" <<'PY' || return 1
+import re
+import sys
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+path = Path(sys.argv[1])
+branch = sys.argv[2]
+text = path.read_text(encoding="utf-8")
+updated, count = re.subn(
+    r'(<string name="rom_name_details">).*?(</string>)',
+    lambda match: match.group(1) + escape(branch) + match.group(2),
+    text,
+    flags=re.DOTALL,
+)
+if not count:
+    raise SystemExit(f"! rom_name_details string not found in {path}")
+path.write_text(updated, encoding="utf-8")
+PY
+    echo "- Settings ROM version: ${BRANCH_NAME}"
+
     for smali_dir in "$MOD_DIR"/smali "$MOD_DIR"/smali_classes*; do
         [ -d "$smali_dir" ] || continue
         smali_name="$(basename "$smali_dir")"

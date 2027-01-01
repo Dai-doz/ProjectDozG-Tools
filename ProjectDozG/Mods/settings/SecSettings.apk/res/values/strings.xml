@@ -100,7 +100,7 @@
     <string name="rom_developer">Developer</string>
     <string name="rom_developer_name">Dai-doz</string>
     <string name="rom_name">ProjectDozG version</string>
-    <string name="rom_name_details">4.5.1</string>
+    <string name="rom_name_details">ProjectDozG</string>
     <string name="unica_fingerprint_gestures_summary">Swipe down on the fingerprint sensor to open notifications and Quick Settings.</string>
     <string name="unica_fingerprint_gestures_title">Fingerprint sensor gestures</string>
     <string name="unica_motion_smoothness_48_summary">For reading and viewing static content. Uses less battery.</string>
