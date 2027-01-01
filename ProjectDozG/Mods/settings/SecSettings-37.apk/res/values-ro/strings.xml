@@ -91,7 +91,6 @@
     <string name="rom_date_details">Indisponibil</string>
     <string name="rom_developer">Dezvoltator</string>
     <string name="rom_name">Versiunea ProjectDozG</string>
-    <string name="rom_name_details">Instrumente de acțiune</string>
     <string name="unica_fingerprint_gestures_summary">Glisați în jos pe senzorul de amprente pentru a deschide notificările și Setările rapide.</string>
     <string name="unica_fingerprint_gestures_title">Gestionarea senzorului de amprente</string>
     <string name="unica_motion_smoothness_48_summary">Pentru citire și vizualizarea conținutului static. Consumă mai puțină baterie.</string>

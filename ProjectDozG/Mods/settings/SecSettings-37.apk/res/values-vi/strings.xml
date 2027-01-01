@@ -91,7 +91,6 @@
     <string name="rom_date_details">Không khả dụng</string>
     <string name="rom_developer">Nhà phát triển</string>
     <string name="rom_name">Phiên bản ProjectDozG</string>
-    <string name="rom_name_details">Công cụ hành động</string>
     <string name="unica_fingerprint_gestures_summary">Vuốt xuống trên cảm biến vân tay để mở thông báo và Cài đặt nhanh.</string>
     <string name="unica_fingerprint_gestures_title">Cử chỉ cảm biến vân tay</string>
     <string name="unica_motion_smoothness_48_summary">Dùng để đọc và xem nội dung tĩnh. Ít tốn pin hơn.</string>

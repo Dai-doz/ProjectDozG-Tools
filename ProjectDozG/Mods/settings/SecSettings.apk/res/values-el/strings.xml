@@ -91,7 +91,6 @@
     <string name="rom_date_details">Μη διαθέσιμο</string>
     <string name="rom_developer">Προγραμματιστής</string>
     <string name="rom_name">Έκδοση ProjectDozG</string>
-    <string name="rom_name_details">Εργαλεία δράσης</string>
     <string name="unica_fingerprint_gestures_summary">Σύρετε προς τα κάτω στον αισθητήρα δακτυλικών αποτυπωμάτων για να ανοίξετε τις ειδοποιήσεις και τις Γρήγορες ρυθμίσεις.</string>
     <string name="unica_fingerprint_gestures_title">Χειρονομίες αισθητήρα δακτυλικών αποτυπωμάτων</string>
     <string name="unica_motion_smoothness_48_summary">Για ανάγνωση και προβολή στατικού περιεχομένου. Καταναλώνει λιγότερη μπαταρία.</string>

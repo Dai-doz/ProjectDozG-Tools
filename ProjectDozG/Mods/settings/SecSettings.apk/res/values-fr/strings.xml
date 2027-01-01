@@ -91,7 +91,6 @@
     <string name="rom_date_details">Indisponible</string>
     <string name="rom_developer">Développeur</string>
     <string name="rom_name">"Version de ProjectDozG"</string>
-    <string name="rom_name_details">"Outils d'action"</string>
     <string name="unica_fingerprint_gestures_summary">"Balayez vers le bas sur le capteur d'empreintes digitales pour ouvrir les notifications et les Paramètres rapides."</string>
     <string name="unica_fingerprint_gestures_title">"Gestes du capteur d'empreintes digitales"</string>
     <string name="unica_motion_smoothness_48_summary">Pour lire et consulter du contenu statique. Économise la batterie.</string>

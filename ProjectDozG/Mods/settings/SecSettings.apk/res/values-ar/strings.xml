@@ -91,7 +91,6 @@
     <string name="rom_date_details">غير متوفر</string>
     <string name="rom_developer">المطور</string>
     <string name="rom_name">إصدار ProjectDozG</string>
-    <string name="rom_name_details">أدوات الإجراءات</string>
     <string name="unica_fingerprint_gestures_summary">اسحب لأسفل على مستشعر بصمة الإصبع لفتح الإشعارات والإعدادات السريعة.</string>
     <string name="unica_fingerprint_gestures_title">إيماءات مستشعر بصمة الإصبع</string>
     <string name="unica_motion_smoothness_48_summary">للقراءة وعرض المحتوى الثابت. يستهلك بطارية أقل.</string>

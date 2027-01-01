@@ -91,7 +91,6 @@
     <string name="rom_date_details">Nem elérhető</string>
     <string name="rom_developer">Fejlesztő</string>
     <string name="rom_name">ProjectDozG verzió</string>
-    <string name="rom_name_details">Műveleti eszközök</string>
     <string name="unica_fingerprint_gestures_summary">Húzzon lefelé az ujjlenyomat-érzékelőn az értesítések és a Gyorsbeállítások megnyitásához.</string>
     <string name="unica_fingerprint_gestures_title">Ujjlenyomat-érzékelő kézmozdulatai</string>
     <string name="unica_motion_smoothness_48_summary">Olvasáshoz és statikus tartalom megtekintéséhez. Kevesebb akkumulátort használ.</string>

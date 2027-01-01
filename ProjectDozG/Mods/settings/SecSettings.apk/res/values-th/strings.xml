@@ -91,7 +91,6 @@
     <string name="rom_date_details">ไม่พร้อมใช้งาน</string>
     <string name="rom_developer">นักพัฒนา</string>
     <string name="rom_name">เวอร์ชัน ProjectDozG</string>
-    <string name="rom_name_details">เครื่องมือการดำเนินการ</string>
     <string name="unica_fingerprint_gestures_summary">ปัดลงบนเซ็นเซอร์ลายนิ้วมือเพื่อเปิดการแจ้งเตือนและการตั้งค่าด่วน</string>
     <string name="unica_fingerprint_gestures_title">ท่าทางเซ็นเซอร์ลายนิ้วมือ</string>
     <string name="unica_motion_smoothness_48_summary">สำหรับการอ่านและดูเนื้อหาคงที่ ใช้แบตเตอรี่น้อยลง</string>

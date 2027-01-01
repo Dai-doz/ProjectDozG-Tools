@@ -91,7 +91,6 @@
     <string name="rom_date_details">उपलब्ध नहीं</string>
     <string name="rom_developer">डेवलपर</string>
     <string name="rom_name">ProjectDozG संस्करण</string>
-    <string name="rom_name_details">कार्रवाई टूल्स</string>
     <string name="unica_fingerprint_gestures_summary">सूचनाएं और त्वरित सेटिंग खोलने के लिए फ़िंगरप्रिंट सेंसर पर नीचे स्वाइप करें।</string>
     <string name="unica_fingerprint_gestures_title">फ़िंगरप्रिंट सेंसर इशारे</string>
     <string name="unica_motion_smoothness_48_summary">पढ़ने और स्थिर सामग्री देखने के लिए। कम बैटरी लेता है।</string>

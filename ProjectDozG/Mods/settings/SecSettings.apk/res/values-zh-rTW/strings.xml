@@ -91,7 +91,6 @@
     <string name="rom_date_details">無法使用</string>
     <string name="rom_developer">開發者</string>
     <string name="rom_name">ProjectDozG 版本</string>
-    <string name="rom_name_details">操作工具</string>
     <string name="unica_fingerprint_gestures_summary">在指紋感應器上向下滑動以開啟通知與快速設定。</string>
     <string name="unica_fingerprint_gestures_title">指紋感應器手勢</string>
     <string name="unica_motion_smoothness_48_summary">用於閱讀和檢視靜態內容。更省電。</string>

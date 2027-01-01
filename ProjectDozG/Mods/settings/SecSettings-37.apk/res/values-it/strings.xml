@@ -91,7 +91,6 @@
     <string name="rom_date_details">Non disponibile</string>
     <string name="rom_developer">Sviluppatore</string>
     <string name="rom_name">Versione ProjectDozG</string>
-    <string name="rom_name_details">Strumenti di azione</string>
     <string name="unica_fingerprint_gestures_summary">Scorri verso il basso sul sensore di impronte digitali per aprire le notifiche e le Impostazioni rapide.</string>
     <string name="unica_fingerprint_gestures_title">Gesti del sensore di impronte digitali</string>
     <string name="unica_motion_smoothness_48_summary">Per leggere e visualizzare contenuti statici. Consuma meno batteria.</string>

@@ -91,7 +91,6 @@
     <string name="rom_date_details">Недоступно</string>
     <string name="rom_developer">Програмер</string>
     <string name="rom_name">ProjectDozG верзија</string>
-    <string name="rom_name_details">Алати за акцију</string>
     <string name="unica_fingerprint_gestures_summary">Превуците надоле по сензору за отисак прста да отворите обавештења и брзе поставке.</string>
     <string name="unica_fingerprint_gestures_title">Гестови сензора за отисак прста</string>
     <string name="unica_motion_smoothness_48_summary">За читање и преглед статичког садржаја. Троши мање батерије.</string>

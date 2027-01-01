@@ -91,7 +91,6 @@
     <string name="rom_date_details">Indisponível</string>
     <string name="rom_developer">Programador</string>
     <string name="rom_name">Versão do ProjectDozG</string>
-    <string name="rom_name_details">Ferramentas de ação</string>
     <string name="unica_fingerprint_gestures_summary">Deslize para baixo no sensor de impressões digitais para abrir as notificações e as Definições rápidas.</string>
     <string name="unica_fingerprint_gestures_title">Gestos do sensor de impressões digitais</string>
     <string name="unica_motion_smoothness_48_summary">Para ler e visualizar conteúdo estático. Gasta menos bateria.</string>

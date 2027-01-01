@@ -91,7 +91,6 @@
     <string name="rom_date_details">Tidak tersedia</string>
     <string name="rom_developer">Pengembang</string>
     <string name="rom_name">Versi ProjectDozG</string>
-    <string name="rom_name_details">Alat tindakan</string>
     <string name="unica_fingerprint_gestures_summary">Geser ke bawah pada sensor sidik jari untuk membuka notifikasi dan Setelan cepat.</string>
     <string name="unica_fingerprint_gestures_title">Gestur sensor sidik jari</string>
     <string name="unica_motion_smoothness_48_summary">Untuk membaca dan melihat konten statis. Menghemat baterai.</string>

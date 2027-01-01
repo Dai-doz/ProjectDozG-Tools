@@ -91,7 +91,6 @@
     <string name="rom_date_details">I padisponueshëm</string>
     <string name="rom_developer">Zhvillues</string>
     <string name="rom_name">Versioni ProjectDozG</string>
-    <string name="rom_name_details">Mjete veprimi</string>
     <string name="unica_fingerprint_gestures_summary">Rrëshqitni poshtë në sensorin e gjurmëve të gishtave për të hapur njoftimet dhe Cilësimet e shpejta.</string>
     <string name="unica_fingerprint_gestures_title">Gjeste të sensorit të gjurmëve të gishtave</string>
     <string name="unica_motion_smoothness_48_summary">Për lexim dhe shikim të përmbajtjes statike. Harxhon më pak bateri.</string>
