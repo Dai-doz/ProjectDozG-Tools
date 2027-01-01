@@ -112,9 +112,11 @@ fi
 [ -n "$OTA_CODENAME" ] || OTA_CODENAME="$(GET_PROP "product" "ro.product.device")"
 
 # Where UpdateChecker looks for ROM updates. The manifest lives in the
-# built-in platform OTA JSON. Override with ROM_OTA_MANIFEST_URL; an empty
-# value disables update checks.
-ROM_OTA_MANIFEST_URL="${ROM_OTA_MANIFEST_URL-https://raw.githubusercontent.com/${GITHUB_REPOSITORY:-Dai-doz/ProjectDozG-Tools}/ota/platform/${OTA_CODENAME}/ota/${OTA_CODENAME}.json}"
+# built-in platform OTA JSON for the build's channel. Override with
+# ROM_OTA_MANIFEST_URL; an empty value disables update checks.
+OTA_CHANNEL="unofficial"
+$ROM_IS_OFFICIAL && OTA_CHANNEL="official"
+ROM_OTA_MANIFEST_URL="${ROM_OTA_MANIFEST_URL-https://raw.githubusercontent.com/${GITHUB_REPOSITORY:-Dai-doz/ProjectDozG-Tools}/ota/${OTA_CHANNEL}/platform/${OTA_CODENAME}/ota/${OTA_CODENAME}.json}"
 LOG "- Update manifest: ${ROM_OTA_MANIFEST_URL:-(disabled)}"
 SET_PROP "system" "ro.unica.device" "$OTA_CODENAME"
 SET_PROP "system" "ro.unica.ota.manifest" "$ROM_OTA_MANIFEST_URL"
@@ -123,4 +125,4 @@ for OTA_PROP in ro.unica.device ro.unica.timestamp ro.unica.ota.manifest; do
         echo "${OTA_PROP} u:object_r:build_prop:s0 exact string" >> "$WORK_DIR/system/system/etc/selinux/plat_property_contexts"
     fi
 done
-unset OTA_PROP
+unset OTA_CHANNEL OTA_PROP

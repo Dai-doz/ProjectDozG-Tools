@@ -10,6 +10,11 @@ set -e
 TAG_NAME="${TARGET_DEVICE}-${STOCK_DEVICE}-$(date +%s)"
 RELEASE_NAME="${TARGET_DEVICE} Port For ${STOCK_DEVICE}"
 
+OTA_CHANNEL="unofficial"
+case "$(printf '%s' "${ROM_IS_OFFICIAL:-false}" | tr '[:upper:]' '[:lower:]')" in
+  true|1|yes|on) OTA_CHANNEL="official" ;;
+esac
+
 echo "Uploading to GoFile..."
 GOFILE_LINK=$(bash upload.sh "$ZIP_PATH")
 echo "🌎 File uploaded here: $GOFILE_LINK"
@@ -91,20 +96,25 @@ upload_release_asset() {
 # are never deleted.
 cleanup_old_releases() {
   local keep="${KEEP_RELEASES:-2}" api="https://api.github.com/repos/${GITHUB_REPOSITORY}"
-  local device="${OTA_DEVICE:-$STOCK_DEVICE}" branch response code used="" list id tag
+  local device="${OTA_DEVICE:-$STOCK_DEVICE}" branch path response code used="" list id tag
   [ "$keep" -gt 0 ] || return 0
 
   for branch in main ota; do
-    response=$(curl -sS -w '\n%{http_code}' \
-      -H "Authorization: token $GIT_TOKEN" \
-      -H "Accept: application/vnd.github.raw+json" \
-      "${api}/contents/platform/${device}/ota/${device}.json?ref=${branch}") || return 1
-    code="${response##*$'\n'}"
-    case "$code" in
-      200) used+=" $(printf '%s' "$response" | grep -o 'releases/download/[^/"]*' | cut -d/ -f3 | sort -u | tr '\n' ' ')" ;;
-      404) ;;
-      *) return 1 ;;
-    esac
+    for path in \
+      "official/platform/${device}/ota/${device}.json" \
+      "unofficial/platform/${device}/ota/${device}.json" \
+      "platform/${device}/ota/${device}.json"; do
+      response=$(curl -sS -w '\n%{http_code}' \
+        -H "Authorization: token $GIT_TOKEN" \
+        -H "Accept: application/vnd.github.raw+json" \
+        "${api}/contents/${path}?ref=${branch}") || return 1
+      code="${response##*$'\n'}"
+      case "$code" in
+        200) used+=" $(printf '%s' "$response" | grep -o 'releases/download/[^/"]*' | cut -d/ -f3 | sort -u | tr '\n' ' ')" ;;
+        404) ;;
+        *) return 1 ;;
+      esac
+    done
   done
 
   list=$(curl -fsS -H "Authorization: token $GIT_TOKEN" "${api}/releases?per_page=100") || return 1
@@ -119,6 +129,67 @@ cleanup_old_releases() {
     curl -fsS -X DELETE -H "Authorization: token $GIT_TOKEN" "${api}/releases/${id}" || return 1
     curl -fsS -X DELETE -H "Authorization: token $GIT_TOKEN" "${api}/git/refs/tags/${tag}" || return 1
   done <<< "$list"
+}
+
+update_ota_manifest() {
+  local path="$1" content_url http_code current_sha attempt
+  echo "Updating OTA manifest ${path}..."
+  content_url="https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/${path}"
+  for attempt in 1 2 3 4 5; do
+    http_code=$(curl -sS -o "$OTA_DIR/contents.json" -w '%{http_code}' \
+      -H "Authorization: token $GIT_TOKEN" \
+      "${content_url}?ref=ota")
+    current_sha=""
+    if [ "$http_code" = "200" ]; then
+      current_sha="$(jq -r '.sha // empty' "$OTA_DIR/contents.json")"
+    elif [ "$http_code" != "404" ]; then
+      echo "Failed to read ${path} (HTTP ${http_code})" >&2
+      cat "$OTA_DIR/contents.json" >&2
+      return 1
+    fi
+
+    OTA_MANIFEST_PATH="$OTA_MANIFEST_PATH" \
+    OTA_SHA="$current_sha" \
+    OTA_MESSAGE="ota: update ${OTA_DEVICE} manifest for ${BUILD_VERSION:-$TAG_NAME}" \
+    python3 - "$OTA_DIR/update.json" <<'PY'
+import base64
+import json
+import os
+import sys
+
+with open(os.environ["OTA_MANIFEST_PATH"], "rb") as f:
+    content = base64.b64encode(f.read()).decode("ascii")
+payload = {
+    "message": os.environ["OTA_MESSAGE"],
+    "content": content,
+    "branch": "ota",
+}
+sha = os.environ.get("OTA_SHA", "")
+if sha:
+    payload["sha"] = sha
+with open(sys.argv[1], "w", encoding="utf-8") as f:
+    json.dump(payload, f)
+PY
+
+    http_code=$(curl -sS -o "$OTA_DIR/update-response.json" -w '%{http_code}' -X PUT \
+      "$content_url" \
+      -H "Authorization: token $GIT_TOKEN" \
+      -H "Content-Type: application/json" \
+      --data-binary @"$OTA_DIR/update.json")
+    # 409 means another build committed to ota first. Read again and retry.
+    if [ "$http_code" = "409" ] && [ "$attempt" -lt 5 ]; then
+      echo "ota changed, retrying manifest update (${attempt}/5)..."
+      sleep $((attempt * 3))
+      continue
+    fi
+    if [ "$http_code" != "200" ] && [ "$http_code" != "201" ]; then
+      echo "Failed to update ${path} (HTTP ${http_code})" >&2
+      cat "$OTA_DIR/update-response.json" >&2
+      return 1
+    fi
+    echo "Updated ${path}."
+    return 0
+  done
 }
 
 cleanup() {
@@ -158,9 +229,9 @@ if [ -n "$RELEASE_ID" ]; then
   if [ "$ENABLE_OTA" = "True" ] || [ "$ENABLE_OTA" = "true" ]; then
     if [ -z "${OTA_MANIFEST_URL:-}" ]; then
       echo "OTA manifest URL is empty; skipping OTA upload."
-    elif [ -n "${OTA_DEVICE:-}" ] && [ "$OTA_MANIFEST_URL" = "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/ota/platform/${OTA_DEVICE}/ota/${OTA_DEVICE}.json" ]; then
+    elif [ -n "${OTA_DEVICE:-}" ] && [ "$OTA_MANIFEST_URL" = "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/ota/${OTA_CHANNEL}/platform/${OTA_DEVICE}/ota/${OTA_DEVICE}.json" ]; then
       [ -n "$OTA_TIMESTAMP" ] || { echo "OTA_TIMESTAMP is empty" >&2; exit 1; }
-      OTA_PLATFORM_PATH="platform/${OTA_DEVICE}/ota/${OTA_DEVICE}.json"
+      OTA_PLATFORM_PATH="${OTA_CHANNEL}/platform/${OTA_DEVICE}/ota/${OTA_DEVICE}.json"
 
       OTA_SAFE_DEVICE="$(printf '%s' "$OTA_DEVICE" | tr -c 'A-Za-z0-9._-' '_')"
       OTA_SAFE_VERSION="$(printf '%s' "${BUILD_VERSION:-build}" | tr -c 'A-Za-z0-9._-' '_')"
@@ -390,63 +461,11 @@ PY
         || { echo "Failed to create ota branch" >&2; exit 1; }
     fi
 
-    echo "Updating OTA manifest ${OTA_PLATFORM_PATH}..."
-    OTA_CONTENT_URL="https://api.github.com/repos/${GITHUB_REPOSITORY}/contents/${OTA_PLATFORM_PATH}"
-    for ATTEMPT in 1 2 3 4 5; do
-    HTTP_CODE=$(curl -sS -o "$OTA_DIR/contents.json" -w '%{http_code}' \
-      -H "Authorization: token $GIT_TOKEN" \
-      "${OTA_CONTENT_URL}?ref=ota")
-    CURRENT_SHA=""
-    if [ "$HTTP_CODE" = "200" ]; then
-      CURRENT_SHA="$(jq -r '.sha // empty' "$OTA_DIR/contents.json")"
-    elif [ "$HTTP_CODE" != "404" ]; then
-      echo "Failed to read ${OTA_PLATFORM_PATH} (HTTP ${HTTP_CODE})" >&2
-      cat "$OTA_DIR/contents.json" >&2
-      exit 1
+    update_ota_manifest "$OTA_PLATFORM_PATH" || exit 1
+    # Keep the old flat path updated for builds made before the channel split.
+    if [ "$OTA_CHANNEL" = "official" ]; then
+      update_ota_manifest "platform/${OTA_DEVICE}/ota/${OTA_DEVICE}.json" || exit 1
     fi
-
-    OTA_MANIFEST_PATH="$OTA_MANIFEST_PATH" \
-    OTA_SHA="$CURRENT_SHA" \
-    OTA_MESSAGE="ota: update ${OTA_DEVICE} manifest for ${BUILD_VERSION:-$TAG_NAME}" \
-    python3 - "$OTA_DIR/update.json" <<'PY'
-import base64
-import json
-import os
-import sys
-
-with open(os.environ["OTA_MANIFEST_PATH"], "rb") as f:
-    content = base64.b64encode(f.read()).decode("ascii")
-payload = {
-    "message": os.environ["OTA_MESSAGE"],
-    "content": content,
-    "branch": "ota",
-}
-sha = os.environ.get("OTA_SHA", "")
-if sha:
-    payload["sha"] = sha
-with open(sys.argv[1], "w", encoding="utf-8") as f:
-    json.dump(payload, f)
-PY
-
-    HTTP_CODE=$(curl -sS -o "$OTA_DIR/update-response.json" -w '%{http_code}' -X PUT \
-      "$OTA_CONTENT_URL" \
-      -H "Authorization: token $GIT_TOKEN" \
-      -H "Content-Type: application/json" \
-      --data-binary @"$OTA_DIR/update.json")
-    # 409 means another build committed to ota first. Read again and retry.
-    if [ "$HTTP_CODE" = "409" ] && [ "$ATTEMPT" -lt 5 ]; then
-      echo "ota changed, retrying manifest update (${ATTEMPT}/5)..."
-      sleep $((ATTEMPT * 3))
-      continue
-    fi
-    if [ "$HTTP_CODE" != "200" ] && [ "$HTTP_CODE" != "201" ]; then
-      echo "Failed to update ${OTA_PLATFORM_PATH} (HTTP ${HTTP_CODE})" >&2
-      cat "$OTA_DIR/update-response.json" >&2
-      exit 1
-    fi
-      break
-    done
-    echo "Updated ${OTA_PLATFORM_PATH}."
   fi
 
   cleanup_old_releases || echo "Warning: could not remove old releases." >&2
