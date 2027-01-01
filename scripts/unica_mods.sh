@@ -207,7 +207,7 @@ APPLY_UNICA_MODS() {
 
         export BETA="${BETA:-false}"
         export DEBUG="${DEBUG:-false}"
-        export ROM_IS_OFFICIAL="${ROM_IS_OFFICIAL:-false}"
+        export ROM_IS_OFFICIAL="$(_UNICA_FEATURE_BOOL "${ROM_IS_OFFICIAL:-false}")"
         # ProjectDozG/configs/version.sh only fills in ROM_VERSION when it
         # isn't already exported, so a caller-provided ROM_VERSION still wins.
         source "${QT_DIR}/ProjectDozG/configs/version.sh"
