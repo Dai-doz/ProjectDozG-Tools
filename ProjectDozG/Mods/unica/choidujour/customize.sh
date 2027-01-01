@@ -32,6 +32,21 @@ SMALI_PATCH "system" "system/priv-app/SecSettings/SecSettings.apk" \
 while IFS= read -r f; do
     f="${f//$MODPATH\/SecSettings.apk\//}"
 
+    # Files under res/xml (other than res/values) whose first line is a sed
+    # address (/pattern/a or /pattern/i) are snippets meant to be merged into
+    # an existing file of the same name in the donor APK, not dropped in as
+    # a new resource. If the donor doesn't have a file by that name (a
+    # different One UI version renamed it, say), cp -a'ing the snippet
+    # verbatim would leave literal sed syntax as the resource's content,
+    # which aapt2 then fails to compile with a generic, hard-to-trace error.
+    # Fail loudly here instead.
+    if [[ "$f" == *".xml" ]] && [[ "$f" != *"res/values"* ]] && \
+            [ ! -f "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/$f" ] && \
+            [[ "$(head -n 1 "$MODPATH/SecSettings.apk/$f")" =~ ^/[^/]+/[ai]$ ]]; then
+        LOG "! \"$f\" is a merge snippet but the donor SecSettings.apk has no file by that name; refusing to add it as a new resource"
+        return 1
+    fi
+
     if [ ! -f "$APKTOOL_DIR/system/priv-app/SecSettings/SecSettings.apk/$f" ] || \
             [[ "$f" != *".xml" ]]; then
         LOG "- Adding \"$f\" to /system/system/priv-app/SecSettings.apk"

@@ -15,4 +15,13 @@ BUILD_CODENAME="New Year's Eve"
 if [ -z "$ROM_VERSION" ]; then
     ROM_VERSION="${VERSION_MAJOR}.${VERSION_MINOR}.${VERSION_PATCH}"
     [ -n "$BUILD_CODENAME" ] && ROM_VERSION+=" ${BUILD_CODENAME}"
+
+    # Append the donor firmware's device/CSC, e.g. "(A356E/XXV)", when both
+    # are known and the CSC field actually looks like a CSC code rather than
+    # a direct download link.
+    _VERSION_DEVICE="${TARGET_DEVICE#SM-}"
+    if [ -n "$_VERSION_DEVICE" ] && [[ "$TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK" =~ ^[A-Za-z0-9]{3}$ ]]; then
+        ROM_VERSION+=" (${_VERSION_DEVICE}/${TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK})"
+    fi
+    unset _VERSION_DEVICE
 fi
