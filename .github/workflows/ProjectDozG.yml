@@ -16,9 +16,8 @@ on:
         default: "a12s"
 
       TARGET_DEVICE:
-        description: "Base firmware model (same chipset type as your phone: MediaTek or Exynos)"
-        required: true
-        default: "SM-A176B"
+        description: "Base firmware model (empty = from ProjectDozG/configs/<chipset>.sh)"
+        required: false
 
       TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK:
         description: "Base firmware region (CSC, e.g. XXV) or direct download link"
@@ -38,22 +37,13 @@ on:
           - normal
           - deep
           - max
-        default: "max"
+        default: "none"
 
       UNICA_MODS:
         description: "Extra - UN1CA mods: none, all, or names"
         required: false
         type: string
-        default: "none"
-
-      PATCH_SIDE_FINGERPRINT:
-        description: "Remove in-display fp for side mounted devices (OneUI 9 only)"
-        required: true
-        type: choice
-        options:
-          - "True"
-          - "False"
-        default: "False"
+        default: "all"
 
       ENABLE_OTA:
         description: "Add the OTA Updater and publish an update for it (maintainer only)"
@@ -62,7 +52,7 @@ on:
         options:
           - "True"
           - "False"
-        default: "False"
+        default: "True"
 
   workflow_call:
     inputs:
@@ -84,9 +74,6 @@ on:
       UNICA_MODS:
         type: string
         required: false
-      PATCH_SIDE_FINGERPRINT:
-        type: string
-        required: false
       ENABLE_OTA:
         type: string
         required: false
@@ -105,12 +92,33 @@ jobs:
 
       - name: Set variables
         run: |
-          echo "STOCK_DEVICE=${{ inputs.STOCK_DEVICE }}" | tee -a "$GITHUB_ENV"
-          echo "TARGET_DEVICE=${{ inputs.TARGET_DEVICE }}" | tee -a "$GITHUB_ENV"
+          STOCK_DEVICE="${{ inputs.STOCK_DEVICE }}"
+          TARGET_DEVICE="${{ inputs.TARGET_DEVICE }}"
+          if [ -z "$TARGET_DEVICE" ] && [ -n "$STOCK_DEVICE" ] && [ "$STOCK_DEVICE" != "None" ]; then
+              CHIPSET="$(sed -n 's/^STOCK_DEVICE_CHIPSET=//p' "platform/${STOCK_DEVICE}/config" 2>/dev/null | tr -d '\r"' || true)"
+              if [ -z "$CHIPSET" ]; then
+                  echo "::error::Unable to determine chipset for ${STOCK_DEVICE}"
+                  exit 1
+              fi
+              CONFIG="ProjectDozG/configs/${CHIPSET}.sh"
+              if [ ! -f "$CONFIG" ]; then
+                  echo "::error::Missing config: ${CONFIG}"
+                  exit 1
+              fi
+              source "$CONFIG"
+              TARGET_DEVICE="$SOURCE_FIRMWARE"
+          fi
+          if [ -z "$TARGET_DEVICE" ]; then
+              echo "::error::TARGET_DEVICE is empty and STOCK_DEVICE is set to None"
+              exit 1
+          fi
+
+          echo "STOCK_DEVICE=$STOCK_DEVICE" | tee -a "$GITHUB_ENV"
+          echo "TARGET_DEVICE=$TARGET_DEVICE" | tee -a "$GITHUB_ENV"
           echo "TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK=${{ inputs.TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK }}" | tee -a "$GITHUB_ENV"
           echo "TARGET_FW_VERSION=${{ inputs.TARGET_FW_VERSION }}" | tee -a "$GITHUB_ENV"
 
-          echo "FIRM_DIR=$(pwd)/FW/${{ inputs.TARGET_DEVICE }}" | tee -a "$GITHUB_ENV"
+          echo "FIRM_DIR=$(pwd)/FW/$TARGET_DEVICE" | tee -a "$GITHUB_ENV"
           echo "OUT_DIR=$(pwd)/OUT" | tee -a "$GITHUB_ENV"
           echo "WORK_DIR=$(pwd)/WORK" | tee -a "$GITHUB_ENV"
           echo "DEVICES_DIR=$(pwd)/platform" | tee -a "$GITHUB_ENV"
@@ -119,7 +127,6 @@ jobs:
           echo "DEBLOAT_LEVEL=${{ inputs.DEBLOAT_LEVEL }}" | tee -a "$GITHUB_ENV"
           echo "USE_UI_8_TETHERING_APEX=${{ inputs.USE_UI_8_TETHERING_APEX }}" | tee -a "$GITHUB_ENV"
           echo "UNICA_MODS=${{ inputs.UNICA_MODS }}" | tee -a "$GITHUB_ENV"
-          echo "PATCH_SIDE_FINGERPRINT=${{ inputs.PATCH_SIDE_FINGERPRINT }}" | tee -a "$GITHUB_ENV"
           echo "ENABLE_OTA=${{ inputs.ENABLE_OTA }}" | tee -a "$GITHUB_ENV"
           # Publishing OTA only makes sense for an official, maintainer-signed
           # build, so the two are tied together rather than exposed as a
@@ -166,7 +173,7 @@ jobs:
           pip install --break-system-packages -r GoFileDownloader/requirements.txt
           mkdir -p "$FIRM_DIR" "$OUT_DIR" "$WORK_DIR"
 
-      - name: Download firmware ▶️ ${{ inputs.TARGET_DEVICE }} - ${{ inputs.TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK }}
+      - name: Download firmware ▶️ ${{ env.TARGET_DEVICE }} - ${{ inputs.TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK }}
         run: |
           source "$(pwd)/scripts/ProjectDozG.sh"
           DOWNLOAD_FIRMWARE "$TARGET_DEVICE" "$TARGET_DEVICE_CSC_OR_DOWNLOAD_LINK" "$FIRM_DIR" "$TARGET_FW_VERSION"
@@ -304,13 +311,10 @@ jobs:
               echo "All done, patch complete"
           fi
 
-      - name: Side fingerprint sensor mapping (no display FOD) - ${{ inputs.PATCH_SIDE_FINGERPRINT }}
+      - name: Side fingerprint sensor mapping (no display FOD)
         run: |
           source "$(pwd)/scripts/ProjectDozG.sh"
-
-          if [ "$PATCH_SIDE_FINGERPRINT" = "True" ]; then
-              PATCH_SIDE_FINGERPRINT "$FIRM_DIR"
-          fi
+          PATCH_SIDE_FINGERPRINT "$FIRM_DIR"
 
       - name: Patch bluetooth library
         run: |

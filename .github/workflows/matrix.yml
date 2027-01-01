@@ -9,9 +9,8 @@ on:
         default: "a12s,a22"
 
       MSSI_TARGET_DEVICE:
-        description: "MediaTek phones: base firmware model"
-        required: true
-        default: "SM-A346E"
+        description: "MediaTek phones: base firmware model (empty = from ProjectDozG/configs/mssi.sh)"
+        required: false
 
       MSSI_CSC_OR_LINK:
         description: "MediaTek phones: base region (CSC) or download link"
@@ -23,9 +22,8 @@ on:
         required: false
 
       ESSI_TARGET_DEVICE:
-        description: "Exynos phones: base firmware model"
-        required: true
-        default: "SM-A356E"
+        description: "Exynos phones: base firmware model (empty = from ProjectDozG/configs/essi.sh)"
+        required: false
 
       ESSI_CSC_OR_LINK:
         description: "Exynos phones: base region (CSC) or download link"
@@ -45,22 +43,13 @@ on:
           - normal
           - deep
           - max
-        default: "max"
+        default: "none"
 
       UNICA_MODS:
         description: "Extra - UN1CA mods: none, all, or names"
         required: false
         type: string
-        default: "none"
-
-      PATCH_SIDE_FINGERPRINT:
-        description: "Remove in-display fp for side mounted devices (OneUI 9 only)"
-        required: true
-        type: choice
-        options:
-          - "True"
-          - "False"
-        default: "False"
+        default: "all"
 
       ENABLE_OTA:
         description: "Add the OTA Updater and publish an update for it (maintainer only)"
@@ -69,7 +58,7 @@ on:
         options:
           - "True"
           - "False"
-        default: "False"
+        default: "True"
 
 jobs:
   devices:
@@ -80,7 +69,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: platform
+          sparse-checkout: |
+            platform
+            ProjectDozG/configs
       - id: pick
         env:
           DEVICES: ${{ inputs.STOCK_DEVICES }}
@@ -99,6 +90,11 @@ jobs:
               essi) TARGET="$ESSI_TARGET"; CSC="$ESSI_CSC"; FW="$ESSI_FW" ;;
               *) echo "::error::Unknown device or no chipset in its config: ${STOCK}"; exit 1 ;;
             esac
+            if [ -z "$TARGET" ]; then
+              source "ProjectDozG/configs/${CHIPSET}.sh"
+              TARGET="$SOURCE_FIRMWARE"
+            fi
+            [ -n "$TARGET" ] || { echo "::error::No base firmware configured for ${CHIPSET}"; exit 1; }
             echo "${STOCK} (${CHIPSET}) uses base ${TARGET}"
             LIST="$(jq -c --arg stock "$STOCK" --arg target "$TARGET" --arg csc "$CSC" --arg fw "$FW" \
               '. + [{stock: $stock, target: $target, csc: $csc, fw: $fw}]' <<< "$LIST")"
@@ -121,6 +117,5 @@ jobs:
       TARGET_FW_VERSION: ${{ matrix.fw }}
       DEBLOAT_LEVEL: ${{ inputs.DEBLOAT_LEVEL }}
       UNICA_MODS: ${{ inputs.UNICA_MODS }}
-      PATCH_SIDE_FINGERPRINT: ${{ inputs.PATCH_SIDE_FINGERPRINT }}
       ENABLE_OTA: ${{ inputs.ENABLE_OTA }}
     secrets: inherit
