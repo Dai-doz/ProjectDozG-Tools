@@ -1,6 +1,7 @@
 SKIPUNZIP=1
 
-SET_PROP "system" "ro.artisanrom.version" "$ROM_VERSION"
+# ro.projectdozg.version is now set unconditionally for every build in
+# APPLY_UNICA_MODS (scripts/unica_mods.sh), not just when this mod is picked.
 SET_PROP "system" "ro.artisanrom.target" "$TARGET_CODENAME"
 SET_PROP "system" "ro.artisanrom.official" "$ROM_IS_OFFICIAL"
 

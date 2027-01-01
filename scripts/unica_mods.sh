@@ -208,7 +208,13 @@ APPLY_UNICA_MODS() {
         export BETA="${BETA:-false}"
         export DEBUG="${DEBUG:-false}"
         export ROM_IS_OFFICIAL="${ROM_IS_OFFICIAL:-false}"
+        # ProjectDozG/configs/version.sh only fills in ROM_VERSION when it
+        # isn't already exported, so a caller-provided ROM_VERSION still wins.
+        source "${QT_DIR}/ProjectDozG/configs/version.sh"
         export ROM_VERSION="${ROM_VERSION:-ProjectDozG}"
+        # Shown on the About phone page; set unconditionally so it doesn't
+        # depend on which (if any) OTA-app mod was picked.
+        SET_PROP "system" "ro.projectdozg.version" "$ROM_VERSION"
 
         local TARGET_MODEL="${TARGET_DEVICE:-$TARGET_CODENAME}"
         [ -n "$TARGET_MODEL" ] || TARGET_MODEL="$(GET_PROP "product" "ro.product.model")"

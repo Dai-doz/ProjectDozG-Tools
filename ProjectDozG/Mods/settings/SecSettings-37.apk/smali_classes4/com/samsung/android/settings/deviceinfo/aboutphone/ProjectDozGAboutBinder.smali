@@ -45,7 +45,7 @@
 
     move-result-object v2
 
-    const-string v3, "ro.artisanrom.version"
+    const-string v3, "ro.projectdozg.version"
 
     invoke-static {v3}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
 
