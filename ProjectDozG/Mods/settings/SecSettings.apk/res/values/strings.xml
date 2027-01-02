@@ -62,6 +62,8 @@
     <string name="unica_nereonxui_aod_fullscreen_summary">Stretch your wallpaper across the whole Always On Display instead of the usual clock-only layout. A restart is required to apply changes.</string>
     <string name="unica_native_blur_title">Enable live blur effect</string>
     <string name="unica_notification_history_title">Notification history</string>
+    <string name="unica_mute_screenshot_sound_title">Mute screenshot sound</string>
+    <string name="unica_mute_screenshot_sound_summary">Do not play the sound when taking a screenshot</string>
     <string name="unica_pif_custom_title">Import custom PIF props from file</string>
     <string name="unica_pif_settings_title">Play Integrity Fix settings</string>
     <string name="unica_pif_summary">Spoof your device to pass Google Play attestation.</string>
@@ -84,6 +86,8 @@
     <string name="unica_settings_title">ProjectDozG Settings</string>
     <string name="unica_ss_detection_title">Disable screen capture detection</string>
     <string name="unica_spoof_settings_title">Spoof settings</string>
+    <string name="unica_suppress_low_battery_warning_title">Suppress low battery warning</string>
+    <string name="unica_suppress_low_battery_warning_summary">Hide the low battery notification and alert sound</string>
     <string name="unica_testing_settings_title">Testing settings</string>
     <string name="unica_ui_settings_title">UI settings</string>
     <string name="unica_vulkan_summary">This is unstable and might cause issues!</string>

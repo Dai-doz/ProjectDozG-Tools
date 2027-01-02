@@ -8,6 +8,7 @@ from smali_patcher import SmaliFile, copy_overlay_tree, find_smali
 
 STYLE = "Lcom/android/systemui/projectdozg/ProjectDozGStatusBarStyle;"
 BATTERY = "Lcom/android/systemui/projectdozg/ProjectDozGPixelBattery;"
+TWEAKS = "Lcom/android/systemui/projectdozg/ProjectDozGSystemTweaks;"
 
 MARQUEE_LAYOUTS = (
     "res/layout/keyguard_status_bar.xml",
@@ -332,11 +333,73 @@ def patch_status_bar_battery(ui_dir: pathlib.Path) -> None:
             compose.write()
 
 
+def patch_screenshot_sound(ui_dir: pathlib.Path) -> None:
+    path = find_smali(
+        ui_dir,
+        "com/android/systemui/screenshot/sep/ScreenshotCaptureSound.smali",
+        required=False,
+    )
+    if path is None:
+        return
+    sound = SmaliFile(path)
+    _insert_after(
+        sound,
+        "play(Z)V",
+        "    .locals 11",
+        f"""    iget-object v0, p0, Lcom/android/systemui/screenshot/sep/ScreenshotCaptureSound;->mContext:Landroid/content/Context;
+
+    invoke-static {{v0}}, {TWEAKS}->isScreenshotSoundMuted(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :projectdozg_screenshot_sound
+
+    return-void
+
+    :projectdozg_screenshot_sound""",
+        "->isScreenshotSoundMuted(",
+    )
+    sound.write()
+
+
+def patch_low_battery_warning(ui_dir: pathlib.Path) -> None:
+    path = find_smali(
+        ui_dir,
+        "com/android/systemui/power/feature/lowbattery/LowBatteryWarningUI.smali",
+        required=False,
+    )
+    if path is None:
+        return
+    warning = SmaliFile(path)
+    _insert_after(
+        warning,
+        "showLowBatteryWarning(ZLcom/android/systemui/power/feature/lowbattery/LowBatteryWarningRenderModel;)V",
+        "    .locals 3",
+        f"""    iget-object v0, p0, Lcom/android/systemui/power/feature/lowbattery/LowBatteryWarningUI;->context:Landroid/content/Context;
+
+    invoke-static {{v0}}, {TWEAKS}->isLowBatteryWarningSuppressed(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :projectdozg_low_battery_show
+
+    invoke-virtual {{p0}}, Lcom/android/systemui/power/feature/lowbattery/LowBatteryWarningUI;->dismissLowBatteryWarning()V
+
+    return-void
+
+    :projectdozg_low_battery_show""",
+        "->isLowBatteryWarningSuppressed(",
+    )
+    warning.write()
+
+
 def main() -> int:
     ui_dir = pathlib.Path(sys.argv[1])
     install_status_bar_overlay(ui_dir)
     patch_status_bar_style(ui_dir)
     patch_status_bar_battery(ui_dir)
+    patch_screenshot_sound(ui_dir)
+    patch_low_battery_warning(ui_dir)
     disable_marquee(ui_dir)
     adjust_multiwave_stepx(ui_dir)
     remove_sensor_confirm_dialog(ui_dir)
