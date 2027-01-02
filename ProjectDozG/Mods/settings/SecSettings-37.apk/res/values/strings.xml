@@ -33,6 +33,8 @@
     <string name="unica_extra_settings_title">Extra settings</string>
     <string name="unica_games_spoof_title">Unlock higher FPS in games</string>
     <string name="unica_gphotos_title">Unlimited storage on Google Photos</string>
+    <string name="unica_hide_carrier_text_title">Hide lock screen carrier text</string>
+    <string name="unica_hide_carrier_text_summary">Do not show the carrier name on the lock screen</string>
     <string name="unica_hide_dev_title">Hide developer status</string>
     <string name="unica_hiding_settings_title">Hiding settings</string>
     <string name="unica_keybox_clear_title">Delete keybox data</string>
@@ -62,8 +64,12 @@
     <string name="unica_nereonxui_aod_fullscreen_summary">Stretch your wallpaper across the whole Always On Display instead of the usual clock-only layout. A restart is required to apply changes.</string>
     <string name="unica_native_blur_title">Enable live blur effect</string>
     <string name="unica_notification_history_title">Notification history</string>
+    <string name="unica_disable_screenshot_animation_title">Disable screenshot animation</string>
+    <string name="unica_disable_screenshot_animation_summary">Skip the preview animation after taking a screenshot</string>
     <string name="unica_mute_screenshot_sound_title">Mute screenshot sound</string>
     <string name="unica_mute_screenshot_sound_summary">Do not play the sound when taking a screenshot</string>
+    <string name="unica_mute_screenshot_vibration_title">Mute screenshot vibration</string>
+    <string name="unica_mute_screenshot_vibration_summary">Do not vibrate when taking a screenshot in vibrate mode</string>
     <string name="unica_pif_custom_title">Import custom PIF props from file</string>
     <string name="unica_pif_settings_title">Play Integrity Fix settings</string>
     <string name="unica_pif_summary">Spoof your device to pass Google Play attestation.</string>

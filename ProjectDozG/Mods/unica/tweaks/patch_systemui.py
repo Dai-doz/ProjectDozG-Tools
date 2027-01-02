@@ -333,6 +333,91 @@ def patch_status_bar_battery(ui_dir: pathlib.Path) -> None:
             compose.write()
 
 
+def patch_screenshot_animation(ui_dir: pathlib.Path) -> None:
+    path = find_smali(
+        ui_dir,
+        "com/android/systemui/screenshot/sep/ScreenCaptureHelper.smali",
+        required=False,
+    )
+    if path is None:
+        return
+    helper = SmaliFile(path)
+    _insert_after(
+        helper,
+        "isShowScreenshotAnimation(Landroid/content/Context;)Z",
+        "    .locals 1",
+        f"""    invoke-static {{p1}}, {TWEAKS}->isScreenshotAnimationDisabled(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :projectdozg_screenshot_animation_show
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :projectdozg_screenshot_animation_show""",
+        "->isScreenshotAnimationDisabled(",
+    )
+    helper.write()
+
+
+def patch_screenshot_vibration(ui_dir: pathlib.Path) -> None:
+    path = find_smali(
+        ui_dir,
+        "com/android/systemui/screenshot/sep/ScreenshotFeedbackController.smali",
+        required=False,
+    )
+    if path is None:
+        return
+    feedback = SmaliFile(path)
+    _insert_after(
+        feedback,
+        "semPlayCameraSound()V",
+        "if-ne v3, v5, :cond_7",
+        f"""    iget-object v0, p0, Lcom/android/systemui/screenshot/sep/ScreenshotFeedbackController;->mContext:Landroid/content/Context;
+
+    invoke-static {{v0}}, {TWEAKS}->isScreenshotVibrationMuted(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :projectdozg_screenshot_vibrate
+
+    return-void
+
+    :projectdozg_screenshot_vibrate""",
+        "->isScreenshotVibrationMuted(",
+    )
+    feedback.write()
+
+
+def patch_carrier_text(ui_dir: pathlib.Path) -> None:
+    path = find_smali(ui_dir, "com/android/keyguard/CarrierText.smali", required=False)
+    if path is None:
+        return
+    carrier = SmaliFile(path)
+    _insert_after(
+        carrier,
+        "setText(Ljava/lang/CharSequence;Landroid/widget/TextView$BufferType;)V",
+        "    .locals 2",
+        f"""    invoke-virtual {{p0}}, Landroid/view/View;->getContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {{v0}}, {TWEAKS}->isCarrierTextHidden(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-eqz v0, :projectdozg_carrier_text_show
+
+    const-string p1, ""
+
+    :projectdozg_carrier_text_show""",
+        "->isCarrierTextHidden(",
+    )
+    carrier.write()
+
+
 def patch_screenshot_sound(ui_dir: pathlib.Path) -> None:
     path = find_smali(
         ui_dir,
@@ -399,6 +484,9 @@ def main() -> int:
     patch_status_bar_style(ui_dir)
     patch_status_bar_battery(ui_dir)
     patch_screenshot_sound(ui_dir)
+    patch_screenshot_animation(ui_dir)
+    patch_screenshot_vibration(ui_dir)
+    patch_carrier_text(ui_dir)
     patch_low_battery_warning(ui_dir)
     disable_marquee(ui_dir)
     adjust_multiwave_stepx(ui_dir)

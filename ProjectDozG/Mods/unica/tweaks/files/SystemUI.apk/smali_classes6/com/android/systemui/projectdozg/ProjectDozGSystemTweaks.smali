@@ -43,6 +43,18 @@
     .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 .end method
 
+.method public static isCarrierTextHidden(Landroid/content/Context;)Z
+    .locals 1
+
+    const-string v0, "projectdozg_hide_carrier_text"
+
+    invoke-static {p0, v0}, Lcom/android/systemui/projectdozg/ProjectDozGSystemTweaks;->isEnabled(Landroid/content/Context;Ljava/lang/String;)Z
+
+    move-result v0
+
+    return v0
+.end method
+
 .method public static isLowBatteryWarningSuppressed(Landroid/content/Context;)Z
     .locals 1
 
@@ -55,10 +67,34 @@
     return v0
 .end method
 
+.method public static isScreenshotAnimationDisabled(Landroid/content/Context;)Z
+    .locals 1
+
+    const-string v0, "projectdozg_disable_screenshot_animation"
+
+    invoke-static {p0, v0}, Lcom/android/systemui/projectdozg/ProjectDozGSystemTweaks;->isEnabled(Landroid/content/Context;Ljava/lang/String;)Z
+
+    move-result v0
+
+    return v0
+.end method
+
 .method public static isScreenshotSoundMuted(Landroid/content/Context;)Z
     .locals 1
 
     const-string v0, "projectdozg_mute_screenshot_sound"
+
+    invoke-static {p0, v0}, Lcom/android/systemui/projectdozg/ProjectDozGSystemTweaks;->isEnabled(Landroid/content/Context;Ljava/lang/String;)Z
+
+    move-result v0
+
+    return v0
+.end method
+
+.method public static isScreenshotVibrationMuted(Landroid/content/Context;)Z
+    .locals 1
+
+    const-string v0, "projectdozg_mute_screenshot_vibration"
 
     invoke-static {p0, v0}, Lcom/android/systemui/projectdozg/ProjectDozGSystemTweaks;->isEnabled(Landroid/content/Context;Ljava/lang/String;)Z
 
