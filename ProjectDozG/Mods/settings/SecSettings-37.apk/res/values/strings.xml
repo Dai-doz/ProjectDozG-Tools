@@ -4,10 +4,14 @@
     <string name="menu_key_unica_top_settings">top_level_unica</string>
     <string name="unica_allow_downgrade_title">Allow application downgrade</string>
     <string name="unica_allow_sdkbypass_title">Disable low target SDK block</string>
+    <string name="unica_aod_tap_to_show_summary">Require a tap to show the Always On Display</string>
+    <string name="unica_aod_tap_to_show_title">Tap to show Always On Display</string>
     <string name="unica_asks_title">Disable ASKS</string>
     <string name="unica_battery_info_summary">Tap to view capacity, health, and current in real time</string>
     <string name="unica_battery_info_title">Battery information</string>
     <string name="unica_boot_sound_title">Play boot sound effect</string>
+    <string name="unica_clock_seconds_summary">Display the time with seconds in the status bar</string>
+    <string name="unica_clock_seconds_title">Show seconds in status bar</string>
     <string name="unica_cpu_gpu_temp_summary">Monitor CPU and GPU temperature in real time (CPU %1$s, GPU %2$s)</string>
     <string name="unica_cpu_gpu_temp_title">CPU / GPU temperature</string>
     <string name="unica_deep_sleep_summary">Freezes cached processes to give 100% CPU to games (Requires reboot).</string>
