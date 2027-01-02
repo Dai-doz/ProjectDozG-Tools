@@ -281,8 +281,10 @@ jobs:
       - name: Build img - erofs
         run: |
           source "$(pwd)/scripts/ProjectDozG.sh"
-          BUILD_PROP "$FIRM_DIR" "system" "ro.build.display.id" "ProjectDozG Tools+ Paradigm firmware"
-          BUILD_PROP "$FIRM_DIR" "product" "ro.build.display.id" "ProjectDozG Tools+ Paradigm firmware"
+          B_ID="$(grep -m1 '^ro.system.build.id=' "$FIRM_DIR/system/system/build.prop" | cut -d= -f2 | tr -d '\r')"
+          B_V="$(grep -m1 '^ro.system.build.version.incremental=' "$FIRM_DIR/system/system/build.prop" | cut -d= -f2 | tr -d '\r')"
+          BUILD_PROP "$FIRM_DIR" "system" "ro.build.display.id" "${B_ID} ${B_V}"
+          BUILD_PROP "$FIRM_DIR" "product" "ro.build.display.id" "${B_ID} ${B_V}"
           OTA_DEVICE="$(GET_DEVICE_CODENAME "$STOCK_DEVICE")"
           [ -n "$OTA_DEVICE" ] && [ "$OTA_DEVICE" != "None" ] || OTA_DEVICE="$STOCK_DEVICE"
           BUILD_PROP "$FIRM_DIR" "system" "ro.unica.version" "$PROJECTDOZG_BRANCH"

@@ -62,8 +62,10 @@ mv -f "$WORK_DIR"/*.jar "$FIRM_DIR/system/system/framework/"
 
 PATCH_BT_LIB "$FIRM_DIR" "$WORK_DIR"
 
-BUILD_PROP "$FIRM_DIR" "system" "ro.build.display.id" "ProjectDozG Tools+ Paradigm firmware"
-BUILD_PROP "$FIRM_DIR" "product" "ro.build.display.id" "ProjectDozG Tools+ Paradigm firmware"
+B_ID="$(grep -m1 '^ro.system.build.id=' "$FIRM_DIR/system/system/build.prop" | cut -d= -f2 | tr -d '\r')"
+B_V="$(grep -m1 '^ro.system.build.version.incremental=' "$FIRM_DIR/system/system/build.prop" | cut -d= -f2 | tr -d '\r')"
+BUILD_PROP "$FIRM_DIR" "system" "ro.build.display.id" "${B_ID} ${B_V}"
+BUILD_PROP "$FIRM_DIR" "product" "ro.build.display.id" "${B_ID} ${B_V}"
 
 APPLY_UNICA_MODS "$FIRM_DIR" || exit 1
 
