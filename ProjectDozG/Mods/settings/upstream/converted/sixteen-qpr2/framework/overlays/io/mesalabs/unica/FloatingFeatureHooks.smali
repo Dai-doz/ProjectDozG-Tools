@@ -141,6 +141,12 @@
     :cond_1
     const-string v0, "SEC_FLOATING_FEATURE_LCD_CONFIG_AOD_FULLSCREEN"
 
+    const-string v3, "persist.sys.unica.aod_fullscreen"
+
+    invoke-static {v3, v4}, Landroid/os/SemSystemProperties;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v4
+
     invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v1

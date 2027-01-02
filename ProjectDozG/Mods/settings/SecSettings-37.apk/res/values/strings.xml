@@ -54,6 +54,8 @@
     <string name="unica_menu_item_reboot_title">Reboot</string>
     <string name="unica_menu_reboot_title">Reboot options</string>
     <string name="unica_native_blur_summary">Enable or disable One UI live blur across the system UI. A restart is required to apply changes.</string>
+    <string name="unica_nereonxui_aod_fullscreen_title">NereonXUI: AOD fullscreen wallpaper</string>
+    <string name="unica_nereonxui_aod_fullscreen_summary">Stretch your wallpaper across the whole Always On Display instead of the usual clock-only layout. A restart is required to apply changes.</string>
     <string name="unica_native_blur_title">Enable live blur effect</string>
     <string name="unica_notification_history_title">Notification history</string>
     <string name="unica_pif_custom_title">Import custom PIF props from file</string>
