@@ -3,4 +3,14 @@
   xmlns:android="http://schemas.android.com/apk/res/android" xmlns:settings="http://schemas.android.com/apk/res-auto">
     <com.samsung.android.settings.widget.SecInsetCategoryPreference />
     <SecSwitchPreference android:title="@string/unica_userdebug_logger_title" android:key="unica_userdebug_logger" android:summary="@string/unica_userdebug_logger_summary" settings:controller="io.mesalabs.unica.settings.userdebug.LoggerPreferenceController" />
+    <SecSwitchPreference android:title="@string/unica_userdebug_adb_title" android:key="unica_userdebug_adb" android:summary="@string/unica_userdebug_adb_summary" settings:controller="io.mesalabs.unica.settings.userdebug.AdbPreferenceController" />
+    <SecSwitchPreference android:title="@string/unica_userdebug_stay_awake_title" android:key="unica_userdebug_stay_awake" android:summary="@string/unica_userdebug_stay_awake_summary" settings:controller="io.mesalabs.unica.settings.userdebug.StayAwakePreferenceController" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <SecSwitchPreference android:title="@string/unica_userdebug_show_taps_title" android:key="unica_userdebug_show_taps" android:summary="@string/unica_userdebug_show_taps_summary" settings:controller="io.mesalabs.unica.settings.userdebug.ShowTapsPreferenceController" />
+    <SecSwitchPreference android:title="@string/unica_userdebug_pointer_location_title" android:key="unica_userdebug_pointer_location" android:summary="@string/unica_userdebug_pointer_location_summary" settings:controller="io.mesalabs.unica.settings.userdebug.PointerLocationPreferenceController" />
+    <SecSwitchPreference android:title="@string/unica_userdebug_show_key_presses_title" android:key="unica_userdebug_show_key_presses" android:summary="@string/unica_userdebug_show_key_presses_summary" settings:controller="io.mesalabs.unica.settings.userdebug.ShowKeyPressesPreferenceController" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <SecSwitchPreference android:title="@string/unica_userdebug_disable_animations_title" android:key="unica_userdebug_disable_animations" android:summary="@string/unica_userdebug_disable_animations_summary" settings:controller="io.mesalabs.unica.settings.userdebug.DisableAnimationsPreferenceController" />
+    <com.samsung.android.settings.widget.SecInsetCategoryPreference />
+    <SecPreference android:title="@string/unica_userdebug_developer_options_title" android:key="unica_userdebug_developer_options" android:summary="@string/unica_userdebug_developer_options_summary" />
 </PreferenceScreen>
