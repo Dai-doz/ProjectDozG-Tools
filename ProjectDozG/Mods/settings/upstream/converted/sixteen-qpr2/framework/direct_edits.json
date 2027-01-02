@@ -114,8 +114,8 @@
   "new_classes": [
     {
       "path": "smali_classes6/io/mesalabs/unica/FloatingFeatureHooks.smali",
-      "sha256": "81b3d3e5a5908fb76c2f3aac569b2f3b636f053d67e9a50ef2f3e2bc21968a76",
-      "final_sha256": "81b3d3e5a5908fb76c2f3aac569b2f3b636f053d67e9a50ef2f3e2bc21968a76"
+      "sha256": "f2a1c85aa1570fd8b112f1f951571021f5cf0854b5d282f9576330af38f428db",
+      "final_sha256": "f2a1c85aa1570fd8b112f1f951571021f5cf0854b5d282f9576330af38f428db"
     },
     {
       "path": "smali_classes6/io/mesalabs/unica/HideDeveloperStatusUtils$Action.smali",
